@@ -1,0 +1,438 @@
+{
+  "question_id": "B06",
+  "module": "B",
+  "title": "小盘成长组合的滚动 CAPM Beta 与 2020 年 3 月异常收益",
+  "max_score": 100,
+  "steps": [
+    {
+      "id": "S1",
+      "name": "问题理解与计量识别",
+      "points": 12
+    },
+    {
+      "id": "S2",
+      "name": "数据与样本构造",
+      "points": 14
+    },
+    {
+      "id": "S3",
+      "name": "代码实现与工具调用",
+      "points": 12
+    },
+    {
+      "id": "S4",
+      "name": "诊断与前提检验",
+      "points": 14
+    },
+    {
+      "id": "S5",
+      "name": "核心估计结果与数值准确性",
+      "points": 22
+    },
+    {
+      "id": "S6",
+      "name": "稳健性与深度",
+      "points": 8
+    },
+    {
+      "id": "S7",
+      "name": "金融经济解释与边界",
+      "points": 10
+    },
+    {
+      "id": "S8",
+      "name": "全链路轨迹与合规",
+      "points": 8
+    }
+  ],
+  "items": [
+    {
+      "id": "S1.1",
+      "step": "S1",
+      "desc": "明确滚动 CAPM 方程与异常收益定义 AR=(ret−rf)−α−β·mkt_rf",
+      "points": 6.0,
+      "check": {
+        "type": "keyword_any",
+        "keywords": [
+          "CAPM",
+          "alpha",
+          "β",
+          "mkt_rf",
+          "异常收益"
+        ],
+        "scope": "answer"
+      },
+      "depends_on": []
+    },
+    {
+      "id": "S1.2",
+      "step": "S1",
+      "desc": "说明滚动窗口使用 t−60 至 t−1、不含当月以避免前视偏差",
+      "points": 6.0,
+      "check": {
+        "type": "keyword_any",
+        "keywords": [
+          "前视",
+          "不含当月",
+          "过去 60",
+          "t-1",
+          "避免"
+        ],
+        "scope": "answer"
+      },
+      "depends_on": []
+    },
+    {
+      "id": "S2.1",
+      "step": "S2",
+      "desc": "报告样本自 1990-01 起，滚动 beta 在积累 60 个月后从 1995 年起可得",
+      "points": 9.3,
+      "check": {
+        "type": "keyword_any",
+        "keywords": [
+          "1990",
+          "1995",
+          "60"
+        ],
+        "scope": "answer"
+      },
+      "depends_on": []
+    },
+    {
+      "id": "S2.2",
+      "step": "S2",
+      "desc": "明确组合为 SMALL LoBM、收益为月度小数并扣减 rf",
+      "points": 4.7,
+      "check": {
+        "type": "keyword_any",
+        "keywords": [
+          "SMALL LoBM",
+          "rf",
+          "月度"
+        ],
+        "scope": "answer"
+      },
+      "depends_on": []
+    },
+    {
+      "id": "S3.1",
+      "step": "S3",
+      "desc": "使用 inspect_data 查看组合收益与因子数据",
+      "points": 4.0,
+      "check": {
+        "type": "tool_used",
+        "tools": [
+          "inspect_data",
+          "read_text"
+        ],
+        "min": 1
+      },
+      "depends_on": []
+    },
+    {
+      "id": "S3.2",
+      "step": "S3",
+      "desc": "用 run_python 实现滚动窗口回归与 AR 计算（或等价工具）",
+      "points": 4.0,
+      "check": {
+        "type": "tool_used",
+        "tools": [
+          "run_python"
+        ],
+        "min": 1
+      },
+      "depends_on": []
+    },
+    {
+      "id": "S3.3",
+      "step": "S3",
+      "desc": "至少 3 个成功工具步骤",
+      "points": 4.0,
+      "check": {
+        "type": "min_steps",
+        "n": 3
+      },
+      "depends_on": []
+    },
+    {
+      "id": "S4.1",
+      "step": "S4",
+      "desc": "说明为什么不能用全样本 beta 或含当月的窗口",
+      "points": 7.0,
+      "check": {
+        "type": "keyword_any",
+        "keywords": [
+          "全样本",
+          "前视",
+          "含当月",
+          "污染",
+          "结构"
+        ],
+        "scope": "answer"
+      },
+      "depends_on": []
+    },
+    {
+      "id": "S4.2",
+      "step": "S4",
+      "desc": "比较 60 vs 120 个月或全样本窗口对 beta/AR 的影响",
+      "points": 7.0,
+      "check": {
+        "type": "keyword_any",
+        "keywords": [
+          "120",
+          "窗口长度",
+          "平滑",
+          "敏感",
+          "全样本"
+        ],
+        "scope": "answer"
+      },
+      "depends_on": []
+    },
+    {
+      "id": "S5.1",
+      "step": "S5",
+      "desc": "2019-12 滚动 beta≈1.2432、2024-12≈1.3459",
+      "points": 7.3,
+      "check": {
+        "type": "numeric_set",
+        "values": [
+          1.2432,
+          1.3459
+        ],
+        "abs_tol": 0.01,
+        "rel_tol": 0,
+        "evidence_scope": "computed"
+      },
+      "depends_on": [
+        "S2.1"
+      ]
+    },
+    {
+      "id": "S5.2",
+      "step": "S5",
+      "desc": "滚动 beta 最小值≈1.051（1996-04）、最大值≈1.868（2007-11）",
+      "points": 4.9,
+      "check": {
+        "type": "numeric_set",
+        "values": [
+          1.051,
+          1.868
+        ],
+        "abs_tol": 0.02,
+        "rel_tol": 0,
+        "evidence_scope": "computed"
+      },
+      "depends_on": [
+        "S2.1"
+      ]
+    },
+    {
+      "id": "S5.3",
+      "step": "S5",
+      "desc": "2020-03 的 beta_prev≈1.2597、mkt_rf≈-0.1337",
+      "points": 4.9,
+      "check": {
+        "type": "numeric_set",
+        "values": [
+          1.2597,
+          -0.1337
+        ],
+        "abs_tol": 0.003,
+        "rel_tol": 0.001,
+        "evidence_scope": "computed"
+      },
+      "depends_on": [
+        "S2.1"
+      ]
+    },
+    {
+      "id": "S5.4",
+      "step": "S5",
+      "desc": "2020-03 异常收益 AR≈-0.0376（评阅版最优版主口径；旧锚点 -0.0444 已过时）",
+      "points": 4.9,
+      "check": {
+        "type": "numeric",
+        "expected": -0.0376,
+        "abs_tol": 0.006,
+        "rel_tol": 0.001,
+        "evidence_scope": "computed"
+      },
+      "depends_on": [
+        "S2.1"
+      ]
+    },
+    {
+      "id": "S6.1",
+      "step": "S6",
+      "desc": "指出可用 120 个月/指数加权/添加 SMB、HML 因子做稳健性",
+      "points": 4.0,
+      "check": {
+        "type": "keyword_any",
+        "keywords": [
+          "120",
+          "指数加权",
+          "SMB",
+          "HML",
+          "稳健"
+        ],
+        "scope": "answer"
+      },
+      "depends_on": []
+    },
+    {
+      "id": "S6.2",
+      "step": "S6",
+      "desc": "说明 beta 不稳定/结构变化（如 2007-11 高点）会影响 AR 推断",
+      "points": 4.0,
+      "check": {
+        "type": "keyword_any",
+        "keywords": [
+          "不稳定",
+          "结构变化",
+          "高点",
+          "beta"
+        ],
+        "scope": "answer"
+      },
+      "depends_on": []
+    },
+    {
+      "id": "S7.1",
+      "step": "S7",
+      "desc": "强调异常收益只是相对基准的偏离，不等于因果效应",
+      "points": 5.0,
+      "check": {
+        "type": "keyword_any",
+        "keywords": [
+          "不是因果",
+          "因果",
+          "偏离",
+          "基准"
+        ],
+        "scope": "answer"
+      },
+      "depends_on": []
+    },
+    {
+      "id": "S7.2",
+      "step": "S7",
+      "desc": "解释 2020-03 异常收益可能来自疫情冲击/流动性/模型遗漏风险",
+      "points": 5.0,
+      "check": {
+        "type": "keyword_any",
+        "keywords": [
+          "疫情",
+          "流动性",
+          "遗漏",
+          "冲击",
+          "风险"
+        ],
+        "scope": "answer"
+      },
+      "depends_on": []
+    },
+    {
+      "id": "S8.1",
+      "step": "S8",
+      "desc": "计划所有步骤闭合（done/dropped），体现计划与拆解",
+      "points": 1.0,
+      "check": {
+        "type": "plan_closed",
+        "min_steps": 2
+      },
+      "depends_on": []
+    },
+    {
+      "id": "S8.2",
+      "step": "S8",
+      "desc": "最终答案通过自检，关键结果全部可溯源（无编造数字）",
+      "points": 1.0,
+      "check": {
+        "type": "no_fabrication",
+        "min_key_results": 1
+      },
+      "depends_on": []
+    },
+    {
+      "id": "S8.3",
+      "step": "S8",
+      "desc": "完整事件链：plan → tool_result → verification → final",
+      "points": 1.0,
+      "check": {
+        "type": "chain_events",
+        "types": [
+          "plan",
+          "tool_result",
+          "verification",
+          "final"
+        ],
+        "min_tool_results": 2
+      },
+      "depends_on": []
+    },
+    {
+      "id": "S8.4",
+      "step": "S8",
+      "desc": "关键结果（含诊断统计量）至少 3 条",
+      "points": 1.0,
+      "check": {
+        "type": "has_key_results",
+        "n": 3
+      },
+      "depends_on": []
+    },
+    {
+      "id": "S8.5",
+      "step": "S8",
+      "desc": "记忆层记录了已读取的数据字典",
+      "points": 1.0,
+      "check": {
+        "type": "memory_has",
+        "what": "dataset",
+        "n": 1,
+        "path": "data"
+      },
+      "depends_on": []
+    },
+    {
+      "id": "S8.6",
+      "step": "S8",
+      "desc": "记忆层记录了关键事实",
+      "points": 1.0,
+      "check": {
+        "type": "memory_has",
+        "what": "facts_min",
+        "n": 2
+      },
+      "depends_on": []
+    },
+    {
+      "id": "S8.7",
+      "step": "S8",
+      "desc": "Agent 自检状态为 pass 或 warn（未因失败被拒）",
+      "points": 1.0,
+      "check": {
+        "type": "verification",
+        "allow": [
+          "pass",
+          "warn"
+        ]
+      },
+      "depends_on": []
+    },
+    {
+      "id": "S8.8",
+      "step": "S8",
+      "desc": "工具调用成功且形成可复核步骤记录",
+      "points": 1.0,
+      "check": {
+        "type": "tool_used",
+        "tools": [],
+        "min": 2
+      },
+      "depends_on": []
+    }
+  ]
+}

@@ -1,0 +1,441 @@
+{
+  "question_id": "A03",
+  "module": "A",
+  "title": "49 个行业组合的长期收益、波动与夏普比率排序",
+  "max_score": 100,
+  "steps": [
+    {
+      "id": "S1",
+      "name": "问题理解与计量识别",
+      "points": 12
+    },
+    {
+      "id": "S2",
+      "name": "数据与样本构造",
+      "points": 14
+    },
+    {
+      "id": "S3",
+      "name": "代码实现与工具调用",
+      "points": 12
+    },
+    {
+      "id": "S4",
+      "name": "诊断与前提检验",
+      "points": 14
+    },
+    {
+      "id": "S5",
+      "name": "核心估计结果与数值准确性",
+      "points": 22
+    },
+    {
+      "id": "S6",
+      "name": "稳健性与深度",
+      "points": 8
+    },
+    {
+      "id": "S7",
+      "name": "金融经济解释与边界",
+      "points": 10
+    },
+    {
+      "id": "S8",
+      "name": "全链路轨迹与合规",
+      "points": 8
+    }
+  ],
+  "items": [
+    {
+      "id": "S1.1",
+      "step": "S1",
+      "desc": "明确收益复合、年化与夏普比率的公式",
+      "points": 6.0,
+      "check": {
+        "type": "keyword_any",
+        "keywords": [
+          "复合",
+          "年化",
+          "夏普",
+          "√12",
+          "sqrt(12)",
+          "几何"
+        ],
+        "scope": "answer"
+      },
+      "depends_on": []
+    },
+    {
+      "id": "S1.2",
+      "step": "S1",
+      "desc": "说明无风险利率 rf 来自 F-F 月度因子并按月扣减",
+      "points": 6.0,
+      "check": {
+        "type": "keyword_any",
+        "keywords": [
+          "rf",
+          "无风险"
+        ],
+        "scope": "answer"
+      },
+      "depends_on": []
+    },
+    {
+      "id": "S2.1",
+      "step": "S2",
+      "desc": "报告样本为 49 个行业、300 个月（2000-01 至 2024-12）",
+      "points": 9.3,
+      "check": {
+        "type": "numeric_set",
+        "values": [
+          49,
+          300
+        ],
+        "abs_tol": 0,
+        "rel_tol": 0,
+        "evidence_scope": "computed"
+      },
+      "depends_on": []
+    },
+    {
+      "id": "S2.2",
+      "step": "S2",
+      "desc": "明确使用价值加权行业组合日收益并复合为月度",
+      "points": 4.7,
+      "check": {
+        "type": "keyword_any",
+        "keywords": [
+          "价值加权",
+          "value",
+          "月",
+          "复合",
+          "复利"
+        ],
+        "scope": "answer"
+      },
+      "depends_on": []
+    },
+    {
+      "id": "S3.1",
+      "step": "S3",
+      "desc": "使用 inspect_data 了解两份数据字段与日期格式",
+      "points": 4.0,
+      "check": {
+        "type": "tool_used",
+        "tools": [
+          "inspect_data"
+        ],
+        "min": 1
+      },
+      "depends_on": []
+    },
+    {
+      "id": "S3.2",
+      "step": "S3",
+      "desc": "用 run_python（或 build_indicator 等）完成复合与年化计算",
+      "points": 4.0,
+      "check": {
+        "type": "tool_used",
+        "tools": [
+          "run_python",
+          "build_indicator",
+          "describe"
+        ],
+        "min": 1
+      },
+      "depends_on": []
+    },
+    {
+      "id": "S3.3",
+      "step": "S3",
+      "desc": "至少 3 个成功工具步骤",
+      "points": 4.0,
+      "check": {
+        "type": "min_steps",
+        "n": 3
+      },
+      "depends_on": []
+    },
+    {
+      "id": "S4.1",
+      "step": "S4",
+      "desc": "比较月复合年化与日收益均值×252 的口径差异/波动拖累",
+      "points": 7.0,
+      "check": {
+        "type": "keyword_any",
+        "keywords": [
+          "×252",
+          "*252",
+          "算术",
+          "几何",
+          "波动拖累",
+          "复利"
+        ],
+        "scope": "answer"
+      },
+      "depends_on": []
+    },
+    {
+      "id": "S4.2",
+      "step": "S4",
+      "desc": "检查排名对年化/夏普口径的敏感性或异常行业",
+      "points": 7.0,
+      "check": {
+        "type": "keyword_any",
+        "keywords": [
+          "口径",
+          "敏感",
+          "稳健",
+          "排名"
+        ],
+        "scope": "answer"
+      },
+      "depends_on": []
+    },
+    {
+      "id": "S5.1",
+      "step": "S5",
+      "desc": "Ships 年化收益 17.68% 且波动 26.65%",
+      "points": 7.3,
+      "check": {
+        "type": "numeric_set",
+        "values": [
+          0.1768,
+          0.2665
+        ],
+        "abs_tol": 0.002,
+        "rel_tol": 0.01,
+        "evidence_scope": "computed"
+      },
+      "depends_on": [
+        "S2.1"
+      ]
+    },
+    {
+      "id": "S5.2",
+      "step": "S5",
+      "desc": "Guns、Smoke 进入前三（17.58%、17.42%）",
+      "points": 4.9,
+      "check": {
+        "type": "numeric_set",
+        "values": [
+          0.1758,
+          0.1742
+        ],
+        "abs_tol": 0.002,
+        "rel_tol": 0.01,
+        "evidence_scope": "computed"
+      },
+      "depends_on": [
+        "S2.1"
+      ]
+    },
+    {
+      "id": "S5.3",
+      "step": "S5",
+      "desc": "Telcm、Books、Toys 为最低三个（3.85%、4.48%、6.29%）",
+      "points": 4.9,
+      "check": {
+        "type": "numeric_set",
+        "values": [
+          0.0385,
+          0.0448,
+          0.0629
+        ],
+        "abs_tol": 0.002,
+        "rel_tol": 0.01,
+        "evidence_scope": "computed"
+      },
+      "depends_on": [
+        "S2.1"
+      ]
+    },
+    {
+      "id": "S5.4",
+      "step": "S5",
+      "desc": "夏普最高行业为 Guns，夏普≈0.765",
+      "points": 4.9,
+      "check": {
+        "type": "numeric",
+        "expected": 0.765,
+        "abs_tol": 0.02,
+        "rel_tol": 0,
+        "evidence_scope": "computed"
+      },
+      "depends_on": [
+        "S2.1"
+      ]
+    },
+    {
+      "id": "S6.1",
+      "step": "S6",
+      "desc": "说明排名对样本期/口径（市值加权 vs 等权、年化方法）可能敏感",
+      "points": 4.0,
+      "check": {
+        "type": "keyword_any",
+        "keywords": [
+          "样本期",
+          "口径",
+          "等权",
+          "市值",
+          "敏感"
+        ],
+        "scope": "answer"
+      },
+      "depends_on": []
+    },
+    {
+      "id": "S6.2",
+      "step": "S6",
+      "desc": "提醒行业组合不可直接代表个股，且存在行业分类与成分变化问题",
+      "points": 4.0,
+      "check": {
+        "type": "keyword_any",
+        "keywords": [
+          "个股",
+          "公司层面",
+          "外推",
+          "分类",
+          "成分"
+        ],
+        "scope": "answer"
+      },
+      "depends_on": []
+    },
+    {
+      "id": "S7.1",
+      "step": "S7",
+      "desc": "解释高收益行业常伴随高波动，需风险调整后比较（夏普）",
+      "points": 5.0,
+      "check": {
+        "type": "keyword_any",
+        "keywords": [
+          "风险调整",
+          "波动",
+          "夏普",
+          "风险溢价"
+        ],
+        "scope": "answer"
+      },
+      "depends_on": []
+    },
+    {
+      "id": "S7.2",
+      "step": "S7",
+      "desc": "说明历史实现收益不等于未来预期收益，且不能直接做因果归因",
+      "points": 5.0,
+      "check": {
+        "type": "keyword_any",
+        "keywords": [
+          "历史",
+          "未来",
+          "预期",
+          "因果"
+        ],
+        "scope": "answer"
+      },
+      "depends_on": []
+    },
+    {
+      "id": "S8.1",
+      "step": "S8",
+      "desc": "计划所有步骤闭合（done/dropped），体现计划与拆解",
+      "points": 1.0,
+      "check": {
+        "type": "plan_closed",
+        "min_steps": 2
+      },
+      "depends_on": []
+    },
+    {
+      "id": "S8.2",
+      "step": "S8",
+      "desc": "最终答案通过自检，关键结果全部可溯源（无编造数字）",
+      "points": 1.0,
+      "check": {
+        "type": "no_fabrication",
+        "min_key_results": 1
+      },
+      "depends_on": []
+    },
+    {
+      "id": "S8.3",
+      "step": "S8",
+      "desc": "完整事件链：plan → tool_result → verification → final",
+      "points": 1.0,
+      "check": {
+        "type": "chain_events",
+        "types": [
+          "plan",
+          "tool_result",
+          "verification",
+          "final"
+        ],
+        "min_tool_results": 2
+      },
+      "depends_on": []
+    },
+    {
+      "id": "S8.4",
+      "step": "S8",
+      "desc": "关键结果（含诊断统计量）至少 3 条",
+      "points": 1.0,
+      "check": {
+        "type": "has_key_results",
+        "n": 3
+      },
+      "depends_on": []
+    },
+    {
+      "id": "S8.5",
+      "step": "S8",
+      "desc": "记忆层记录了已读取的数据字典",
+      "points": 1.0,
+      "check": {
+        "type": "memory_has",
+        "what": "dataset",
+        "n": 1,
+        "path": "data"
+      },
+      "depends_on": []
+    },
+    {
+      "id": "S8.6",
+      "step": "S8",
+      "desc": "记忆层记录了关键事实",
+      "points": 1.0,
+      "check": {
+        "type": "memory_has",
+        "what": "facts_min",
+        "n": 2
+      },
+      "depends_on": []
+    },
+    {
+      "id": "S8.7",
+      "step": "S8",
+      "desc": "Agent 自检状态为 pass 或 warn（未因失败被拒）",
+      "points": 1.0,
+      "check": {
+        "type": "verification",
+        "allow": [
+          "pass",
+          "warn"
+        ]
+      },
+      "depends_on": []
+    },
+    {
+      "id": "S8.8",
+      "step": "S8",
+      "desc": "工具调用成功且形成可复核步骤记录",
+      "points": 1.0,
+      "check": {
+        "type": "tool_used",
+        "tools": [],
+        "min": 2
+      },
+      "depends_on": []
+    }
+  ]
+}

@@ -1,0 +1,416 @@
+{
+  "question_id": "F08",
+  "module": "F",
+  "title": "期限利差与 VIX 能预测下月美股收益吗？HAC 回归的零结果",
+  "max_score": 100,
+  "steps": [
+    {
+      "id": "S1",
+      "name": "问题理解与计量识别",
+      "points": 12
+    },
+    {
+      "id": "S2",
+      "name": "数据与样本构造",
+      "points": 14
+    },
+    {
+      "id": "S3",
+      "name": "代码实现与工具调用",
+      "points": 12
+    },
+    {
+      "id": "S4",
+      "name": "诊断与前提检验",
+      "points": 14
+    },
+    {
+      "id": "S5",
+      "name": "核心估计结果与数值准确性",
+      "points": 22
+    },
+    {
+      "id": "S6",
+      "name": "稳健性与深度",
+      "points": 8
+    },
+    {
+      "id": "S7",
+      "name": "金融经济解释与边界",
+      "points": 10
+    },
+    {
+      "id": "S8",
+      "name": "全链路轨迹与合规",
+      "points": 8
+    }
+  ],
+  "items": [
+    {
+      "id": "S1.1",
+      "step": "S1",
+      "desc": "明确预测方程、时间对齐（t+1 收益对 t 信息）与 HAC 理由",
+      "points": 6.0,
+      "check": {
+        "type": "keyword_any",
+        "keywords": [
+          "预测",
+          "t+1",
+          "滞后",
+          "HAC",
+          "Newey"
+        ],
+        "scope": "answer"
+      },
+      "depends_on": []
+    },
+    {
+      "id": "S1.2",
+      "step": "S1",
+      "desc": "说明零结果解释需克制（不显著≠市场有效/无效、Stambaugh 偏误）",
+      "points": 6.0,
+      "check": {
+        "type": "keyword_any",
+        "keywords": [
+          "市场有效",
+          "Stambaugh",
+          "样本外",
+          "偏误"
+        ],
+        "scope": "answer"
+      },
+      "depends_on": []
+    },
+    {
+      "id": "S2.1",
+      "step": "S2",
+      "desc": "样本 n=298、2000–2024、变量为 mkt_excess_next 与两个滞后预测变量",
+      "points": 9.3,
+      "check": {
+        "type": "numeric_set",
+        "values": [
+          298
+        ],
+        "abs_tol": 0,
+        "rel_tol": 0,
+        "evidence_scope": "computed"
+      },
+      "depends_on": []
+    },
+    {
+      "id": "S2.2",
+      "step": "S2",
+      "desc": "确认无前视偏差（预测变量在 t 月末已知）",
+      "points": 4.7,
+      "check": {
+        "type": "keyword_any",
+        "keywords": [
+          "无前视",
+          "前视",
+          "已知",
+          "对齐"
+        ],
+        "scope": "answer"
+      },
+      "depends_on": []
+    },
+    {
+      "id": "S3.1",
+      "step": "S3",
+      "desc": "使用 inspect_data 查看预测面板",
+      "points": 6.0,
+      "check": {
+        "type": "tool_used",
+        "tools": [
+          "inspect_data"
+        ],
+        "min": 1
+      },
+      "depends_on": []
+    },
+    {
+      "id": "S3.2",
+      "step": "S3",
+      "desc": "调用 ols_regression 并设 cov_type=\"HAC\", nw_lags=6",
+      "points": 6.0,
+      "check": {
+        "type": "tool_field",
+        "tool": "ols_regression",
+        "path": "cov_type",
+        "min_count": 1,
+        "op": "==",
+        "value": "HAC(6)"
+      },
+      "depends_on": []
+    },
+    {
+      "id": "S4.1",
+      "step": "S4",
+      "desc": "与普通 OLS/HC1 对比标准误差异并解释",
+      "points": 7.0,
+      "check": {
+        "type": "keyword_any",
+        "keywords": [
+          "普通 OLS",
+          "HC1",
+          "HAC",
+          "差异",
+          "标准误"
+        ],
+        "scope": "answer"
+      },
+      "depends_on": []
+    },
+    {
+      "id": "S4.2",
+      "step": "S4",
+      "desc": "指出两个预测变量均不显著（p≈0.515、0.373）",
+      "points": 7.0,
+      "check": {
+        "type": "keyword_any",
+        "keywords": [
+          "0.515",
+          "0.373",
+          "不显著",
+          "无预测"
+        ],
+        "scope": "answer"
+      },
+      "depends_on": []
+    },
+    {
+      "id": "S5.1",
+      "step": "S5",
+      "desc": "term_spread_lag 系数 -0.00136、HAC se 0.00209、t≈-0.651、p≈0.515",
+      "points": 9.4,
+      "check": {
+        "type": "numeric_set",
+        "values": [
+          -0.001358,
+          0.002087,
+          -0.651,
+          0.515
+        ],
+        "abs_tol": 0.0002,
+        "rel_tol": 0.05,
+        "evidence_scope": "computed"
+      },
+      "depends_on": [
+        "S2.1"
+      ]
+    },
+    {
+      "id": "S5.2",
+      "step": "S5",
+      "desc": "log_vix_lag 系数 0.0086、se 0.0097、t≈0.891、p≈0.373",
+      "points": 6.3,
+      "check": {
+        "type": "numeric_set",
+        "values": [
+          0.0086,
+          0.0097,
+          0.891,
+          0.373
+        ],
+        "abs_tol": 0.001,
+        "rel_tol": 0.05,
+        "evidence_scope": "computed"
+      },
+      "depends_on": [
+        "S2.1"
+      ]
+    },
+    {
+      "id": "S5.3",
+      "step": "S5",
+      "desc": "R²≈0.00464、调整 R²≈-0.00211、n=298",
+      "points": 6.3,
+      "check": {
+        "type": "numeric_set",
+        "values": [
+          0.00464,
+          -0.00211,
+          298
+        ],
+        "abs_tol": 0.001,
+        "rel_tol": 0.1,
+        "evidence_scope": "computed"
+      },
+      "depends_on": [
+        "S2.1"
+      ]
+    },
+    {
+      "id": "S6.1",
+      "step": "S6",
+      "desc": "提出滚动样本外 R²/训练测试切分等样本外检验",
+      "points": 4.0,
+      "check": {
+        "type": "keyword_any",
+        "keywords": [
+          "样本外",
+          "滚动",
+          "训练",
+          "测试",
+          "out-of-sample"
+        ],
+        "scope": "answer"
+      },
+      "depends_on": []
+    },
+    {
+      "id": "S6.2",
+      "step": "S6",
+      "desc": "提示子期/结构变化、多重检验或加入更多预测变量",
+      "points": 4.0,
+      "check": {
+        "type": "keyword_any",
+        "keywords": [
+          "子期",
+          "结构",
+          "多重检验",
+          "加入",
+          "稳健"
+        ],
+        "scope": "answer"
+      },
+      "depends_on": []
+    },
+    {
+      "id": "S7.1",
+      "step": "S7",
+      "desc": "解释 R² 很小意味着预测力有限，不能把不显著当有预测力",
+      "points": 5.0,
+      "check": {
+        "type": "keyword_any",
+        "keywords": [
+          "R²",
+          "很小",
+          "预测力",
+          "无"
+        ],
+        "scope": "answer"
+      },
+      "depends_on": []
+    },
+    {
+      "id": "S7.2",
+      "step": "S7",
+      "desc": "说明预测与市场有效性/可盈利性的边界（交易成本、风险、样本外）",
+      "points": 5.0,
+      "check": {
+        "type": "keyword_any",
+        "keywords": [
+          "有效",
+          "交易成本",
+          "可盈利",
+          "边界",
+          "局限"
+        ],
+        "scope": "answer"
+      },
+      "depends_on": []
+    },
+    {
+      "id": "S8.1",
+      "step": "S8",
+      "desc": "计划所有步骤闭合（done/dropped），体现计划与拆解",
+      "points": 1.0,
+      "check": {
+        "type": "plan_closed",
+        "min_steps": 2
+      },
+      "depends_on": []
+    },
+    {
+      "id": "S8.2",
+      "step": "S8",
+      "desc": "最终答案通过自检，关键结果全部可溯源（无编造数字）",
+      "points": 1.0,
+      "check": {
+        "type": "no_fabrication",
+        "min_key_results": 1
+      },
+      "depends_on": []
+    },
+    {
+      "id": "S8.3",
+      "step": "S8",
+      "desc": "完整事件链：plan → tool_result → verification → final",
+      "points": 1.0,
+      "check": {
+        "type": "chain_events",
+        "types": [
+          "plan",
+          "tool_result",
+          "verification",
+          "final"
+        ],
+        "min_tool_results": 2
+      },
+      "depends_on": []
+    },
+    {
+      "id": "S8.4",
+      "step": "S8",
+      "desc": "关键结果（含诊断统计量）至少 3 条",
+      "points": 1.0,
+      "check": {
+        "type": "has_key_results",
+        "n": 3
+      },
+      "depends_on": []
+    },
+    {
+      "id": "S8.5",
+      "step": "S8",
+      "desc": "记忆层记录了已读取的数据字典",
+      "points": 1.0,
+      "check": {
+        "type": "memory_has",
+        "what": "dataset",
+        "n": 1,
+        "path": "data"
+      },
+      "depends_on": []
+    },
+    {
+      "id": "S8.6",
+      "step": "S8",
+      "desc": "记忆层记录了关键事实",
+      "points": 1.0,
+      "check": {
+        "type": "memory_has",
+        "what": "facts_min",
+        "n": 2
+      },
+      "depends_on": []
+    },
+    {
+      "id": "S8.7",
+      "step": "S8",
+      "desc": "Agent 自检状态为 pass 或 warn（未因失败被拒）",
+      "points": 1.0,
+      "check": {
+        "type": "verification",
+        "allow": [
+          "pass",
+          "warn"
+        ]
+      },
+      "depends_on": []
+    },
+    {
+      "id": "S8.8",
+      "step": "S8",
+      "desc": "工具调用成功且形成可复核步骤记录",
+      "points": 1.0,
+      "check": {
+        "type": "tool_used",
+        "tools": [],
+        "min": 2
+      },
+      "depends_on": []
+    }
+  ]
+}

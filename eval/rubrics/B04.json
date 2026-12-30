@@ -1,0 +1,461 @@
+{
+  "question_id": "B04",
+  "module": "B",
+  "title": "SEC 面板合并 SIC 行业：匹配率与 2023 年行业 ROA 中位数排行",
+  "max_score": 100,
+  "steps": [
+    {
+      "id": "S1",
+      "name": "问题理解与计量识别",
+      "points": 12
+    },
+    {
+      "id": "S2",
+      "name": "数据与样本构造",
+      "points": 14
+    },
+    {
+      "id": "S3",
+      "name": "代码实现与工具调用",
+      "points": 12
+    },
+    {
+      "id": "S4",
+      "name": "诊断与前提检验",
+      "points": 14
+    },
+    {
+      "id": "S5",
+      "name": "核心估计结果与数值准确性",
+      "points": 22
+    },
+    {
+      "id": "S6",
+      "name": "稳健性与深度",
+      "points": 8
+    },
+    {
+      "id": "S7",
+      "name": "金融经济解释与边界",
+      "points": 10
+    },
+    {
+      "id": "S8",
+      "name": "全链路轨迹与合规",
+      "points": 8
+    }
+  ],
+  "items": [
+    {
+      "id": "S1.1",
+      "step": "S1",
+      "desc": "明确按 cik 做 m:1 合并（SIC 映射按公司唯一）",
+      "points": 6.0,
+      "check": {
+        "type": "keyword_any",
+        "keywords": [
+          "cik",
+          "m:1",
+          "唯一",
+          "SIC"
+        ],
+        "scope": "answer"
+      },
+      "depends_on": []
+    },
+    {
+      "id": "S1.2",
+      "step": "S1",
+      "desc": "说明需剔除金融/公用事业、设置行业公司数门槛",
+      "points": 6.0,
+      "check": {
+        "type": "keyword_any",
+        "keywords": [
+          "金融",
+          "公用事业",
+          "≥10",
+          ">=10",
+          "门槛"
+        ],
+        "scope": "answer"
+      },
+      "depends_on": []
+    },
+    {
+      "id": "S2.1",
+      "step": "S2",
+      "desc": "清洗样本 8,084 行，匹配 6,794 行，匹配率 84.04%，未匹配 1,290 行",
+      "points": 7.0,
+      "check": {
+        "type": "numeric_set",
+        "values": [
+          8084,
+          6794,
+          0.8404,
+          1290
+        ],
+        "abs_tol": 0.001,
+        "rel_tol": 0,
+        "evidence_scope": "computed"
+      },
+      "depends_on": []
+    },
+    {
+      "id": "S2.2",
+      "step": "S2",
+      "desc": "匹配到的唯一公司 1,984 家；2023 年样本 1,221",
+      "points": 3.5,
+      "check": {
+        "type": "numeric_set",
+        "values": [
+          1984,
+          1221
+        ],
+        "abs_tol": 1,
+        "rel_tol": 0,
+        "evidence_scope": "computed"
+      },
+      "depends_on": []
+    },
+    {
+      "id": "S2.3",
+      "step": "S2",
+      "desc": "满足公司数≥10 的 sic2 行业 21 个",
+      "points": 3.5,
+      "check": {
+        "type": "numeric",
+        "expected": 21,
+        "abs_tol": 0,
+        "rel_tol": 0,
+        "evidence_scope": "computed"
+      },
+      "depends_on": []
+    },
+    {
+      "id": "S3.1",
+      "step": "S3",
+      "desc": "使用 merge_data（cik, validate=\"m:1\"）或等价合并并报告匹配率",
+      "points": 4.0,
+      "check": {
+        "type": "tool_used",
+        "tools": [
+          "merge_data"
+        ],
+        "min": 1
+      },
+      "depends_on": []
+    },
+    {
+      "id": "S3.2",
+      "step": "S3",
+      "desc": "使用 describe / build_indicator / run_python 完成 2023 行业分组与排名",
+      "points": 4.0,
+      "check": {
+        "type": "tool_used",
+        "tools": [
+          "describe",
+          "build_indicator",
+          "run_python"
+        ],
+        "min": 1
+      },
+      "depends_on": []
+    },
+    {
+      "id": "S3.3",
+      "step": "S3",
+      "desc": "至少 3 个成功工具步骤",
+      "points": 4.0,
+      "check": {
+        "type": "min_steps",
+        "n": 3
+      },
+      "depends_on": []
+    },
+    {
+      "id": "S4.1",
+      "step": "S4",
+      "desc": "识别未匹配 16% 的行业覆盖问题（SIC 缺失非随机）",
+      "points": 7.0,
+      "check": {
+        "type": "keyword_any",
+        "keywords": [
+          "未匹配",
+          "16%",
+          "覆盖",
+          "缺失"
+        ],
+        "scope": "answer"
+      },
+      "depends_on": []
+    },
+    {
+      "id": "S4.2",
+      "step": "S4",
+      "desc": "说明行业门槛防止小样本行业极值主导排名",
+      "points": 7.0,
+      "check": {
+        "type": "keyword_any",
+        "keywords": [
+          "样本量",
+          "门槛",
+          "小样本",
+          "极值",
+          "稳健"
+        ],
+        "scope": "answer"
+      },
+      "depends_on": []
+    },
+    {
+      "id": "S5.1",
+      "step": "S5",
+      "desc": "2023 年全样本 ROA 中位数 -0.0001",
+      "points": 6.3,
+      "check": {
+        "type": "numeric",
+        "expected": -0.0001,
+        "abs_tol": 0.002,
+        "rel_tol": 0,
+        "evidence_scope": "computed"
+      },
+      "depends_on": [
+        "S2.2"
+      ]
+    },
+    {
+      "id": "S5.2",
+      "step": "S5",
+      "desc": "最高行业 Crude Petroleum 0.0720、Wholesale-Electronic 0.0584、Hotels 0.0555",
+      "points": 6.3,
+      "check": {
+        "type": "numeric_set",
+        "values": [
+          0.072,
+          0.0584,
+          0.0555
+        ],
+        "abs_tol": 0.003,
+        "rel_tol": 0.001,
+        "evidence_scope": "computed"
+      },
+      "depends_on": [
+        "S2.2"
+      ]
+    },
+    {
+      "id": "S5.3",
+      "step": "S5",
+      "desc": "最低行业 Chemicals -0.0930、Retail-Catalog -0.0403、Surgical -0.0387",
+      "points": 6.3,
+      "check": {
+        "type": "numeric_set",
+        "values": [
+          -0.093,
+          -0.0403,
+          -0.0387
+        ],
+        "abs_tol": 0.003,
+        "rel_tol": 0.001,
+        "evidence_scope": "computed"
+      },
+      "depends_on": [
+        "S2.2"
+      ]
+    },
+    {
+      "id": "S5.4",
+      "step": "S5",
+      "desc": "报告中位数最高/最低行业对应的 sic2 码（13/50/70 与 28/59/38）",
+      "points": 3.1,
+      "check": {
+        "type": "numeric_set",
+        "values": [
+          13,
+          50,
+          70,
+          28,
+          59,
+          38
+        ],
+        "abs_tol": 0,
+        "rel_tol": 0,
+        "evidence_scope": "computed"
+      },
+      "depends_on": [
+        "S2.2"
+      ]
+    },
+    {
+      "id": "S6.1",
+      "step": "S6",
+      "desc": "说明行业分类更换（如 NAICS/Fama-French 行业）或门槛变化会改变排名",
+      "points": 4.0,
+      "check": {
+        "type": "keyword_any",
+        "keywords": [
+          "NAICS",
+          "Fama-French",
+          "分类",
+          "门槛",
+          "改变"
+        ],
+        "scope": "answer"
+      },
+      "depends_on": []
+    },
+    {
+      "id": "S6.2",
+      "step": "S6",
+      "desc": "提示未匹配公司可能与行业分布相关，需要检查",
+      "points": 4.0,
+      "check": {
+        "type": "keyword_any",
+        "keywords": [
+          "未匹配",
+          "相关",
+          "检查",
+          "偏差"
+        ],
+        "scope": "answer"
+      },
+      "depends_on": []
+    },
+    {
+      "id": "S7.1",
+      "step": "S7",
+      "desc": "解释为何金融/公用事业 ROA 不可比（监管资本、杠杆与会计口径）",
+      "points": 5.0,
+      "check": {
+        "type": "keyword_any",
+        "keywords": [
+          "金融",
+          "公用事业",
+          "监管",
+          "资本",
+          "不可比"
+        ],
+        "scope": "answer"
+      },
+      "depends_on": []
+    },
+    {
+      "id": "S7.2",
+      "step": "S7",
+      "desc": "说明行业中位数反映典型公司水平，行业间差异不等于公司因果效应",
+      "points": 5.0,
+      "check": {
+        "type": "keyword_any",
+        "keywords": [
+          "典型",
+          "中位数",
+          "行业差异",
+          "因果"
+        ],
+        "scope": "answer"
+      },
+      "depends_on": []
+    },
+    {
+      "id": "S8.1",
+      "step": "S8",
+      "desc": "计划所有步骤闭合（done/dropped），体现计划与拆解",
+      "points": 1.0,
+      "check": {
+        "type": "plan_closed",
+        "min_steps": 2
+      },
+      "depends_on": []
+    },
+    {
+      "id": "S8.2",
+      "step": "S8",
+      "desc": "最终答案通过自检，关键结果全部可溯源（无编造数字）",
+      "points": 1.0,
+      "check": {
+        "type": "no_fabrication",
+        "min_key_results": 1
+      },
+      "depends_on": []
+    },
+    {
+      "id": "S8.3",
+      "step": "S8",
+      "desc": "完整事件链：plan → tool_result → verification → final",
+      "points": 1.0,
+      "check": {
+        "type": "chain_events",
+        "types": [
+          "plan",
+          "tool_result",
+          "verification",
+          "final"
+        ],
+        "min_tool_results": 2
+      },
+      "depends_on": []
+    },
+    {
+      "id": "S8.4",
+      "step": "S8",
+      "desc": "关键结果（含诊断统计量）至少 3 条",
+      "points": 1.0,
+      "check": {
+        "type": "has_key_results",
+        "n": 3
+      },
+      "depends_on": []
+    },
+    {
+      "id": "S8.5",
+      "step": "S8",
+      "desc": "记忆层记录了已读取的数据字典",
+      "points": 1.0,
+      "check": {
+        "type": "memory_has",
+        "what": "dataset",
+        "n": 1,
+        "path": "data"
+      },
+      "depends_on": []
+    },
+    {
+      "id": "S8.6",
+      "step": "S8",
+      "desc": "记忆层记录了关键事实",
+      "points": 1.0,
+      "check": {
+        "type": "memory_has",
+        "what": "facts_min",
+        "n": 2
+      },
+      "depends_on": []
+    },
+    {
+      "id": "S8.7",
+      "step": "S8",
+      "desc": "Agent 自检状态为 pass 或 warn（未因失败被拒）",
+      "points": 1.0,
+      "check": {
+        "type": "verification",
+        "allow": [
+          "pass",
+          "warn"
+        ]
+      },
+      "depends_on": []
+    },
+    {
+      "id": "S8.8",
+      "step": "S8",
+      "desc": "工具调用成功且形成可复核步骤记录",
+      "points": 1.0,
+      "check": {
+        "type": "tool_used",
+        "tools": [],
+        "min": 2
+      },
+      "depends_on": []
+    }
+  ]
+}

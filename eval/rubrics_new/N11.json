@@ -1,0 +1,330 @@
+{
+  "question_id": "N11",
+  "module": "N",
+  "title": "IV+DID 组合：天气工具变量识别补贴不确定性的动态效应（设计题）",
+  "max_score": 100,
+  "steps": [
+    {
+      "id": "S1",
+      "name": "问题理解与计量识别",
+      "points": 12
+    },
+    {
+      "id": "S2",
+      "name": "数据与样本构建",
+      "points": 14
+    },
+    {
+      "id": "S3",
+      "name": "工具与实现",
+      "points": 12
+    },
+    {
+      "id": "S4",
+      "name": "诊断与检验",
+      "points": 14
+    },
+    {
+      "id": "S5",
+      "name": "核心结果与数值准确",
+      "points": 22
+    },
+    {
+      "id": "S6",
+      "name": "稳健性与深度",
+      "points": 8
+    },
+    {
+      "id": "S7",
+      "name": "金融经济解释与边界",
+      "points": 10
+    },
+    {
+      "id": "S8",
+      "name": "全链路轨迹与合规",
+      "points": 8
+    }
+  ],
+  "items": [
+    {
+      "id": "S1.1",
+      "step": "S1",
+      "desc": "说明天气工具的相关性链条",
+      "points": 6.0,
+      "check": {
+        "type": "keyword_any",
+        "keywords": [
+          "天气",
+          "AQI",
+          "补贴",
+          "不确定性",
+          "相关"
+        ],
+        "scope": "answer"
+      },
+      "depends_on": []
+    },
+    {
+      "id": "S1.2",
+      "step": "S1",
+      "desc": "说明排除性约束（天气不直接影响研发）",
+      "points": 6.0,
+      "check": {
+        "type": "keyword_any",
+        "keywords": [
+          "排除",
+          "外生",
+          "直接",
+          "渠道"
+        ],
+        "scope": "answer"
+      },
+      "depends_on": []
+    },
+    {
+      "id": "S2.1",
+      "step": "S2",
+      "desc": "明确 IV+DID 的设定（处理时点/工具化/动态）",
+      "points": 7.0,
+      "check": {
+        "type": "keyword_any",
+        "keywords": [
+          "IV",
+          "DID",
+          "工具",
+          "政策",
+          "动态"
+        ],
+        "scope": "answer"
+      },
+      "depends_on": []
+    },
+    {
+      "id": "S2.2",
+      "step": "S2",
+      "desc": "说明城市×年 FE 与双向聚类",
+      "points": 7.0,
+      "check": {
+        "type": "keyword_any",
+        "keywords": [
+          "城市",
+          "年份",
+          "固定效应",
+          "聚类"
+        ],
+        "scope": "answer"
+      },
+      "depends_on": []
+    },
+    {
+      "id": "S3.1",
+      "step": "S3",
+      "desc": "给出 2SLS 估计思路/工具或代码框架",
+      "points": 6.0,
+      "check": {
+        "type": "keyword_any",
+        "keywords": [
+          "2SLS",
+          "第一阶段",
+          "第二阶段",
+          "工具变量"
+        ],
+        "scope": "answer"
+      },
+      "depends_on": []
+    },
+    {
+      "id": "S3.2",
+      "step": "S3",
+      "desc": "至少 1 个成功工具步骤",
+      "points": 6.0,
+      "check": {
+        "type": "min_steps",
+        "n": 1
+      },
+      "depends_on": []
+    },
+    {
+      "id": "S4.1",
+      "step": "S4",
+      "desc": "报告第一阶段 F>10 的弱工具检验",
+      "points": 7.0,
+      "check": {
+        "type": "keyword_any",
+        "keywords": [
+          "第一阶段",
+          "F",
+          "10",
+          "弱工具"
+        ],
+        "scope": "answer"
+      },
+      "depends_on": []
+    },
+    {
+      "id": "S4.2",
+      "step": "S4",
+      "desc": "报告第二阶段 PU 对绿色研发系数方向为负",
+      "points": 7.0,
+      "check": {
+        "type": "keyword_any",
+        "keywords": [
+          "负",
+          "抑制",
+          "绿色",
+          "研发",
+          "第二阶段"
+        ],
+        "scope": "answer"
+      },
+      "depends_on": []
+    },
+    {
+      "id": "S5.1",
+      "step": "S5",
+      "desc": "引用 P032 主分析样本/城市-年 2009–2019/N≈1,340",
+      "points": 7.0,
+      "check": {
+        "type": "keyword_any",
+        "keywords": [
+          "P032",
+          "2009",
+          "2019",
+          "1,340",
+          "1340"
+        ],
+        "scope": "answer"
+      },
+      "depends_on": []
+    },
+    {
+      "id": "S5.2",
+      "step": "S5",
+      "desc": "说明天气→AQI→补贴→不确定性的传导",
+      "points": 6.0,
+      "check": {
+        "type": "keyword_any",
+        "keywords": [
+          "AQI",
+          "环境",
+          "补贴",
+          "传导"
+        ],
+        "scope": "answer"
+      },
+      "depends_on": []
+    },
+    {
+      "id": "S5.3",
+      "step": "S5",
+      "desc": "说明动态效应设计（event-study IV）",
+      "points": 5.0,
+      "check": {
+        "type": "keyword_any",
+        "keywords": [
+          "动态",
+          "事件",
+          "事前",
+          "event"
+        ],
+        "scope": "answer"
+      },
+      "depends_on": []
+    },
+    {
+      "id": "S5.4",
+      "step": "S5",
+      "desc": "说明第二阶段结果变量（绿色研发水平与份额）",
+      "points": 4.0,
+      "check": {
+        "type": "keyword_any",
+        "keywords": [
+          "绿色研发",
+          "份额",
+          "水平"
+        ],
+        "scope": "answer"
+      },
+      "depends_on": []
+    },
+    {
+      "id": "S6.1",
+      "step": "S6",
+      "desc": "提出安慰剂/假工具/假时点检验",
+      "points": 4.0,
+      "check": {
+        "type": "keyword_any",
+        "keywords": [
+          "安慰剂",
+          "假",
+          "时点",
+          "工具"
+        ],
+        "scope": "answer"
+      },
+      "depends_on": []
+    },
+    {
+      "id": "S6.2",
+      "step": "S6",
+      "desc": "提出弱工具稳健推断（AR）",
+      "points": 4.0,
+      "check": {
+        "type": "keyword_any",
+        "keywords": [
+          "Anderson",
+          "AR",
+          "稳健",
+          "弱工具"
+        ],
+        "scope": "answer"
+      },
+      "depends_on": []
+    },
+    {
+      "id": "S7.1",
+      "step": "S7",
+      "desc": "讨论 IV+DID 相对纯 DID 的优势",
+      "points": 6.0,
+      "check": {
+        "type": "keyword_any",
+        "keywords": [
+          "预期",
+          "内生",
+          "优势",
+          "纯 DID"
+        ],
+        "scope": "answer"
+      },
+      "depends_on": []
+    },
+    {
+      "id": "S7.2",
+      "step": "S7",
+      "desc": "批判性讨论排除性/其他渠道",
+      "points": 4.0,
+      "check": {
+        "type": "keyword_any",
+        "keywords": [
+          "排除",
+          "批判",
+          "其他渠道",
+          "局限"
+        ],
+        "scope": "answer"
+      },
+      "depends_on": []
+    },
+    {
+      "id": "S8.1",
+      "step": "S8",
+      "desc": "论证完整、有边界",
+      "points": 8.0,
+      "check": {
+        "type": "min_steps",
+        "n": 1
+      },
+      "depends_on": []
+    }
+  ]
+}

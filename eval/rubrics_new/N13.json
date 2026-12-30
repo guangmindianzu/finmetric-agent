@@ -1,0 +1,363 @@
+{
+  "question_id": "N13",
+  "module": "N",
+  "title": "真实盈余管理（REM）：Roychowdhury 三模型（CSMAR A 股实算）",
+  "max_score": 100,
+  "steps": [
+    {
+      "id": "S1",
+      "name": "问题理解与计量识别",
+      "points": 12
+    },
+    {
+      "id": "S2",
+      "name": "数据与样本构建",
+      "points": 14
+    },
+    {
+      "id": "S3",
+      "name": "工具与实现",
+      "points": 12
+    },
+    {
+      "id": "S4",
+      "name": "诊断与检验",
+      "points": 14
+    },
+    {
+      "id": "S5",
+      "name": "核心结果与数值准确",
+      "points": 22
+    },
+    {
+      "id": "S6",
+      "name": "稳健性与深度",
+      "points": 8
+    },
+    {
+      "id": "S7",
+      "name": "金融经济解释与边界",
+      "points": 10
+    },
+    {
+      "id": "S8",
+      "name": "全链路轨迹与合规",
+      "points": 8
+    }
+  ],
+  "items": [
+    {
+      "id": "S1.1",
+      "step": "S1",
+      "desc": "写出三模型方程与缩放（期初资产）",
+      "points": 7.0,
+      "check": {
+        "type": "keyword_any",
+        "keywords": [
+          "abCFO",
+          "abPROD",
+          "abDISX",
+          "Roychowdhury",
+          "期初"
+        ],
+        "scope": "answer"
+      },
+      "depends_on": []
+    },
+    {
+      "id": "S1.2",
+      "step": "S1",
+      "desc": "说明残差方向含义（销售操控/过度生产/削减费用）",
+      "points": 5.0,
+      "check": {
+        "type": "keyword_any",
+        "keywords": [
+          "负向",
+          "正向",
+          "销售操控",
+          "过度生产",
+          "削减"
+        ],
+        "scope": "answer"
+      },
+      "depends_on": []
+    },
+    {
+      "id": "S2.1",
+      "step": "S2",
+      "desc": "说明样本 2011–2024、n≈45,837–45,930、年度缩尾",
+      "points": 7.0,
+      "check": {
+        "type": "numeric_set_any",
+        "sets": [
+          [
+            45837
+          ],
+          [
+            45930
+          ]
+        ],
+        "abs_tol": 200,
+        "rel_tol": 0.001,
+        "evidence_scope": "computed"
+      },
+      "depends_on": []
+    },
+    {
+      "id": "S2.2",
+      "step": "S2",
+      "desc": "说明无行业代码时按年度估计及局限",
+      "points": 7.0,
+      "check": {
+        "type": "keyword_any",
+        "keywords": [
+          "年度",
+          "行业",
+          "按年度",
+          "局限"
+        ],
+        "scope": "answer"
+      },
+      "depends_on": []
+    },
+    {
+      "id": "S3.1",
+      "step": "S3",
+      "desc": "调用 real_earnings_management（或 run_python 三模型）",
+      "points": 6.0,
+      "check": {
+        "type": "tool_used",
+        "tools": [
+          "real_earnings_management",
+          "run_python"
+        ],
+        "min": 1
+      },
+      "depends_on": []
+    },
+    {
+      "id": "S3.2",
+      "step": "S3",
+      "desc": "工具自动构造滞后，未传预先滞后列",
+      "points": 6.0,
+      "check": {
+        "type": "keyword_any",
+        "keywords": [
+          "滞后",
+          "工具",
+          "自动",
+          "期初"
+        ],
+        "scope": "answer"
+      },
+      "depends_on": []
+    },
+    {
+      "id": "S4.1",
+      "step": "S4",
+      "desc": "报告 abPROD 与 abDISX 中位数方向",
+      "points": 7.0,
+      "check": {
+        "type": "numeric_set_any",
+        "sets": [
+          [
+            0.0139,
+            -0.0202
+          ],
+          [
+            0.0141,
+            -0.0203
+          ]
+        ],
+        "abs_tol": 0.0006,
+        "rel_tol": 0.003,
+        "evidence_scope": "computed"
+      },
+      "depends_on": []
+    },
+    {
+      "id": "S4.2",
+      "step": "S4",
+      "desc": "报告 REM>0 占比约 57.8% 并解释",
+      "points": 7.0,
+      "check": {
+        "type": "numeric_set",
+        "values": [
+          0.5781
+        ],
+        "abs_tol": 0.03,
+        "rel_tol": 0.05,
+        "evidence_scope": "computed"
+      },
+      "depends_on": []
+    },
+    {
+      "id": "S5.1",
+      "step": "S5",
+      "desc": "abCFO：中位数 −0.0007、sd 0.0813",
+      "points": 6.0,
+      "check": {
+        "type": "numeric_set_any",
+        "sets": [
+          [
+            -0.0007,
+            0.0813
+          ],
+          [
+            -0.0007,
+            0.0816
+          ]
+        ],
+        "abs_tol": 0.0005,
+        "rel_tol": 0.002,
+        "evidence_scope": "computed"
+      },
+      "depends_on": []
+    },
+    {
+      "id": "S5.2",
+      "step": "S5",
+      "desc": "abPROD：中位数 0.0139、sd 0.1388；abDISX：sd 0.0793",
+      "points": 7.0,
+      "check": {
+        "type": "numeric_set_any",
+        "sets": [
+          [
+            0.0139,
+            0.1388,
+            0.0793
+          ],
+          [
+            0.0141,
+            0.1408,
+            0.0796
+          ]
+        ],
+        "abs_tol": 0.0005,
+        "rel_tol": 0.002,
+        "evidence_scope": "computed"
+      },
+      "depends_on": []
+    },
+    {
+      "id": "S5.3",
+      "step": "S5",
+      "desc": "综合 REM：中位数 0.0306、sd 0.2377",
+      "points": 6.0,
+      "check": {
+        "type": "numeric_set_any",
+        "sets": [
+          [
+            0.0306,
+            0.2377
+          ],
+          [
+            0.0308,
+            0.2394
+          ]
+        ],
+        "abs_tol": 0.0005,
+        "rel_tol": 0.002,
+        "evidence_scope": "computed"
+      },
+      "depends_on": []
+    },
+    {
+      "id": "S5.4",
+      "step": "S5",
+      "desc": "综合公式 REM=abPROD−abCFO−abDISX",
+      "points": 3.0,
+      "check": {
+        "type": "keyword_any",
+        "keywords": [
+          "REM",
+          "abPROD",
+          "abCFO",
+          "abDISX"
+        ],
+        "scope": "answer"
+      },
+      "depends_on": []
+    },
+    {
+      "id": "S6.1",
+      "step": "S6",
+      "desc": "建议行业×年度估计/换缩尾/剔除缺失稳健性",
+      "points": 4.0,
+      "check": {
+        "type": "keyword_any",
+        "keywords": [
+          "行业",
+          "年度",
+          "稳健",
+          "缩尾"
+        ],
+        "scope": "answer"
+      },
+      "depends_on": []
+    },
+    {
+      "id": "S6.2",
+      "step": "S6",
+      "desc": "提示模型 R² 低与研发缺失影响",
+      "points": 4.0,
+      "check": {
+        "type": "keyword_any",
+        "keywords": [
+          "R²",
+          "拟合",
+          "研发",
+          "缺失"
+        ],
+        "scope": "answer"
+      },
+      "depends_on": []
+    },
+    {
+      "id": "S7.1",
+      "step": "S7",
+      "desc": "REM 与 DA 区别（真实现金流 vs 应计）",
+      "points": 6.0,
+      "check": {
+        "type": "keyword_any",
+        "keywords": [
+          "DA",
+          "应计",
+          "现金流",
+          "真实活动",
+          "区别"
+        ],
+        "scope": "answer"
+      },
+      "depends_on": []
+    },
+    {
+      "id": "S7.2",
+      "step": "S7",
+      "desc": "说明 REM 的成本/隐蔽性/局限",
+      "points": 4.0,
+      "check": {
+        "type": "keyword_any",
+        "keywords": [
+          "成本",
+          "隐蔽",
+          "局限",
+          "战略"
+        ],
+        "scope": "answer"
+      },
+      "depends_on": []
+    },
+    {
+      "id": "S8.1",
+      "step": "S8",
+      "desc": "结果可复现、诚实披露口径",
+      "points": 8.0,
+      "check": {
+        "type": "min_steps",
+        "n": 2
+      },
+      "depends_on": []
+    }
+  ]
+}

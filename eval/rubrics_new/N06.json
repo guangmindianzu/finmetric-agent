@@ -1,0 +1,341 @@
+{
+  "question_id": "N06",
+  "module": "N",
+  "title": "个股层面滚动市场模型：异常成交量与历史窗口长度（设计题）",
+  "max_score": 100,
+  "steps": [
+    {
+      "id": "S1",
+      "name": "问题理解与计量识别",
+      "points": 12
+    },
+    {
+      "id": "S2",
+      "name": "数据与样本构建",
+      "points": 14
+    },
+    {
+      "id": "S3",
+      "name": "工具与实现",
+      "points": 12
+    },
+    {
+      "id": "S4",
+      "name": "诊断与检验",
+      "points": 14
+    },
+    {
+      "id": "S5",
+      "name": "核心结果与数值准确",
+      "points": 22
+    },
+    {
+      "id": "S6",
+      "name": "稳健性与深度",
+      "points": 8
+    },
+    {
+      "id": "S7",
+      "name": "金融经济解释与边界",
+      "points": 10
+    },
+    {
+      "id": "S8",
+      "name": "全链路轨迹与合规",
+      "points": 8
+    }
+  ],
+  "items": [
+    {
+      "id": "S1.1",
+      "step": "S1",
+      "desc": "给出滚动正常成交量模型公式与事件日异常量 AV 定义",
+      "points": 6.0,
+      "check": {
+        "type": "keyword_any",
+        "keywords": [
+          "滚动",
+          "正常成交量",
+          "AV",
+          "实际",
+          "预测"
+        ],
+        "scope": "answer"
+      },
+      "depends_on": []
+    },
+    {
+      "id": "S1.2",
+      "step": "S1",
+      "desc": "明确事件窗不含事件日/留 gap",
+      "points": 6.0,
+      "check": {
+        "type": "keyword_any",
+        "keywords": [
+          "不含",
+          "事件日",
+          "窗口",
+          "τ−1",
+          "gap"
+        ],
+        "scope": "answer"
+      },
+      "depends_on": []
+    },
+    {
+      "id": "S2.1",
+      "step": "S2",
+      "desc": "说明估计窗 [τ−L, τ−1] 与 L=120/250 的安排",
+      "points": 7.0,
+      "check": {
+        "type": "keyword_any",
+        "keywords": [
+          "120",
+          "250",
+          "估计窗",
+          "交易日"
+        ],
+        "scope": "answer"
+      },
+      "depends_on": []
+    },
+    {
+      "id": "S2.2",
+      "step": "S2",
+      "desc": "说明数据要求（个股日成交量、市场成交量/收益、停牌处理）",
+      "points": 7.0,
+      "check": {
+        "type": "keyword_any",
+        "keywords": [
+          "日度",
+          "成交量",
+          "市场",
+          "停牌",
+          "数据"
+        ],
+        "scope": "answer"
+      },
+      "depends_on": []
+    },
+    {
+      "id": "S3.1",
+      "step": "S3",
+      "desc": "给出可复现的滚动回归代码框架",
+      "points": 6.0,
+      "check": {
+        "type": "keyword_any",
+        "keywords": [
+          "for",
+          "rolling",
+          "OLS",
+          "predict",
+          "代码"
+        ],
+        "scope": "answer"
+      },
+      "depends_on": []
+    },
+    {
+      "id": "S3.2",
+      "step": "S3",
+      "desc": "代码包含窗口不含事件日/前视防护",
+      "points": 6.0,
+      "check": {
+        "type": "keyword_any",
+        "keywords": [
+          "shift",
+          "rolling",
+          "前视",
+          "不含"
+        ],
+        "scope": "answer"
+      },
+      "depends_on": []
+    },
+    {
+      "id": "S4.1",
+      "step": "S4",
+      "desc": "讨论 L=120 vs 250 稳定性与结构变化权衡",
+      "points": 7.0,
+      "check": {
+        "type": "keyword_any",
+        "keywords": [
+          "稳定",
+          "结构变化",
+          "偏差",
+          "方差",
+          "权衡"
+        ],
+        "scope": "answer"
+      },
+      "depends_on": []
+    },
+    {
+      "id": "S4.2",
+      "step": "S4",
+      "desc": "解释全样本估计的前视偏差",
+      "points": 7.0,
+      "check": {
+        "type": "keyword_any",
+        "keywords": [
+          "全样本",
+          "前视",
+          "未来",
+          "污染"
+        ],
+        "scope": "answer"
+      },
+      "depends_on": []
+    },
+    {
+      "id": "S5.1",
+      "step": "S5",
+      "desc": "AV 构造正确（实际−预测/标准化）与事件日聚合",
+      "points": 8.0,
+      "check": {
+        "type": "keyword_any",
+        "keywords": [
+          "实际",
+          "预测",
+          "残差",
+          "标准化"
+        ],
+        "scope": "answer"
+      },
+      "depends_on": []
+    },
+    {
+      "id": "S5.2",
+      "step": "S5",
+      "desc": "说明窗口含事件日会污染正常量估计",
+      "points": 6.0,
+      "check": {
+        "type": "keyword_any",
+        "keywords": [
+          "事件日",
+          "污染",
+          "正常量",
+          "估计"
+        ],
+        "scope": "answer"
+      },
+      "depends_on": []
+    },
+    {
+      "id": "S5.3",
+      "step": "S5",
+      "desc": "事件研究推断考虑事件层面聚合/横截面相关",
+      "points": 4.0,
+      "check": {
+        "type": "keyword_any",
+        "keywords": [
+          "事件层面",
+          "聚合",
+          "横截面",
+          "相关"
+        ],
+        "scope": "answer"
+      },
+      "depends_on": []
+    },
+    {
+      "id": "S5.4",
+      "step": "S5",
+      "desc": "给出 L=120/250 的对比设计（窗口/样本/诊断）",
+      "points": 4.0,
+      "check": {
+        "type": "keyword_any",
+        "keywords": [
+          "120",
+          "250",
+          "对比",
+          "样本"
+        ],
+        "scope": "answer"
+      },
+      "depends_on": []
+    },
+    {
+      "id": "S6.1",
+      "step": "S6",
+      "desc": "提出稳健性：换窗口、剔除事件窗、安慰剂",
+      "points": 4.0,
+      "check": {
+        "type": "keyword_any",
+        "keywords": [
+          "稳健",
+          "安慰剂",
+          "剔除",
+          "窗口"
+        ],
+        "scope": "answer"
+      },
+      "depends_on": []
+    },
+    {
+      "id": "S6.2",
+      "step": "S6",
+      "desc": "提示模型误设与趋势/季节性控制（或稳健性/敏感性）",
+      "points": 4.0,
+      "check": {
+        "type": "keyword_any",
+        "keywords": [
+          "趋势",
+          "季节",
+          "误设",
+          "模型设定",
+          "遗漏",
+          "控制",
+          "稳健",
+          "敏感"
+        ],
+        "scope": "answer"
+      },
+      "depends_on": []
+    },
+    {
+      "id": "S7.1",
+      "step": "S7",
+      "desc": "讨论 AV 非因果（信息冲击需识别策略）",
+      "points": 6.0,
+      "check": {
+        "type": "keyword_any",
+        "keywords": [
+          "因果",
+          "信息冲击",
+          "混杂"
+        ],
+        "scope": "answer"
+      },
+      "depends_on": []
+    },
+    {
+      "id": "S7.2",
+      "step": "S7",
+      "desc": "说明经济含义（异常放量=信息/流动性冲击）",
+      "points": 4.0,
+      "check": {
+        "type": "keyword_any",
+        "keywords": [
+          "信息",
+          "流动性",
+          "关注",
+          "交易"
+        ],
+        "scope": "answer"
+      },
+      "depends_on": []
+    },
+    {
+      "id": "S8.1",
+      "step": "S8",
+      "desc": "设计完整、可执行",
+      "points": 8.0,
+      "check": {
+        "type": "min_steps",
+        "n": 1
+      },
+      "depends_on": []
+    }
+  ]
+}

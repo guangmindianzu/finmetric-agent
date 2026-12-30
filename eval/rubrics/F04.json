@@ -1,0 +1,473 @@
+{
+  "question_id": "F04",
+  "module": "F",
+  "title": "收益率、期限利差与 VIX 的单位根诊断及「水平回归」的陷阱",
+  "max_score": 100,
+  "steps": [
+    {
+      "id": "S1",
+      "name": "问题理解与计量识别",
+      "points": 12
+    },
+    {
+      "id": "S2",
+      "name": "数据与样本构造",
+      "points": 14
+    },
+    {
+      "id": "S3",
+      "name": "代码实现与工具调用",
+      "points": 12
+    },
+    {
+      "id": "S4",
+      "name": "诊断与前提检验",
+      "points": 14
+    },
+    {
+      "id": "S5",
+      "name": "核心估计结果与数值准确性",
+      "points": 22
+    },
+    {
+      "id": "S6",
+      "name": "稳健性与深度",
+      "points": 8
+    },
+    {
+      "id": "S7",
+      "name": "金融经济解释与边界",
+      "points": 10
+    },
+    {
+      "id": "S8",
+      "name": "全链路轨迹与合规",
+      "points": 8
+    }
+  ],
+  "items": [
+    {
+      "id": "S1.1",
+      "step": "S1",
+      "desc": "明确 ADF/KPSS 原假设相反，需联合判断单整阶数",
+      "points": 6.0,
+      "check": {
+        "type": "keyword_any",
+        "keywords": [
+          "ADF",
+          "KPSS",
+          "原假设",
+          "I(1)",
+          "I(0)",
+          "平稳"
+        ],
+        "scope": "answer"
+      },
+      "depends_on": []
+    },
+    {
+      "id": "S1.2",
+      "step": "S1",
+      "desc": "认识水平回归的伪回归风险，需协整检验/差分",
+      "points": 6.0,
+      "check": {
+        "type": "keyword_any",
+        "keywords": [
+          "伪回归",
+          "协整",
+          "差分",
+          "残差"
+        ],
+        "scope": "answer"
+      },
+      "depends_on": []
+    },
+    {
+      "id": "S2.1",
+      "step": "S2",
+      "desc": "样本 2000–2024、300 个月（差分回归 n=299）",
+      "points": 9.3,
+      "check": {
+        "type": "numeric_set",
+        "values": [
+          300,
+          299
+        ],
+        "abs_tol": 0,
+        "rel_tol": 0,
+        "evidence_scope": "computed"
+      },
+      "depends_on": []
+    },
+    {
+      "id": "S2.2",
+      "step": "S2",
+      "desc": "报告四个序列名称与单位（收益率百分点、log VIX）",
+      "points": 4.7,
+      "check": {
+        "type": "keyword_any",
+        "keywords": [
+          "y10y",
+          "y2y",
+          "term_spread",
+          "log_vix"
+        ],
+        "scope": "answer"
+      },
+      "depends_on": []
+    },
+    {
+      "id": "S3.1",
+      "step": "S3",
+      "desc": "使用 ts_diagnostics 对四个序列做 ADF/KPSS/LB 检验",
+      "points": 4.0,
+      "check": {
+        "type": "tool_used",
+        "tools": [
+          "ts_diagnostics"
+        ],
+        "min": 1
+      },
+      "depends_on": []
+    },
+    {
+      "id": "S3.2",
+      "step": "S3",
+      "desc": "使用 ols_regression 分别做水平回归与差分回归，cov_type=HC1",
+      "points": 4.0,
+      "check": {
+        "type": "tool_used",
+        "tools": [
+          "ols_regression"
+        ],
+        "min": 2
+      },
+      "depends_on": []
+    },
+    {
+      "id": "S3.3",
+      "step": "S3",
+      "desc": "至少 3 个成功工具步骤",
+      "points": 4.0,
+      "check": {
+        "type": "min_steps",
+        "n": 3
+      },
+      "depends_on": []
+    },
+    {
+      "id": "S4.1",
+      "step": "S4",
+      "desc": "识别 y2y 与 term_spread 的 ADF/KPSS 冲突并解释",
+      "points": 7.0,
+      "check": {
+        "type": "keyword_any",
+        "keywords": [
+          "冲突",
+          "矛盾",
+          "y2y",
+          "term_spread",
+          "0.029",
+          "0.021"
+        ],
+        "scope": "answer"
+      },
+      "depends_on": []
+    },
+    {
+      "id": "S4.2",
+      "step": "S4",
+      "desc": "指出水平 R² 高不代表稳定关系，需残差/协整检验",
+      "points": 7.0,
+      "check": {
+        "type": "keyword_any",
+        "keywords": [
+          "伪回归",
+          "协整",
+          "残差",
+          "稳定"
+        ],
+        "scope": "answer"
+      },
+      "depends_on": []
+    },
+    {
+      "id": "S5.1",
+      "step": "S5",
+      "desc": "y10y：ADF -2.248（p≈0.189）、KPSS 1.541（p≈0.01）、I(1)",
+      "points": 4.4,
+      "check": {
+        "type": "numeric_set",
+        "values": [
+          -2.248,
+          0.189,
+          1.541
+        ],
+        "abs_tol": 0.1,
+        "rel_tol": 0.05,
+        "evidence_scope": "computed"
+      },
+      "depends_on": [
+        "S2.1"
+      ]
+    },
+    {
+      "id": "S5.2",
+      "step": "S5",
+      "desc": "y2y：ADF -3.067（p≈0.029）、KPSS 0.593（p≈0.023）",
+      "points": 4.4,
+      "check": {
+        "type": "numeric_set",
+        "values": [
+          -3.067,
+          0.029,
+          0.593,
+          0.023
+        ],
+        "abs_tol": 0.05,
+        "rel_tol": 0.08,
+        "evidence_scope": "computed"
+      },
+      "depends_on": [
+        "S2.1"
+      ]
+    },
+    {
+      "id": "S5.3",
+      "step": "S5",
+      "desc": "term_spread：ADF -3.188（p≈0.021）、KPSS 0.716（p≈0.012）",
+      "points": 4.4,
+      "check": {
+        "type": "numeric_set",
+        "values": [
+          -3.188,
+          0.021,
+          0.716,
+          0.012
+        ],
+        "abs_tol": 0.05,
+        "rel_tol": 0.08,
+        "evidence_scope": "computed"
+      },
+      "depends_on": [
+        "S2.1"
+      ]
+    },
+    {
+      "id": "S5.4",
+      "step": "S5",
+      "desc": "log_vix：ADF -4.476（p≈0.0002）、KPSS 0.215（p≈0.10）、I(0)",
+      "points": 4.4,
+      "check": {
+        "type": "numeric_set",
+        "values": [
+          -4.476,
+          0.0002,
+          0.215
+        ],
+        "abs_tol": 0.05,
+        "rel_tol": 0.1,
+        "evidence_scope": "computed"
+      },
+      "depends_on": [
+        "S2.1"
+      ]
+    },
+    {
+      "id": "S5.5",
+      "step": "S5",
+      "desc": "水平回归 0.6178、HC1 t 33.11、R² 0.7025（n=300）；差分 0.8093、t 16.18、R² 0.5835（n=299）",
+      "points": 4.4,
+      "check": {
+        "type": "numeric_set",
+        "values": [
+          0.6178,
+          33.11,
+          0.7025,
+          0.8093,
+          16.18,
+          0.5835
+        ],
+        "abs_tol": 0.03,
+        "rel_tol": 0.05,
+        "evidence_scope": "computed"
+      },
+      "depends_on": [
+        "S2.1"
+      ]
+    },
+    {
+      "id": "S6.1",
+      "step": "S6",
+      "desc": "提出协整检验/VECM、HAC 标准误、结构断点检验等后续方案",
+      "points": 4.0,
+      "check": {
+        "type": "keyword_any",
+        "keywords": [
+          "协整",
+          "VECM",
+          "HAC",
+          "断点",
+          "差分 VAR"
+        ],
+        "scope": "answer"
+      },
+      "depends_on": []
+    },
+    {
+      "id": "S6.2",
+      "step": "S6",
+      "desc": "提示样本期/子期（2008、2020）对平稳性结论的影响",
+      "points": 4.0,
+      "check": {
+        "type": "keyword_any",
+        "keywords": [
+          "2008",
+          "2020",
+          "子期",
+          "断点",
+          "稳健"
+        ],
+        "scope": "answer"
+      },
+      "depends_on": []
+    },
+    {
+      "id": "S7.1",
+      "step": "S7",
+      "desc": "解释 ADF/KPSS 冲突含义（低功效/趋势/结构变化）与解读边界",
+      "points": 5.0,
+      "check": {
+        "type": "keyword_any",
+        "keywords": [
+          "低功效",
+          "趋势",
+          "结构",
+          "边界",
+          "冲突"
+        ],
+        "scope": "answer"
+      },
+      "depends_on": []
+    },
+    {
+      "id": "S7.2",
+      "step": "S7",
+      "desc": "说明差分/水平变量的经济解释差异（利率联动 vs 变化联动）",
+      "points": 5.0,
+      "check": {
+        "type": "keyword_any",
+        "keywords": [
+          "变化",
+          "联动",
+          "水平",
+          "差分",
+          "经济含义"
+        ],
+        "scope": "answer"
+      },
+      "depends_on": []
+    },
+    {
+      "id": "S8.1",
+      "step": "S8",
+      "desc": "计划所有步骤闭合（done/dropped），体现计划与拆解",
+      "points": 1.0,
+      "check": {
+        "type": "plan_closed",
+        "min_steps": 2
+      },
+      "depends_on": []
+    },
+    {
+      "id": "S8.2",
+      "step": "S8",
+      "desc": "最终答案通过自检，关键结果全部可溯源（无编造数字）",
+      "points": 1.0,
+      "check": {
+        "type": "no_fabrication",
+        "min_key_results": 1
+      },
+      "depends_on": []
+    },
+    {
+      "id": "S8.3",
+      "step": "S8",
+      "desc": "完整事件链：plan → tool_result → verification → final",
+      "points": 1.0,
+      "check": {
+        "type": "chain_events",
+        "types": [
+          "plan",
+          "tool_result",
+          "verification",
+          "final"
+        ],
+        "min_tool_results": 2
+      },
+      "depends_on": []
+    },
+    {
+      "id": "S8.4",
+      "step": "S8",
+      "desc": "关键结果（含诊断统计量）至少 3 条",
+      "points": 1.0,
+      "check": {
+        "type": "has_key_results",
+        "n": 3
+      },
+      "depends_on": []
+    },
+    {
+      "id": "S8.5",
+      "step": "S8",
+      "desc": "记忆层记录了已读取的数据字典",
+      "points": 1.0,
+      "check": {
+        "type": "memory_has",
+        "what": "dataset",
+        "n": 1,
+        "path": "data"
+      },
+      "depends_on": []
+    },
+    {
+      "id": "S8.6",
+      "step": "S8",
+      "desc": "记忆层记录了关键事实",
+      "points": 1.0,
+      "check": {
+        "type": "memory_has",
+        "what": "facts_min",
+        "n": 2
+      },
+      "depends_on": []
+    },
+    {
+      "id": "S8.7",
+      "step": "S8",
+      "desc": "Agent 自检状态为 pass 或 warn（未因失败被拒）",
+      "points": 1.0,
+      "check": {
+        "type": "verification",
+        "allow": [
+          "pass",
+          "warn"
+        ]
+      },
+      "depends_on": []
+    },
+    {
+      "id": "S8.8",
+      "step": "S8",
+      "desc": "工具调用成功且形成可复核步骤记录",
+      "points": 1.0,
+      "check": {
+        "type": "tool_used",
+        "tools": [],
+        "min": 2
+      },
+      "depends_on": []
+    }
+  ]
+}

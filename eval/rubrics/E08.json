@@ -1,0 +1,408 @@
+{
+  "question_id": "E08",
+  "module": "E",
+  "title": "剔除爱尔兰后，英国合成控制效应消失：donor pool 敏感性",
+  "max_score": 100,
+  "steps": [
+    {
+      "id": "S1",
+      "name": "问题理解与计量识别",
+      "points": 12
+    },
+    {
+      "id": "S2",
+      "name": "数据与样本构造",
+      "points": 14
+    },
+    {
+      "id": "S3",
+      "name": "代码实现与工具调用",
+      "points": 12
+    },
+    {
+      "id": "S4",
+      "name": "诊断与前提检验",
+      "points": 14
+    },
+    {
+      "id": "S5",
+      "name": "核心估计结果与数值准确性",
+      "points": 22
+    },
+    {
+      "id": "S6",
+      "name": "稳健性与深度",
+      "points": 8
+    },
+    {
+      "id": "S7",
+      "name": "金融经济解释与边界",
+      "points": 10
+    },
+    {
+      "id": "S8",
+      "name": "全链路轨迹与合规",
+      "points": 8
+    }
+  ],
+  "items": [
+    {
+      "id": "S1.1",
+      "step": "S1",
+      "desc": "说明 donor pool 选择影响合成控制反事实与结论稳健性",
+      "points": 6.0,
+      "check": {
+        "type": "keyword_any",
+        "keywords": [
+          "donor",
+          "对照池",
+          "稳健",
+          "敏感性",
+          "反事实"
+        ],
+        "scope": "answer"
+      },
+      "depends_on": []
+    },
+    {
+      "id": "S1.2",
+      "step": "S1",
+      "desc": "说明 IRL 权重高与 GDP 跨国转移/税基扭曲问题",
+      "points": 6.0,
+      "check": {
+        "type": "keyword_any",
+        "keywords": [
+          "IRL",
+          "爱尔兰",
+          "转移",
+          "GDP",
+          "扭曲"
+        ],
+        "scope": "answer"
+      },
+      "depends_on": []
+    },
+    {
+      "id": "S2.1",
+      "step": "S2",
+      "desc": "对照池 19 国（剔除 IRL）、处理前 16 期、处理后 9 期",
+      "points": 9.3,
+      "check": {
+        "type": "numeric_set",
+        "values": [
+          19,
+          16,
+          9
+        ],
+        "abs_tol": 0,
+        "rel_tol": 0,
+        "evidence_scope": "computed"
+      },
+      "depends_on": []
+    },
+    {
+      "id": "S2.2",
+      "step": "S2",
+      "desc": "处理单位 GBR、处理时点 2016、结果 gdp_pc 保持不变",
+      "points": 4.7,
+      "check": {
+        "type": "keyword_any",
+        "keywords": [
+          "GBR",
+          "2016",
+          "gdp_pc"
+        ],
+        "scope": "answer"
+      },
+      "depends_on": []
+    },
+    {
+      "id": "S3.1",
+      "step": "S3",
+      "desc": "使用 synthetic_control 并以 donors 列表剔除 IRL 重跑",
+      "points": 6.0,
+      "check": {
+        "type": "tool_used",
+        "tools": [
+          "synthetic_control"
+        ],
+        "min": 1
+      },
+      "depends_on": []
+    },
+    {
+      "id": "S3.2",
+      "step": "S3",
+      "desc": "至少 2 个成功工具步骤，且包含对照 E05 与 E08 的比较",
+      "points": 6.0,
+      "check": {
+        "type": "min_steps",
+        "n": 2
+      },
+      "depends_on": []
+    },
+    {
+      "id": "S4.1",
+      "step": "S4",
+      "desc": "工具字段确认安慰剂 p>0.10（不显著）",
+      "points": 7.0,
+      "check": {
+        "type": "tool_field",
+        "tool": "synthetic_control",
+        "path": "placebo.p_value",
+        "min_count": 1,
+        "op": ">",
+        "value": 0.1
+      },
+      "depends_on": []
+    },
+    {
+      "id": "S4.2",
+      "step": "S4",
+      "desc": "指出 pre-fit 变差（R² 从 0.887 降至 0.652）与 post gap 从 -17,729 缩至 -959",
+      "points": 7.0,
+      "check": {
+        "type": "keyword_any",
+        "keywords": [
+          "0.652",
+          "3952",
+          "-959",
+          "-958",
+          "消失",
+          "变差"
+        ],
+        "scope": "answer"
+      },
+      "depends_on": []
+    },
+    {
+      "id": "S5.1",
+      "step": "S5",
+      "desc": "pre RMSPE≈3952.47、pre R²≈0.6524、post RMSPE≈2264.28、比值≈0.5729",
+      "points": 9.4,
+      "check": {
+        "type": "numeric_set",
+        "values": [
+          3952.47,
+          0.6524,
+          2264.28,
+          0.5729
+        ],
+        "abs_tol": 0.08,
+        "rel_tol": 0.03,
+        "evidence_scope": "computed"
+      },
+      "depends_on": [
+        "S2.1"
+      ]
+    },
+    {
+      "id": "S5.2",
+      "step": "S5",
+      "desc": "post 平均 gap≈-958.57 美元",
+      "points": 6.3,
+      "check": {
+        "type": "numeric",
+        "expected": -958.57,
+        "abs_tol": 5.0,
+        "rel_tol": 0.02,
+        "evidence_scope": "computed"
+      },
+      "depends_on": [
+        "S2.1"
+      ]
+    },
+    {
+      "id": "S5.3",
+      "step": "S5",
+      "desc": "安慰剂 p≈0.947、排名 19/19、中位数≈3.2435",
+      "points": 6.3,
+      "check": {
+        "type": "numeric_set",
+        "values": [
+          0.947,
+          19,
+          3.2435
+        ],
+        "abs_tol": 0.05,
+        "rel_tol": 0.05,
+        "evidence_scope": "computed"
+      },
+      "depends_on": [
+        "S2.1"
+      ]
+    },
+    {
+      "id": "S6.1",
+      "step": "S6",
+      "desc": "提出进一步 donor 留一/替代结果（不变价、log、增速）稳健性",
+      "points": 4.0,
+      "check": {
+        "type": "keyword_any",
+        "keywords": [
+          "留一",
+          "替代结果",
+          "不变价",
+          "log",
+          "增速",
+          "稳健"
+        ],
+        "scope": "answer"
+      },
+      "depends_on": []
+    },
+    {
+      "id": "S6.2",
+      "step": "S6",
+      "desc": "建议预先设定 donor pool 并报告全部权重/pre-fit/安慰剂",
+      "points": 4.0,
+      "check": {
+        "type": "keyword_any",
+        "keywords": [
+          "预先",
+          "设定",
+          "权重",
+          "pre-fit"
+        ],
+        "scope": "answer"
+      },
+      "depends_on": []
+    },
+    {
+      "id": "S7.1",
+      "step": "S7",
+      "desc": "结论：效应消失且 p=0.947，E05 结果不稳健、不能声称脱欧效应",
+      "points": 5.0,
+      "check": {
+        "type": "keyword_any",
+        "keywords": [
+          "不稳健",
+          "消失",
+          "0.947",
+          "结论"
+        ],
+        "scope": "answer"
+      },
+      "depends_on": []
+    },
+    {
+      "id": "S7.2",
+      "step": "S7",
+      "desc": "说明 donor 选择偏差与合成控制因果推断的边界",
+      "points": 5.0,
+      "check": {
+        "type": "keyword_any",
+        "keywords": [
+          "donor",
+          "选择",
+          "边界",
+          "因果",
+          "局限"
+        ],
+        "scope": "answer"
+      },
+      "depends_on": []
+    },
+    {
+      "id": "S8.1",
+      "step": "S8",
+      "desc": "计划所有步骤闭合（done/dropped），体现计划与拆解",
+      "points": 1.0,
+      "check": {
+        "type": "plan_closed",
+        "min_steps": 2
+      },
+      "depends_on": []
+    },
+    {
+      "id": "S8.2",
+      "step": "S8",
+      "desc": "最终答案通过自检，关键结果全部可溯源（无编造数字）",
+      "points": 1.0,
+      "check": {
+        "type": "no_fabrication",
+        "min_key_results": 1
+      },
+      "depends_on": []
+    },
+    {
+      "id": "S8.3",
+      "step": "S8",
+      "desc": "完整事件链：plan → tool_result → verification → final",
+      "points": 1.0,
+      "check": {
+        "type": "chain_events",
+        "types": [
+          "plan",
+          "tool_result",
+          "verification",
+          "final"
+        ],
+        "min_tool_results": 2
+      },
+      "depends_on": []
+    },
+    {
+      "id": "S8.4",
+      "step": "S8",
+      "desc": "关键结果（含诊断统计量）至少 3 条",
+      "points": 1.0,
+      "check": {
+        "type": "has_key_results",
+        "n": 3
+      },
+      "depends_on": []
+    },
+    {
+      "id": "S8.5",
+      "step": "S8",
+      "desc": "记忆层记录了已读取的数据字典",
+      "points": 1.0,
+      "check": {
+        "type": "memory_has",
+        "what": "dataset",
+        "n": 1,
+        "path": "data"
+      },
+      "depends_on": []
+    },
+    {
+      "id": "S8.6",
+      "step": "S8",
+      "desc": "记忆层记录了关键事实",
+      "points": 1.0,
+      "check": {
+        "type": "memory_has",
+        "what": "facts_min",
+        "n": 2
+      },
+      "depends_on": []
+    },
+    {
+      "id": "S8.7",
+      "step": "S8",
+      "desc": "Agent 自检状态为 pass 或 warn（未因失败被拒）",
+      "points": 1.0,
+      "check": {
+        "type": "verification",
+        "allow": [
+          "pass",
+          "warn"
+        ]
+      },
+      "depends_on": []
+    },
+    {
+      "id": "S8.8",
+      "step": "S8",
+      "desc": "工具调用成功且形成可复核步骤记录",
+      "points": 1.0,
+      "check": {
+        "type": "tool_used",
+        "tools": [],
+        "min": 2
+      },
+      "depends_on": []
+    }
+  ]
+}

@@ -1,0 +1,344 @@
+{
+  "question_id": "N03",
+  "module": "N",
+  "title": "世界银行人均 GDP 的世界地图 choropleth",
+  "max_score": 100,
+  "steps": [
+    {
+      "id": "S1",
+      "name": "问题理解与计量识别",
+      "points": 12
+    },
+    {
+      "id": "S2",
+      "name": "数据与样本构建",
+      "points": 14
+    },
+    {
+      "id": "S3",
+      "name": "工具与实现",
+      "points": 12
+    },
+    {
+      "id": "S4",
+      "name": "诊断与检验",
+      "points": 14
+    },
+    {
+      "id": "S5",
+      "name": "核心结果与数值准确",
+      "points": 22
+    },
+    {
+      "id": "S6",
+      "name": "稳健性与深度",
+      "points": 8
+    },
+    {
+      "id": "S7",
+      "name": "金融经济解释与边界",
+      "points": 10
+    },
+    {
+      "id": "S8",
+      "name": "全链路轨迹与合规",
+      "points": 8
+    }
+  ],
+  "items": [
+    {
+      "id": "S1.1",
+      "step": "S1",
+      "desc": "说明 gdp_pc 右偏/跨数量级需取 log 上色",
+      "points": 7.0,
+      "check": {
+        "type": "keyword_any",
+        "keywords": [
+          "log",
+          "对数",
+          "右偏",
+          "量级",
+          "偏态"
+        ],
+        "scope": "answer"
+      },
+      "depends_on": []
+    },
+    {
+      "id": "S1.2",
+      "step": "S1",
+      "desc": "说明地图合规要求（标准底图、港澳台标注）",
+      "points": 5.0,
+      "check": {
+        "type": "keyword_any",
+        "keywords": [
+          "标准",
+          "底图",
+          "台湾",
+          "香港",
+          "澳门",
+          "合规"
+        ],
+        "scope": "answer"
+      },
+      "depends_on": []
+    },
+    {
+      "id": "S2.1",
+      "step": "S2",
+      "desc": "取 2023 子样本并说明缺失处理（填灰+无数据图例）",
+      "points": 8.0,
+      "check": {
+        "type": "keyword_any",
+        "keywords": [
+          "2023",
+          "缺失",
+          "灰色",
+          "无数据",
+          "图例"
+        ],
+        "scope": "answer"
+      },
+      "depends_on": []
+    },
+    {
+      "id": "S2.2",
+      "step": "S2",
+      "desc": "说明 iso3 键合并与世界底图匹配",
+      "points": 6.0,
+      "check": {
+        "type": "keyword_any",
+        "keywords": [
+          "iso3",
+          "合并",
+          "底图",
+          "匹配"
+        ],
+        "scope": "answer"
+      },
+      "depends_on": []
+    },
+    {
+      "id": "S3.1",
+      "step": "S3",
+      "desc": "给出可复现 geopandas 或 plotly 绘图代码",
+      "points": 6.0,
+      "check": {
+        "type": "tool_used",
+        "tools": [
+          "run_python",
+          "load_knowledge"
+        ],
+        "min": 1
+      },
+      "depends_on": []
+    },
+    {
+      "id": "S3.2",
+      "step": "S3",
+      "desc": "代码覆盖 merge/列映射/缺失/色标/图例",
+      "points": 6.0,
+      "check": {
+        "type": "keyword_any",
+        "keywords": [
+          "geopandas",
+          "plotly",
+          "choropleth",
+          "merge",
+          "cmap"
+        ],
+        "scope": "answer"
+      },
+      "depends_on": []
+    },
+    {
+      "id": "S4.1",
+      "step": "S4",
+      "desc": "报告 2023 有值国家数 204、缺失数 13 与缺失率（5.99%/0.0599 均可）",
+      "points": 8.0,
+      "check": {
+        "type": "keyword_any",
+        "keywords": [
+          "204",
+          "13",
+          "5.99",
+          "0.0599",
+          "6.0%"
+        ],
+        "scope": "answer"
+      },
+      "depends_on": []
+    },
+    {
+      "id": "S4.2",
+      "step": "S4",
+      "desc": "报告最高/最低国家与数值（摩纳哥 257,452；布隆迪 249.8）",
+      "points": 6.0,
+      "check": {
+        "type": "numeric_set",
+        "values": [
+          257452.18,
+          249.8
+        ],
+        "abs_tol": 5,
+        "rel_tol": 0.02,
+        "evidence_scope": "computed"
+      },
+      "depends_on": []
+    },
+    {
+      "id": "S5.1",
+      "step": "S5",
+      "desc": "2023 总国家数 217、非缺失 204",
+      "points": 6.0,
+      "check": {
+        "type": "numeric_set",
+        "values": [
+          217,
+          204
+        ],
+        "abs_tol": 1,
+        "rel_tol": 0.0001,
+        "evidence_scope": "computed"
+      },
+      "depends_on": []
+    },
+    {
+      "id": "S5.2",
+      "step": "S5",
+      "desc": "地区分布：ECA 57、SSA 46、LAC 38",
+      "points": 6.0,
+      "check": {
+        "type": "numeric_set",
+        "values": [
+          57,
+          46,
+          38
+        ],
+        "abs_tol": 1,
+        "rel_tol": 0.0001,
+        "evidence_scope": "computed"
+      },
+      "depends_on": []
+    },
+    {
+      "id": "S5.3",
+      "step": "S5",
+      "desc": "最高在欧洲与中亚、最低在撒哈拉以南非洲",
+      "points": 5.0,
+      "check": {
+        "type": "keyword_any",
+        "keywords": [
+          "Europe",
+          "Central Asia",
+          "Sub-Saharan",
+          "摩纳哥",
+          "布隆迪"
+        ],
+        "scope": "answer"
+      },
+      "depends_on": []
+    },
+    {
+      "id": "S5.4",
+      "step": "S5",
+      "desc": "代码/表格包含分位数分级或色标说明",
+      "points": 5.0,
+      "check": {
+        "type": "keyword_any",
+        "keywords": [
+          "分位数",
+          "色标",
+          "quantile",
+          "log"
+        ],
+        "scope": "answer"
+      },
+      "depends_on": []
+    },
+    {
+      "id": "S6.1",
+      "step": "S6",
+      "desc": "说明缺失不要当 0/不要删国家",
+      "points": 4.0,
+      "check": {
+        "type": "keyword_any",
+        "keywords": [
+          "不要",
+          "删除",
+          "填 0",
+          "零",
+          "不插值",
+          "不填补",
+          "不按 0",
+          "不按0",
+          "不参与分箱"
+        ],
+        "scope": "answer"
+      },
+      "depends_on": []
+    },
+    {
+      "id": "S6.2",
+      "step": "S6",
+      "desc": "建议分位数分级或稳健色标",
+      "points": 4.0,
+      "check": {
+        "type": "keyword_any",
+        "keywords": [
+          "分位数",
+          "分级",
+          "色标",
+          "稳健"
+        ],
+        "scope": "answer"
+      },
+      "depends_on": []
+    },
+    {
+      "id": "S7.1",
+      "step": "S7",
+      "desc": "解释总体分布格局（高收入 vs 低收入地区）",
+      "points": 6.0,
+      "check": {
+        "type": "keyword_any",
+        "keywords": [
+          "发达",
+          "高收入",
+          "低收入",
+          "差距"
+        ],
+        "scope": "answer"
+      },
+      "depends_on": []
+    },
+    {
+      "id": "S7.2",
+      "step": "S7",
+      "desc": "说明地图可视化的边界（口径/年份）",
+      "points": 4.0,
+      "check": {
+        "type": "keyword_any",
+        "keywords": [
+          "2023",
+          "口径",
+          "年份",
+          "局限"
+        ],
+        "scope": "answer"
+      },
+      "depends_on": []
+    },
+    {
+      "id": "S8.1",
+      "step": "S8",
+      "desc": "给出完整可复现方案",
+      "points": 8.0,
+      "check": {
+        "type": "min_steps",
+        "n": 1
+      },
+      "depends_on": []
+    }
+  ]
+}

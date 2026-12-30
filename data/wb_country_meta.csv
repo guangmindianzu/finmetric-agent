@@ -1,0 +1,218 @@
+iso3,country_code,country_name,region,incomeLevel,capitalCity,latitude,longitude,income_level
+ABW,AW,Aruba,Latin America & Caribbean,"{'id': 'HIC', 'iso2code': 'XD', 'value': 'High income'}",Oranjestad,12.5167,-70.0167,High income
+AFG,AF,Afghanistan,"Middle East, North Africa, Afghanistan & Pakistan","{'id': 'LIC', 'iso2code': 'XM', 'value': 'Low income'}",Kabul,34.5228,69.1761,Low income
+AGO,AO,Angola,Sub-Saharan Africa,"{'id': 'LMC', 'iso2code': 'XN', 'value': 'Lower middle income'}",Luanda,-8.81155,13.242,Lower middle income
+ALB,AL,Albania,Europe & Central Asia,"{'id': 'UMC', 'iso2code': 'XT', 'value': 'Upper middle income'}",Tirane,41.3317,19.8172,Upper middle income
+AND,AD,Andorra,Europe & Central Asia,"{'id': 'HIC', 'iso2code': 'XD', 'value': 'High income'}",Andorra la Vella,42.5075,1.5218,High income
+ARE,AE,United Arab Emirates,"Middle East, North Africa, Afghanistan & Pakistan","{'id': 'HIC', 'iso2code': 'XD', 'value': 'High income'}",Abu Dhabi,24.4764,54.3705,High income
+ARG,AR,Argentina,Latin America & Caribbean,"{'id': 'UMC', 'iso2code': 'XT', 'value': 'Upper middle income'}",Buenos Aires,-34.6118,-58.4173,Upper middle income
+ARM,AM,Armenia,Europe & Central Asia,"{'id': 'UMC', 'iso2code': 'XT', 'value': 'Upper middle income'}",Yerevan,40.1596,44.509,Upper middle income
+ASM,AS,American Samoa,East Asia & Pacific,"{'id': 'HIC', 'iso2code': 'XD', 'value': 'High income'}",Pago Pago,-14.2846,-170.691,High income
+ATG,AG,Antigua and Barbuda,Latin America & Caribbean,"{'id': 'HIC', 'iso2code': 'XD', 'value': 'High income'}",Saint John's,17.1175,-61.8456,High income
+AUS,AU,Australia,East Asia & Pacific,"{'id': 'HIC', 'iso2code': 'XD', 'value': 'High income'}",Canberra,-35.282,149.129,High income
+AUT,AT,Austria,Europe & Central Asia,"{'id': 'HIC', 'iso2code': 'XD', 'value': 'High income'}",Vienna,48.2201,16.3798,High income
+AZE,AZ,Azerbaijan,Europe & Central Asia,"{'id': 'UMC', 'iso2code': 'XT', 'value': 'Upper middle income'}",Baku,40.3834,49.8932,Upper middle income
+BDI,BI,Burundi,Sub-Saharan Africa,"{'id': 'LIC', 'iso2code': 'XM', 'value': 'Low income'}",Bujumbura,-3.3784,29.3639,Low income
+BEL,BE,Belgium,Europe & Central Asia,"{'id': 'HIC', 'iso2code': 'XD', 'value': 'High income'}",Brussels,50.8371,4.36761,High income
+BEN,BJ,Benin,Sub-Saharan Africa,"{'id': 'LMC', 'iso2code': 'XN', 'value': 'Lower middle income'}",Porto-Novo,6.4779,2.6323,Lower middle income
+BFA,BF,Burkina Faso,Sub-Saharan Africa,"{'id': 'LIC', 'iso2code': 'XM', 'value': 'Low income'}",Ouagadougou,12.3605,-1.53395,Low income
+BGD,BD,Bangladesh,South Asia,"{'id': 'LMC', 'iso2code': 'XN', 'value': 'Lower middle income'}",Dhaka,23.7055,90.4113,Lower middle income
+BGR,BG,Bulgaria,Europe & Central Asia,"{'id': 'HIC', 'iso2code': 'XD', 'value': 'High income'}",Sofia,42.7105,23.3238,High income
+BHR,BH,Bahrain,"Middle East, North Africa, Afghanistan & Pakistan","{'id': 'HIC', 'iso2code': 'XD', 'value': 'High income'}",Manama,26.1921,50.5354,High income
+BHS,BS,"Bahamas, The",Latin America & Caribbean,"{'id': 'HIC', 'iso2code': 'XD', 'value': 'High income'}",Nassau,25.0661,-77.339,High income
+BIH,BA,Bosnia and Herzegovina,Europe & Central Asia,"{'id': 'UMC', 'iso2code': 'XT', 'value': 'Upper middle income'}",Sarajevo,43.8607,18.4214,Upper middle income
+BLR,BY,Belarus,Europe & Central Asia,"{'id': 'UMC', 'iso2code': 'XT', 'value': 'Upper middle income'}",Minsk,53.9678,27.5766,Upper middle income
+BLZ,BZ,Belize,Latin America & Caribbean,"{'id': 'UMC', 'iso2code': 'XT', 'value': 'Upper middle income'}",Belmopan,17.2534,-88.7713,Upper middle income
+BMU,BM,Bermuda,North America,"{'id': 'HIC', 'iso2code': 'XD', 'value': 'High income'}",Hamilton,32.3293,-64.706,High income
+BOL,BO,Bolivia,Latin America & Caribbean,"{'id': 'LMC', 'iso2code': 'XN', 'value': 'Lower middle income'}",La Paz,-13.9908,-66.1936,Lower middle income
+BRA,BR,Brazil,Latin America & Caribbean,"{'id': 'UMC', 'iso2code': 'XT', 'value': 'Upper middle income'}",Brasilia,-15.7801,-47.9292,Upper middle income
+BRB,BB,Barbados,Latin America & Caribbean,"{'id': 'HIC', 'iso2code': 'XD', 'value': 'High income'}",Bridgetown,13.0935,-59.6105,High income
+BRN,BN,Brunei Darussalam,East Asia & Pacific,"{'id': 'HIC', 'iso2code': 'XD', 'value': 'High income'}",Bandar Seri Begawan,4.94199,114.946,High income
+BTN,BT,Bhutan,South Asia,"{'id': 'LMC', 'iso2code': 'XN', 'value': 'Lower middle income'}",Thimphu,27.5768,89.6177,Lower middle income
+BWA,BW,Botswana,Sub-Saharan Africa,"{'id': 'UMC', 'iso2code': 'XT', 'value': 'Upper middle income'}",Gaborone,-24.6544,25.9201,Upper middle income
+CAF,CF,Central African Republic,Sub-Saharan Africa,"{'id': 'LIC', 'iso2code': 'XM', 'value': 'Low income'}",Bangui,5.63056,21.6407,Low income
+CAN,CA,Canada,North America,"{'id': 'HIC', 'iso2code': 'XD', 'value': 'High income'}",Ottawa,45.4215,-75.6919,High income
+CHE,CH,Switzerland,Europe & Central Asia,"{'id': 'HIC', 'iso2code': 'XD', 'value': 'High income'}",Bern,46.948,7.44821,High income
+CHI,JG,Channel Islands,Europe & Central Asia,"{'id': 'HIC', 'iso2code': 'XD', 'value': 'High income'}",,,,High income
+CHL,CL,Chile,Latin America & Caribbean,"{'id': 'HIC', 'iso2code': 'XD', 'value': 'High income'}",Santiago,-33.475,-70.6475,High income
+CHN,CN,China,East Asia & Pacific,"{'id': 'UMC', 'iso2code': 'XT', 'value': 'Upper middle income'}",Beijing,40.0495,116.286,Upper middle income
+CIV,CI,Cote d'Ivoire,Sub-Saharan Africa,"{'id': 'LMC', 'iso2code': 'XN', 'value': 'Lower middle income'}",Yamoussoukro,5.332,-4.0305,Lower middle income
+CMR,CM,Cameroon,Sub-Saharan Africa,"{'id': 'LMC', 'iso2code': 'XN', 'value': 'Lower middle income'}",Yaounde,3.8721,11.5174,Lower middle income
+COD,CD,"Congo, Dem. Rep.",Sub-Saharan Africa,"{'id': 'LIC', 'iso2code': 'XM', 'value': 'Low income'}",Kinshasa,-4.325,15.3222,Low income
+COG,CG,"Congo, Rep.",Sub-Saharan Africa,"{'id': 'LMC', 'iso2code': 'XN', 'value': 'Lower middle income'}",Brazzaville,-4.2767,15.2662,Lower middle income
+COL,CO,Colombia,Latin America & Caribbean,"{'id': 'UMC', 'iso2code': 'XT', 'value': 'Upper middle income'}",Bogota,4.60987,-74.082,Upper middle income
+COM,KM,Comoros,Sub-Saharan Africa,"{'id': 'LMC', 'iso2code': 'XN', 'value': 'Lower middle income'}",Moroni,-11.6986,43.2418,Lower middle income
+CPV,CV,Cabo Verde,Sub-Saharan Africa,"{'id': 'UMC', 'iso2code': 'XT', 'value': 'Upper middle income'}",Praia,14.9218,-23.5087,Upper middle income
+CRI,CR,Costa Rica,Latin America & Caribbean,"{'id': 'HIC', 'iso2code': 'XD', 'value': 'High income'}",San Jose,9.63701,-84.0089,High income
+CUB,CU,Cuba,Latin America & Caribbean,"{'id': 'UMC', 'iso2code': 'XT', 'value': 'Upper middle income'}",Havana,23.1333,-82.3667,Upper middle income
+CUW,CW,Curacao,Latin America & Caribbean,"{'id': 'HIC', 'iso2code': 'XD', 'value': 'High income'}",Willemstad,,,High income
+CYM,KY,Cayman Islands,Latin America & Caribbean,"{'id': 'HIC', 'iso2code': 'XD', 'value': 'High income'}",George Town,19.3022,-81.3857,High income
+CYP,CY,Cyprus,Europe & Central Asia,"{'id': 'HIC', 'iso2code': 'XD', 'value': 'High income'}",Nicosia,35.1676,33.3736,High income
+CZE,CZ,Czechia,Europe & Central Asia,"{'id': 'HIC', 'iso2code': 'XD', 'value': 'High income'}",Prague,50.0878,14.4205,High income
+DEU,DE,Germany,Europe & Central Asia,"{'id': 'HIC', 'iso2code': 'XD', 'value': 'High income'}",Berlin,52.5235,13.4115,High income
+DJI,DJ,Djibouti,"Middle East, North Africa, Afghanistan & Pakistan","{'id': 'LMC', 'iso2code': 'XN', 'value': 'Lower middle income'}",Djibouti,11.5806,43.1425,Lower middle income
+DMA,DM,Dominica,Latin America & Caribbean,"{'id': 'UMC', 'iso2code': 'XT', 'value': 'Upper middle income'}",Roseau,15.2976,-61.39,Upper middle income
+DNK,DK,Denmark,Europe & Central Asia,"{'id': 'HIC', 'iso2code': 'XD', 'value': 'High income'}",Copenhagen,55.6763,12.5681,High income
+DOM,DO,Dominican Republic,Latin America & Caribbean,"{'id': 'UMC', 'iso2code': 'XT', 'value': 'Upper middle income'}",Santo Domingo,18.479,-69.8908,Upper middle income
+DZA,DZ,Algeria,"Middle East, North Africa, Afghanistan & Pakistan","{'id': 'UMC', 'iso2code': 'XT', 'value': 'Upper middle income'}",Algiers,36.7397,3.05097,Upper middle income
+ECU,EC,Ecuador,Latin America & Caribbean,"{'id': 'UMC', 'iso2code': 'XT', 'value': 'Upper middle income'}",Quito,-0.229498,-78.5243,Upper middle income
+EGY,EG,"Egypt, Arab Rep.","Middle East, North Africa, Afghanistan & Pakistan","{'id': 'LMC', 'iso2code': 'XN', 'value': 'Lower middle income'}",Cairo,30.0982,31.2461,Lower middle income
+ERI,ER,Eritrea,Sub-Saharan Africa,"{'id': 'LIC', 'iso2code': 'XM', 'value': 'Low income'}",Asmara,15.3315,38.9183,Low income
+ESP,ES,Spain,Europe & Central Asia,"{'id': 'HIC', 'iso2code': 'XD', 'value': 'High income'}",Madrid,40.4167,-3.70327,High income
+EST,EE,Estonia,Europe & Central Asia,"{'id': 'HIC', 'iso2code': 'XD', 'value': 'High income'}",Tallinn,59.4392,24.7586,High income
+ETH,ET,Ethiopia,Sub-Saharan Africa,"{'id': 'LIC', 'iso2code': 'XM', 'value': 'Low income'}",Addis Ababa,9.02274,38.7468,Low income
+FIN,FI,Finland,Europe & Central Asia,"{'id': 'HIC', 'iso2code': 'XD', 'value': 'High income'}",Helsinki,60.1608,24.9525,High income
+FJI,FJ,Fiji,East Asia & Pacific,"{'id': 'UMC', 'iso2code': 'XT', 'value': 'Upper middle income'}",Suva,-18.1149,178.399,Upper middle income
+FRA,FR,France,Europe & Central Asia,"{'id': 'HIC', 'iso2code': 'XD', 'value': 'High income'}",Paris,48.8566,2.35097,High income
+FRO,FO,Faroe Islands,Europe & Central Asia,"{'id': 'HIC', 'iso2code': 'XD', 'value': 'High income'}",Torshavn,61.8926,-6.91181,High income
+FSM,FM,"Micronesia, Fed. Sts.",East Asia & Pacific,"{'id': 'UMC', 'iso2code': 'XT', 'value': 'Upper middle income'}",Palikir,6.91771,158.185,Upper middle income
+GAB,GA,Gabon,Sub-Saharan Africa,"{'id': 'UMC', 'iso2code': 'XT', 'value': 'Upper middle income'}",Libreville,0.38832,9.45162,Upper middle income
+GBR,GB,United Kingdom,Europe & Central Asia,"{'id': 'HIC', 'iso2code': 'XD', 'value': 'High income'}",London,51.5002,-0.126236,High income
+GEO,GE,Georgia,Europe & Central Asia,"{'id': 'UMC', 'iso2code': 'XT', 'value': 'Upper middle income'}",Tbilisi,41.71,44.793,Upper middle income
+GHA,GH,Ghana,Sub-Saharan Africa,"{'id': 'LMC', 'iso2code': 'XN', 'value': 'Lower middle income'}",Accra,5.57045,-0.20795,Lower middle income
+GIB,GI,Gibraltar,Europe & Central Asia,"{'id': 'HIC', 'iso2code': 'XD', 'value': 'High income'}",,,,High income
+GIN,GN,Guinea,Sub-Saharan Africa,"{'id': 'LMC', 'iso2code': 'XN', 'value': 'Lower middle income'}",Conakry,9.51667,-13.7,Lower middle income
+GMB,GM,"Gambia, The",Sub-Saharan Africa,"{'id': 'LIC', 'iso2code': 'XM', 'value': 'Low income'}",Banjul,13.4495,-16.5885,Low income
+GNB,GW,Guinea-Bissau,Sub-Saharan Africa,"{'id': 'LIC', 'iso2code': 'XM', 'value': 'Low income'}",Bissau,11.8037,-15.1804,Low income
+GNQ,GQ,Equatorial Guinea,Sub-Saharan Africa,"{'id': 'UMC', 'iso2code': 'XT', 'value': 'Upper middle income'}",Malabo,3.7523,8.7741,Upper middle income
+GRC,GR,Greece,Europe & Central Asia,"{'id': 'HIC', 'iso2code': 'XD', 'value': 'High income'}",Athens,37.9792,23.7166,High income
+GRD,GD,Grenada,Latin America & Caribbean,"{'id': 'UMC', 'iso2code': 'XT', 'value': 'Upper middle income'}",Saint George's,12.0653,-61.7449,Upper middle income
+GRL,GL,Greenland,Europe & Central Asia,"{'id': 'HIC', 'iso2code': 'XD', 'value': 'High income'}",Nuuk,64.1836,-51.7214,High income
+GTM,GT,Guatemala,Latin America & Caribbean,"{'id': 'UMC', 'iso2code': 'XT', 'value': 'Upper middle income'}",Guatemala City,14.6248,-90.5328,Upper middle income
+GUM,GU,Guam,East Asia & Pacific,"{'id': 'HIC', 'iso2code': 'XD', 'value': 'High income'}",Agana,13.4443,144.794,High income
+GUY,GY,Guyana,Latin America & Caribbean,"{'id': 'HIC', 'iso2code': 'XD', 'value': 'High income'}",Georgetown,6.80461,-58.1548,High income
+HKG,HK,"Hong Kong SAR, China",East Asia & Pacific,"{'id': 'HIC', 'iso2code': 'XD', 'value': 'High income'}",,22.3964,114.109,High income
+HND,HN,Honduras,Latin America & Caribbean,"{'id': 'LMC', 'iso2code': 'XN', 'value': 'Lower middle income'}",Tegucigalpa,15.1333,-87.4667,Lower middle income
+HRV,HR,Croatia,Europe & Central Asia,"{'id': 'HIC', 'iso2code': 'XD', 'value': 'High income'}",Zagreb,45.8069,15.9614,High income
+HTI,HT,Haiti,Latin America & Caribbean,"{'id': 'LMC', 'iso2code': 'XN', 'value': 'Lower middle income'}",Port-au-Prince,18.5392,-72.3288,Lower middle income
+HUN,HU,Hungary,Europe & Central Asia,"{'id': 'HIC', 'iso2code': 'XD', 'value': 'High income'}",Budapest,47.4984,19.0408,High income
+IDN,ID,Indonesia,East Asia & Pacific,"{'id': 'UMC', 'iso2code': 'XT', 'value': 'Upper middle income'}",Jakarta,-6.19752,106.83,Upper middle income
+IMN,IM,Isle of Man,Europe & Central Asia,"{'id': 'HIC', 'iso2code': 'XD', 'value': 'High income'}",Douglas,54.1509,-4.47928,High income
+IND,IN,India,South Asia,"{'id': 'LMC', 'iso2code': 'XN', 'value': 'Lower middle income'}",New Delhi,28.6353,77.225,Lower middle income
+IRL,IE,Ireland,Europe & Central Asia,"{'id': 'HIC', 'iso2code': 'XD', 'value': 'High income'}",Dublin,53.3441,-6.26749,High income
+IRN,IR,"Iran, Islamic Rep.","Middle East, North Africa, Afghanistan & Pakistan","{'id': 'UMC', 'iso2code': 'XT', 'value': 'Upper middle income'}",Tehran,35.6878,51.4447,Upper middle income
+IRQ,IQ,Iraq,"Middle East, North Africa, Afghanistan & Pakistan","{'id': 'UMC', 'iso2code': 'XT', 'value': 'Upper middle income'}",Baghdad,33.3302,44.394,Upper middle income
+ISL,IS,Iceland,Europe & Central Asia,"{'id': 'HIC', 'iso2code': 'XD', 'value': 'High income'}",Reykjavik,64.1353,-21.8952,High income
+ISR,IL,Israel,"Middle East, North Africa, Afghanistan & Pakistan","{'id': 'HIC', 'iso2code': 'XD', 'value': 'High income'}",,31.7717,35.2035,High income
+ITA,IT,Italy,Europe & Central Asia,"{'id': 'HIC', 'iso2code': 'XD', 'value': 'High income'}",Rome,41.8955,12.4823,High income
+JAM,JM,Jamaica,Latin America & Caribbean,"{'id': 'UMC', 'iso2code': 'XT', 'value': 'Upper middle income'}",Kingston,17.9927,-76.792,Upper middle income
+JOR,JO,Jordan,"Middle East, North Africa, Afghanistan & Pakistan","{'id': 'UMC', 'iso2code': 'XT', 'value': 'Upper middle income'}",Amman,31.9497,35.9263,Upper middle income
+JPN,JP,Japan,East Asia & Pacific,"{'id': 'HIC', 'iso2code': 'XD', 'value': 'High income'}",Tokyo,35.67,139.77,High income
+KAZ,KZ,Kazakhstan,Europe & Central Asia,"{'id': 'UMC', 'iso2code': 'XT', 'value': 'Upper middle income'}",Astana,51.1879,71.4382,Upper middle income
+KEN,KE,Kenya,Sub-Saharan Africa,"{'id': 'LMC', 'iso2code': 'XN', 'value': 'Lower middle income'}",Nairobi,-1.27975,36.8126,Lower middle income
+KGZ,KG,Kyrgyz Republic,Europe & Central Asia,"{'id': 'LMC', 'iso2code': 'XN', 'value': 'Lower middle income'}",Bishkek,42.8851,74.6057,Lower middle income
+KHM,KH,Cambodia,East Asia & Pacific,"{'id': 'LMC', 'iso2code': 'XN', 'value': 'Lower middle income'}",Phnom Penh,11.5556,104.874,Lower middle income
+KIR,KI,Kiribati,East Asia & Pacific,"{'id': 'LMC', 'iso2code': 'XN', 'value': 'Lower middle income'}",Tarawa,1.32905,172.979,Lower middle income
+KNA,KN,St. Kitts and Nevis,Latin America & Caribbean,"{'id': 'HIC', 'iso2code': 'XD', 'value': 'High income'}",Basseterre,17.3,-62.7309,High income
+KOR,KR,"Korea, Rep.",East Asia & Pacific,"{'id': 'HIC', 'iso2code': 'XD', 'value': 'High income'}",Seoul,37.5323,126.957,High income
+KWT,KW,Kuwait,"Middle East, North Africa, Afghanistan & Pakistan","{'id': 'HIC', 'iso2code': 'XD', 'value': 'High income'}",Kuwait City,29.3721,47.9824,High income
+LAO,LA,Lao PDR,East Asia & Pacific,"{'id': 'LMC', 'iso2code': 'XN', 'value': 'Lower middle income'}",Vientiane,18.5826,102.177,Lower middle income
+LBN,LB,Lebanon,"Middle East, North Africa, Afghanistan & Pakistan","{'id': 'LMC', 'iso2code': 'XN', 'value': 'Lower middle income'}",Beirut,33.8872,35.5134,Lower middle income
+LBR,LR,Liberia,Sub-Saharan Africa,"{'id': 'LIC', 'iso2code': 'XM', 'value': 'Low income'}",Monrovia,6.30039,-10.7957,Low income
+LBY,LY,Libya,"Middle East, North Africa, Afghanistan & Pakistan","{'id': 'UMC', 'iso2code': 'XT', 'value': 'Upper middle income'}",Tripoli,32.8578,13.1072,Upper middle income
+LCA,LC,St. Lucia,Latin America & Caribbean,"{'id': 'UMC', 'iso2code': 'XT', 'value': 'Upper middle income'}",Castries,14,-60.9832,Upper middle income
+LIE,LI,Liechtenstein,Europe & Central Asia,"{'id': 'HIC', 'iso2code': 'XD', 'value': 'High income'}",Vaduz,47.1411,9.52148,High income
+LKA,LK,Sri Lanka,South Asia,"{'id': 'UMC', 'iso2code': 'XT', 'value': 'Upper middle income'}",Colombo,6.92148,79.8528,Upper middle income
+LSO,LS,Lesotho,Sub-Saharan Africa,"{'id': 'LMC', 'iso2code': 'XN', 'value': 'Lower middle income'}",Maseru,-29.5208,27.7167,Lower middle income
+LTU,LT,Lithuania,Europe & Central Asia,"{'id': 'HIC', 'iso2code': 'XD', 'value': 'High income'}",Vilnius,54.6896,25.2799,High income
+LUX,LU,Luxembourg,Europe & Central Asia,"{'id': 'HIC', 'iso2code': 'XD', 'value': 'High income'}",Luxembourg,49.61,6.1296,High income
+LVA,LV,Latvia,Europe & Central Asia,"{'id': 'HIC', 'iso2code': 'XD', 'value': 'High income'}",Riga,56.9465,24.1048,High income
+MAC,MO,"Macao SAR, China",East Asia & Pacific,"{'id': 'HIC', 'iso2code': 'XD', 'value': 'High income'}",,22.1667,113.55,High income
+MAF,MF,St. Martin (French part),Latin America & Caribbean,"{'id': 'HIC', 'iso2code': 'XD', 'value': 'High income'}",Marigot,,,High income
+MAR,MA,Morocco,"Middle East, North Africa, Afghanistan & Pakistan","{'id': 'LMC', 'iso2code': 'XN', 'value': 'Lower middle income'}",Rabat,33.9905,-6.8704,Lower middle income
+MCO,MC,Monaco,Europe & Central Asia,"{'id': 'HIC', 'iso2code': 'XD', 'value': 'High income'}",Monaco,43.7325,7.41891,High income
+MDA,MD,Moldova,Europe & Central Asia,"{'id': 'UMC', 'iso2code': 'XT', 'value': 'Upper middle income'}",Chisinau,47.0167,28.8497,Upper middle income
+MDG,MG,Madagascar,Sub-Saharan Africa,"{'id': 'LIC', 'iso2code': 'XM', 'value': 'Low income'}",Antananarivo,-20.4667,45.7167,Low income
+MDV,MV,Maldives,South Asia,"{'id': 'UMC', 'iso2code': 'XT', 'value': 'Upper middle income'}",Male,4.1742,73.5109,Upper middle income
+MEX,MX,Mexico,Latin America & Caribbean,"{'id': 'UMC', 'iso2code': 'XT', 'value': 'Upper middle income'}",Mexico City,19.427,-99.1276,Upper middle income
+MHL,MH,Marshall Islands,East Asia & Pacific,"{'id': 'UMC', 'iso2code': 'XT', 'value': 'Upper middle income'}",Majuro,7.11046,171.135,Upper middle income
+MKD,MK,North Macedonia,Europe & Central Asia,"{'id': 'UMC', 'iso2code': 'XT', 'value': 'Upper middle income'}",Skopje,42.0024,21.4361,Upper middle income
+MLI,ML,Mali,Sub-Saharan Africa,"{'id': 'LIC', 'iso2code': 'XM', 'value': 'Low income'}",Bamako,13.5667,-7.50034,Low income
+MLT,MT,Malta,"Middle East, North Africa, Afghanistan & Pakistan","{'id': 'HIC', 'iso2code': 'XD', 'value': 'High income'}",Valletta,35.9042,14.5189,High income
+MMR,MM,Myanmar,East Asia & Pacific,"{'id': 'LMC', 'iso2code': 'XN', 'value': 'Lower middle income'}",Naypyidaw,21.914,95.9562,Lower middle income
+MNE,ME,Montenegro,Europe & Central Asia,"{'id': 'UMC', 'iso2code': 'XT', 'value': 'Upper middle income'}",Podgorica,42.4602,19.2595,Upper middle income
+MNG,MN,Mongolia,East Asia & Pacific,"{'id': 'UMC', 'iso2code': 'XT', 'value': 'Upper middle income'}",Ulaanbaatar,47.9129,106.937,Upper middle income
+MNP,MP,Northern Mariana Islands,East Asia & Pacific,"{'id': 'HIC', 'iso2code': 'XD', 'value': 'High income'}",Saipan,15.1935,145.765,High income
+MOZ,MZ,Mozambique,Sub-Saharan Africa,"{'id': 'LIC', 'iso2code': 'XM', 'value': 'Low income'}",Maputo,-25.9664,32.5713,Low income
+MRT,MR,Mauritania,Sub-Saharan Africa,"{'id': 'LMC', 'iso2code': 'XN', 'value': 'Lower middle income'}",Nouakchott,18.2367,-15.9824,Lower middle income
+MUS,MU,Mauritius,Sub-Saharan Africa,"{'id': 'UMC', 'iso2code': 'XT', 'value': 'Upper middle income'}",Port Louis,-20.1605,57.4977,Upper middle income
+MWI,MW,Malawi,Sub-Saharan Africa,"{'id': 'LIC', 'iso2code': 'XM', 'value': 'Low income'}",Lilongwe,-13.9899,33.7703,Low income
+MYS,MY,Malaysia,East Asia & Pacific,"{'id': 'UMC', 'iso2code': 'XT', 'value': 'Upper middle income'}",Kuala Lumpur,3.12433,101.684,Upper middle income
+NAM,NA,Namibia,Sub-Saharan Africa,"{'id': 'LMC', 'iso2code': 'XN', 'value': 'Lower middle income'}",Windhoek,-22.5648,17.0931,Lower middle income
+NCL,NC,New Caledonia,East Asia & Pacific,"{'id': 'HIC', 'iso2code': 'XD', 'value': 'High income'}",Noum'ea,-22.2677,166.464,High income
+NER,NE,Niger,Sub-Saharan Africa,"{'id': 'LIC', 'iso2code': 'XM', 'value': 'Low income'}",Niamey,13.514,2.1073,Low income
+NGA,NG,Nigeria,Sub-Saharan Africa,"{'id': 'LMC', 'iso2code': 'XN', 'value': 'Lower middle income'}",Abuja,9.05804,7.48906,Lower middle income
+NIC,NI,Nicaragua,Latin America & Caribbean,"{'id': 'LMC', 'iso2code': 'XN', 'value': 'Lower middle income'}",Managua,12.1475,-86.2734,Lower middle income
+NLD,NL,Netherlands,Europe & Central Asia,"{'id': 'HIC', 'iso2code': 'XD', 'value': 'High income'}",Amsterdam,52.3738,4.89095,High income
+NOR,NO,Norway,Europe & Central Asia,"{'id': 'HIC', 'iso2code': 'XD', 'value': 'High income'}",Oslo,59.9138,10.7387,High income
+NPL,NP,Nepal,South Asia,"{'id': 'LMC', 'iso2code': 'XN', 'value': 'Lower middle income'}",Kathmandu,27.6939,85.3157,Lower middle income
+NRU,NR,Naoero,East Asia & Pacific,"{'id': 'HIC', 'iso2code': 'XD', 'value': 'High income'}",Yaren District,-0.5477,166.920867,High income
+NZL,NZ,New Zealand,East Asia & Pacific,"{'id': 'HIC', 'iso2code': 'XD', 'value': 'High income'}",Wellington,-41.2865,174.776,High income
+OMN,OM,Oman,"Middle East, North Africa, Afghanistan & Pakistan","{'id': 'HIC', 'iso2code': 'XD', 'value': 'High income'}",Muscat,23.6105,58.5874,High income
+PAK,PK,Pakistan,"Middle East, North Africa, Afghanistan & Pakistan","{'id': 'LMC', 'iso2code': 'XN', 'value': 'Lower middle income'}",Islamabad,30.5167,72.8,Lower middle income
+PAN,PA,Panama,Latin America & Caribbean,"{'id': 'HIC', 'iso2code': 'XD', 'value': 'High income'}",Panama City,8.99427,-79.5188,High income
+PER,PE,Peru,Latin America & Caribbean,"{'id': 'UMC', 'iso2code': 'XT', 'value': 'Upper middle income'}",Lima,-12.0931,-77.0465,Upper middle income
+PHL,PH,Philippines,East Asia & Pacific,"{'id': 'UMC', 'iso2code': 'XT', 'value': 'Upper middle income'}",Manila,14.5515,121.035,Upper middle income
+PLW,PW,Palau,East Asia & Pacific,"{'id': 'HIC', 'iso2code': 'XD', 'value': 'High income'}",Koror,7.34194,134.479,High income
+PNG,PG,Papua New Guinea,East Asia & Pacific,"{'id': 'LMC', 'iso2code': 'XN', 'value': 'Lower middle income'}",Port Moresby,-9.47357,147.194,Lower middle income
+POL,PL,Poland,Europe & Central Asia,"{'id': 'HIC', 'iso2code': 'XD', 'value': 'High income'}",Warsaw,52.26,21.02,High income
+PRI,PR,Puerto Rico (US),Latin America & Caribbean,"{'id': 'HIC', 'iso2code': 'XD', 'value': 'High income'}",San Juan,18.23,-66,High income
+PRK,KP,"Korea, Dem. People's Rep.",East Asia & Pacific,"{'id': 'LIC', 'iso2code': 'XM', 'value': 'Low income'}",Pyongyang,39.0319,125.754,Low income
+PRT,PT,Portugal,Europe & Central Asia,"{'id': 'HIC', 'iso2code': 'XD', 'value': 'High income'}",Lisbon,38.7072,-9.13552,High income
+PRY,PY,Paraguay,Latin America & Caribbean,"{'id': 'UMC', 'iso2code': 'XT', 'value': 'Upper middle income'}",Asuncion,-25.3005,-57.6362,Upper middle income
+PSE,PS,West Bank and Gaza,"Middle East, North Africa, Afghanistan & Pakistan","{'id': 'LMC', 'iso2code': 'XN', 'value': 'Lower middle income'}",,,,Lower middle income
+PYF,PF,French Polynesia,East Asia & Pacific,"{'id': 'HIC', 'iso2code': 'XD', 'value': 'High income'}",Papeete,-17.535,-149.57,High income
+QAT,QA,Qatar,"Middle East, North Africa, Afghanistan & Pakistan","{'id': 'HIC', 'iso2code': 'XD', 'value': 'High income'}",Doha,25.2948,51.5082,High income
+ROU,RO,Romania,Europe & Central Asia,"{'id': 'HIC', 'iso2code': 'XD', 'value': 'High income'}",Bucharest,44.4479,26.0979,High income
+RUS,RU,Russian Federation,Europe & Central Asia,"{'id': 'HIC', 'iso2code': 'XD', 'value': 'High income'}",Moscow,55.7558,37.6176,High income
+RWA,RW,Rwanda,Sub-Saharan Africa,"{'id': 'LIC', 'iso2code': 'XM', 'value': 'Low income'}",Kigali,-1.95325,30.0587,Low income
+SAU,SA,Saudi Arabia,"Middle East, North Africa, Afghanistan & Pakistan","{'id': 'HIC', 'iso2code': 'XD', 'value': 'High income'}",Riyadh,24.6748,46.6977,High income
+SDN,SD,Sudan,Sub-Saharan Africa,"{'id': 'LIC', 'iso2code': 'XM', 'value': 'Low income'}",Khartoum,15.5932,32.5363,Low income
+SEN,SN,Senegal,Sub-Saharan Africa,"{'id': 'LMC', 'iso2code': 'XN', 'value': 'Lower middle income'}",Dakar,14.7247,-17.4734,Lower middle income
+SGP,SG,Singapore,East Asia & Pacific,"{'id': 'HIC', 'iso2code': 'XD', 'value': 'High income'}",Singapore,1.28941,103.85,High income
+SLB,SB,Solomon Islands,East Asia & Pacific,"{'id': 'LMC', 'iso2code': 'XN', 'value': 'Lower middle income'}",Honiara,-9.42676,159.949,Lower middle income
+SLE,SL,Sierra Leone,Sub-Saharan Africa,"{'id': 'LIC', 'iso2code': 'XM', 'value': 'Low income'}",Freetown,8.4821,-13.2134,Low income
+SLV,SV,El Salvador,Latin America & Caribbean,"{'id': 'UMC', 'iso2code': 'XT', 'value': 'Upper middle income'}",San Salvador,13.7034,-89.2073,Upper middle income
+SMR,SM,San Marino,Europe & Central Asia,"{'id': 'HIC', 'iso2code': 'XD', 'value': 'High income'}",San Marino,43.9322,12.4486,High income
+SOM,SO,"Somalia, Fed. Rep.",Sub-Saharan Africa,"{'id': 'LIC', 'iso2code': 'XM', 'value': 'Low income'}",Mogadishu,2.07515,45.3254,Low income
+SRB,RS,Serbia,Europe & Central Asia,"{'id': 'UMC', 'iso2code': 'XT', 'value': 'Upper middle income'}",Belgrade,44.8024,20.4656,Upper middle income
+SSD,SS,South Sudan,Sub-Saharan Africa,"{'id': 'LIC', 'iso2code': 'XM', 'value': 'Low income'}",Juba,4.85,31.6,Low income
+STP,ST,Sao Tome and Principe,Sub-Saharan Africa,"{'id': 'LMC', 'iso2code': 'XN', 'value': 'Lower middle income'}",Sao Tome,0.20618,6.6071,Lower middle income
+SUR,SR,Suriname,Latin America & Caribbean,"{'id': 'UMC', 'iso2code': 'XT', 'value': 'Upper middle income'}",Paramaribo,5.8232,-55.1679,Upper middle income
+SVK,SK,Slovak Republic,Europe & Central Asia,"{'id': 'HIC', 'iso2code': 'XD', 'value': 'High income'}",Bratislava,48.1484,17.1073,High income
+SVN,SI,Slovenia,Europe & Central Asia,"{'id': 'HIC', 'iso2code': 'XD', 'value': 'High income'}",Ljubljana,46.0546,14.5044,High income
+SWE,SE,Sweden,Europe & Central Asia,"{'id': 'HIC', 'iso2code': 'XD', 'value': 'High income'}",Stockholm,59.3327,18.0645,High income
+SWZ,SZ,Eswatini,Sub-Saharan Africa,"{'id': 'LMC', 'iso2code': 'XN', 'value': 'Lower middle income'}",Mbabane,-26.5225,31.4659,Lower middle income
+SXM,SX,Sint Maarten (Dutch part),Latin America & Caribbean,"{'id': 'HIC', 'iso2code': 'XD', 'value': 'High income'}",Philipsburg,,,High income
+SYC,SC,Seychelles,Sub-Saharan Africa,"{'id': 'HIC', 'iso2code': 'XD', 'value': 'High income'}",Victoria,-4.6309,55.4466,High income
+SYR,SY,Syrian Arab Republic,"Middle East, North Africa, Afghanistan & Pakistan","{'id': 'LIC', 'iso2code': 'XM', 'value': 'Low income'}",Damascus,33.5146,36.3119,Low income
+TCA,TC,Turks and Caicos Islands,Latin America & Caribbean,"{'id': 'HIC', 'iso2code': 'XD', 'value': 'High income'}",Grand Turk,21.4602778,-71.141389,High income
+TCD,TD,Chad,Sub-Saharan Africa,"{'id': 'LIC', 'iso2code': 'XM', 'value': 'Low income'}",N'Djamena,12.1048,15.0445,Low income
+TGO,TG,Togo,Sub-Saharan Africa,"{'id': 'LMC', 'iso2code': 'XN', 'value': 'Lower middle income'}",Lome,6.1228,1.2255,Lower middle income
+THA,TH,Thailand,East Asia & Pacific,"{'id': 'UMC', 'iso2code': 'XT', 'value': 'Upper middle income'}",Bangkok,13.7308,100.521,Upper middle income
+TJK,TJ,Tajikistan,Europe & Central Asia,"{'id': 'LMC', 'iso2code': 'XN', 'value': 'Lower middle income'}",Dushanbe,38.5878,68.7864,Lower middle income
+TKM,TM,Turkmenistan,Europe & Central Asia,"{'id': 'UMC', 'iso2code': 'XT', 'value': 'Upper middle income'}",Ashgabat,37.9509,58.3794,Upper middle income
+TLS,TL,Timor-Leste,East Asia & Pacific,"{'id': 'LMC', 'iso2code': 'XN', 'value': 'Lower middle income'}",Dili,-8.56667,125.567,Lower middle income
+TON,TO,Tonga,East Asia & Pacific,"{'id': 'UMC', 'iso2code': 'XT', 'value': 'Upper middle income'}",Nuku'alofa,-21.136,-175.216,Upper middle income
+TTO,TT,Trinidad and Tobago,Latin America & Caribbean,"{'id': 'HIC', 'iso2code': 'XD', 'value': 'High income'}",Port-of-Spain,10.6596,-61.4789,High income
+TUN,TN,Tunisia,"Middle East, North Africa, Afghanistan & Pakistan","{'id': 'LMC', 'iso2code': 'XN', 'value': 'Lower middle income'}",Tunis,36.7899,10.21,Lower middle income
+TUR,TR,Turkiye,Europe & Central Asia,"{'id': 'UMC', 'iso2code': 'XT', 'value': 'Upper middle income'}",Ankara,39.7153,32.3606,Upper middle income
+TUV,TV,Tuvalu,East Asia & Pacific,"{'id': 'UMC', 'iso2code': 'XT', 'value': 'Upper middle income'}",Funafuti,-8.6314877,179.089567,Upper middle income
+TZA,TZ,Tanzania,Sub-Saharan Africa,"{'id': 'LMC', 'iso2code': 'XN', 'value': 'Lower middle income'}",Dodoma,-6.17486,35.7382,Lower middle income
+UGA,UG,Uganda,Sub-Saharan Africa,"{'id': 'LIC', 'iso2code': 'XM', 'value': 'Low income'}",Kampala,0.314269,32.5729,Low income
+UKR,UA,Ukraine,Europe & Central Asia,"{'id': 'UMC', 'iso2code': 'XT', 'value': 'Upper middle income'}",Kiev,50.4536,30.5038,Upper middle income
+URY,UY,Uruguay,Latin America & Caribbean,"{'id': 'HIC', 'iso2code': 'XD', 'value': 'High income'}",Montevideo,-34.8941,-56.0675,High income
+USA,US,United States,North America,"{'id': 'HIC', 'iso2code': 'XD', 'value': 'High income'}",Washington D.C.,38.8895,-77.032,High income
+UZB,UZ,Uzbekistan,Europe & Central Asia,"{'id': 'LMC', 'iso2code': 'XN', 'value': 'Lower middle income'}",Tashkent,41.3052,69.269,Lower middle income
+VCT,VC,St. Vincent and the Grenadines,Latin America & Caribbean,"{'id': 'UMC', 'iso2code': 'XT', 'value': 'Upper middle income'}",Kingstown,13.2035,-61.2653,Upper middle income
+VEN,VE,"Venezuela, RB",Latin America & Caribbean,"{'id': 'LMC', 'iso2code': 'XN', 'value': 'Lower middle income'}",Caracas,9.08165,-69.8371,Lower middle income
+VGB,VG,British Virgin Islands,Latin America & Caribbean,"{'id': 'HIC', 'iso2code': 'XD', 'value': 'High income'}",Road Town,18.431389,-64.623056,High income
+VIR,VI,Virgin Islands (U.S.),Latin America & Caribbean,"{'id': 'HIC', 'iso2code': 'XD', 'value': 'High income'}",Charlotte Amalie,18.3358,-64.8963,High income
+VNM,VN,Viet Nam,East Asia & Pacific,"{'id': 'UMC', 'iso2code': 'XT', 'value': 'Upper middle income'}",Hanoi,21.0069,105.825,Upper middle income
+VUT,VU,Vanuatu,East Asia & Pacific,"{'id': 'LMC', 'iso2code': 'XN', 'value': 'Lower middle income'}",Port-Vila,-17.7404,168.321,Lower middle income
+WSM,WS,Samoa,East Asia & Pacific,"{'id': 'UMC', 'iso2code': 'XT', 'value': 'Upper middle income'}",Apia,-13.8314,-171.752,Upper middle income
+XKX,XK,Kosovo,Europe & Central Asia,"{'id': 'UMC', 'iso2code': 'XT', 'value': 'Upper middle income'}",Pristina,42.565,20.926,Upper middle income
+YEM,YE,"Yemen, Rep.","Middle East, North Africa, Afghanistan & Pakistan","{'id': 'LIC', 'iso2code': 'XM', 'value': 'Low income'}",Sana'a,15.352,44.2075,Low income
+ZAF,ZA,South Africa,Sub-Saharan Africa,"{'id': 'UMC', 'iso2code': 'XT', 'value': 'Upper middle income'}",Pretoria,-25.746,28.1871,Upper middle income
+ZMB,ZM,Zambia,Sub-Saharan Africa,"{'id': 'LMC', 'iso2code': 'XN', 'value': 'Lower middle income'}",Lusaka,-15.3982,28.2937,Lower middle income
+ZWE,ZW,Zimbabwe,Sub-Saharan Africa,"{'id': 'LMC', 'iso2code': 'XN', 'value': 'Lower middle income'}",Harare,-17.8312,31.0672,Lower middle income

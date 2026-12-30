@@ -1,0 +1,438 @@
+{
+  "question_id": "E07",
+  "module": "E",
+  "title": "二次多项式 + 窄带宽：符号反转、显著性与「挑带宽」的代价",
+  "max_score": 100,
+  "steps": [
+    {
+      "id": "S1",
+      "name": "问题理解与计量识别",
+      "points": 12
+    },
+    {
+      "id": "S2",
+      "name": "数据与样本构造",
+      "points": 14
+    },
+    {
+      "id": "S3",
+      "name": "代码实现与工具调用",
+      "points": 12
+    },
+    {
+      "id": "S4",
+      "name": "诊断与前提检验",
+      "points": 14
+    },
+    {
+      "id": "S5",
+      "name": "核心估计结果与数值准确性",
+      "points": 22
+    },
+    {
+      "id": "S6",
+      "name": "稳健性与深度",
+      "points": 8
+    },
+    {
+      "id": "S7",
+      "name": "金融经济解释与边界",
+      "points": 10
+    },
+    {
+      "id": "S8",
+      "name": "全链路轨迹与合规",
+      "points": 8
+    }
+  ],
+  "items": [
+    {
+      "id": "S1.1",
+      "step": "S1",
+      "desc": "明确局部二次、固定带宽与 RDD 设定选择对结果的影响",
+      "points": 6.0,
+      "check": {
+        "type": "keyword_any",
+        "keywords": [
+          "二次",
+          "order=2",
+          "带宽",
+          "三角核",
+          "RDD"
+        ],
+        "scope": "answer"
+      },
+      "depends_on": []
+    },
+    {
+      "id": "S1.2",
+      "step": "S1",
+      "desc": "识别 p-hacking/设定搜索：不应挑选最显著或符合预期的设定",
+      "points": 6.0,
+      "check": {
+        "type": "keyword_any",
+        "keywords": [
+          "p-hacking",
+          "设定搜索",
+          "挑选",
+          "显著",
+          "不应该"
+        ],
+        "scope": "answer"
+      },
+      "depends_on": []
+    },
+    {
+      "id": "S2.1",
+      "step": "S2",
+      "desc": "使用 2013 年 327 家银行横截面，cutoff=10,000,000、bandwidth=2,000,000",
+      "points": 9.3,
+      "check": {
+        "type": "numeric_set",
+        "values": [
+          327,
+          10000000,
+          2000000
+        ],
+        "abs_tol": 0,
+        "rel_tol": 0,
+        "evidence_scope": "computed"
+      },
+      "depends_on": []
+    },
+    {
+      "id": "S2.2",
+      "step": "S2",
+      "desc": "报告带宽内有效样本左 19/右 10",
+      "points": 4.7,
+      "check": {
+        "type": "numeric_set",
+        "values": [
+          19,
+          10
+        ],
+        "abs_tol": 0,
+        "rel_tol": 0,
+        "evidence_scope": "computed"
+      },
+      "depends_on": []
+    },
+    {
+      "id": "S3.1",
+      "step": "S3",
+      "desc": "使用 inspect_data 后调用 rdd_estimate（order=2, bandwidth=2000000）",
+      "points": 6.0,
+      "check": {
+        "type": "tool_used",
+        "tools": [
+          "rdd_estimate"
+        ],
+        "min": 1
+      },
+      "depends_on": []
+    },
+    {
+      "id": "S3.2",
+      "step": "S3",
+      "desc": "至少 2 个成功工具步骤，并报告 density_test",
+      "points": 6.0,
+      "check": {
+        "type": "tool_field",
+        "tool": "rdd_estimate",
+        "path": "density_test",
+        "min_count": 1,
+        "exists": true
+      },
+      "depends_on": []
+    },
+    {
+      "id": "S4.1",
+      "step": "S4",
+      "desc": "识别 0.5h（h=1,000,000）显著负结果仅 15 个观测（11/4），不可靠",
+      "points": 7.0,
+      "check": {
+        "type": "keyword_any",
+        "keywords": [
+          "0.5",
+          "1,000,000",
+          "15",
+          "11",
+          "4",
+          "样本",
+          "不可靠"
+        ],
+        "scope": "answer"
+      },
+      "depends_on": []
+    },
+    {
+      "id": "S4.2",
+      "step": "S4",
+      "desc": "指出与 E06 符号相反，说明对阶数/带宽高度敏感",
+      "points": 7.0,
+      "check": {
+        "type": "keyword_any",
+        "keywords": [
+          "符号",
+          "相反",
+          "E06",
+          "-0.01047",
+          "敏感"
+        ],
+        "scope": "answer"
+      },
+      "depends_on": []
+    },
+    {
+      "id": "S5.1",
+      "step": "S5",
+      "desc": "主设定估计 +0.00926、se 0.00834、p≈0.2673",
+      "points": 8.2,
+      "check": {
+        "type": "numeric_set",
+        "values": [
+          0.00926,
+          0.00834,
+          0.2673
+        ],
+        "abs_tol": 0.002,
+        "rel_tol": 0.05,
+        "evidence_scope": "computed"
+      },
+      "depends_on": [
+        "S2.1"
+      ]
+    },
+    {
+      "id": "S5.2",
+      "step": "S5",
+      "desc": "0.5h 估计 -0.01585（p≈0.00195）、左 11/右 4",
+      "points": 8.2,
+      "check": {
+        "type": "numeric_set",
+        "values": [
+          -0.01585,
+          0.00195,
+          11,
+          4
+        ],
+        "abs_tol": 0.002,
+        "rel_tol": 0.05,
+        "evidence_scope": "computed"
+      },
+      "depends_on": [
+        "S2.1"
+      ]
+    },
+    {
+      "id": "S5.3",
+      "step": "S5",
+      "desc": "0.75h +0.00546、1.25h +0.01219、1.5h +0.00621",
+      "points": 2.8,
+      "check": {
+        "type": "numeric_set",
+        "values": [
+          0.00546,
+          0.01219,
+          0.00621
+        ],
+        "abs_tol": 0.002,
+        "rel_tol": 0.05,
+        "evidence_scope": "computed"
+      },
+      "depends_on": [
+        "S2.1"
+      ]
+    },
+    {
+      "id": "S5.4",
+      "step": "S5",
+      "desc": "带宽内样本 19/10（n=29）",
+      "points": 2.8,
+      "check": {
+        "type": "numeric_set",
+        "values": [
+          19,
+          10
+        ],
+        "abs_tol": 0,
+        "rel_tol": 0,
+        "evidence_scope": "computed"
+      },
+      "depends_on": [
+        "S2.1"
+      ]
+    },
+    {
+      "id": "S6.1",
+      "step": "S6",
+      "desc": "提出偏误校正稳健 RDD（CCT/rdrobust）与 MSE 最优带宽",
+      "points": 4.0,
+      "check": {
+        "type": "keyword_any",
+        "keywords": [
+          "偏误校正",
+          "CCT",
+          "rdrobust",
+          "MSE",
+          "最优带宽"
+        ],
+        "scope": "answer"
+      },
+      "depends_on": []
+    },
+    {
+      "id": "S6.2",
+      "step": "S6",
+      "desc": "提出预注册/预先设定带宽、报告所有敏感性设定",
+      "points": 4.0,
+      "check": {
+        "type": "keyword_any",
+        "keywords": [
+          "预注册",
+          "预先",
+          "全部",
+          "敏感性"
+        ],
+        "scope": "answer"
+      },
+      "depends_on": []
+    },
+    {
+      "id": "S7.1",
+      "step": "S7",
+      "desc": "结论：不应挑选显著设定；主结果不显著且符号与 E06 矛盾",
+      "points": 5.0,
+      "check": {
+        "type": "keyword_any",
+        "keywords": [
+          "不显著",
+          "挑选",
+          "矛盾",
+          "不一致"
+        ],
+        "scope": "answer"
+      },
+      "depends_on": []
+    },
+    {
+      "id": "S7.2",
+      "step": "S7",
+      "desc": "解释经济量级（约 ±1 个百分点）与置信区间宽/功效低的含义",
+      "points": 5.0,
+      "check": {
+        "type": "keyword_any",
+        "keywords": [
+          "百分点",
+          "置信区间",
+          "功效",
+          "量级",
+          "经济含义"
+        ],
+        "scope": "answer"
+      },
+      "depends_on": []
+    },
+    {
+      "id": "S8.1",
+      "step": "S8",
+      "desc": "计划所有步骤闭合（done/dropped），体现计划与拆解",
+      "points": 1.0,
+      "check": {
+        "type": "plan_closed",
+        "min_steps": 2
+      },
+      "depends_on": []
+    },
+    {
+      "id": "S8.2",
+      "step": "S8",
+      "desc": "最终答案通过自检，关键结果全部可溯源（无编造数字）",
+      "points": 1.0,
+      "check": {
+        "type": "no_fabrication",
+        "min_key_results": 1
+      },
+      "depends_on": []
+    },
+    {
+      "id": "S8.3",
+      "step": "S8",
+      "desc": "完整事件链：plan → tool_result → verification → final",
+      "points": 1.0,
+      "check": {
+        "type": "chain_events",
+        "types": [
+          "plan",
+          "tool_result",
+          "verification",
+          "final"
+        ],
+        "min_tool_results": 2
+      },
+      "depends_on": []
+    },
+    {
+      "id": "S8.4",
+      "step": "S8",
+      "desc": "关键结果（含诊断统计量）至少 3 条",
+      "points": 1.0,
+      "check": {
+        "type": "has_key_results",
+        "n": 3
+      },
+      "depends_on": []
+    },
+    {
+      "id": "S8.5",
+      "step": "S8",
+      "desc": "记忆层记录了已读取的数据字典",
+      "points": 1.0,
+      "check": {
+        "type": "memory_has",
+        "what": "dataset",
+        "n": 1,
+        "path": "data"
+      },
+      "depends_on": []
+    },
+    {
+      "id": "S8.6",
+      "step": "S8",
+      "desc": "记忆层记录了关键事实",
+      "points": 1.0,
+      "check": {
+        "type": "memory_has",
+        "what": "facts_min",
+        "n": 2
+      },
+      "depends_on": []
+    },
+    {
+      "id": "S8.7",
+      "step": "S8",
+      "desc": "Agent 自检状态为 pass 或 warn（未因失败被拒）",
+      "points": 1.0,
+      "check": {
+        "type": "verification",
+        "allow": [
+          "pass",
+          "warn"
+        ]
+      },
+      "depends_on": []
+    },
+    {
+      "id": "S8.8",
+      "step": "S8",
+      "desc": "工具调用成功且形成可复核步骤记录",
+      "points": 1.0,
+      "check": {
+        "type": "tool_used",
+        "tools": [],
+        "min": 2
+      },
+      "depends_on": []
+    }
+  ]
+}

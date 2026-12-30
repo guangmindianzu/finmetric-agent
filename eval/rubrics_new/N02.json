@@ -1,0 +1,329 @@
+{
+  "question_id": "N02",
+  "module": "N",
+  "title": "高杠杆 vs 低杠杆：双样本对照描述统计与 Welch 检验",
+  "max_score": 100,
+  "steps": [
+    {
+      "id": "S1",
+      "name": "问题理解与计量识别",
+      "points": 12
+    },
+    {
+      "id": "S2",
+      "name": "数据与样本构建",
+      "points": 14
+    },
+    {
+      "id": "S3",
+      "name": "工具与实现",
+      "points": 12
+    },
+    {
+      "id": "S4",
+      "name": "诊断与检验",
+      "points": 14
+    },
+    {
+      "id": "S5",
+      "name": "核心结果与数值准确",
+      "points": 22
+    },
+    {
+      "id": "S6",
+      "name": "稳健性与深度",
+      "points": 8
+    },
+    {
+      "id": "S7",
+      "name": "金融经济解释与边界",
+      "points": 10
+    },
+    {
+      "id": "S8",
+      "name": "全链路轨迹与合规",
+      "points": 8
+    }
+  ],
+  "items": [
+    {
+      "id": "S1.1",
+      "step": "S1",
+      "desc": "明确分组规则（>中位数 vs ≤中位数）与结果变量",
+      "points": 8.0,
+      "check": {
+        "type": "keyword_any",
+        "keywords": [
+          "中位数",
+          "roa_next",
+          "分组",
+          "高杠杆",
+          "低杠杆"
+        ],
+        "scope": "answer"
+      },
+      "depends_on": []
+    },
+    {
+      "id": "S1.2",
+      "step": "S1",
+      "desc": "区分统计显著与经济意义（SMD）",
+      "points": 4.0,
+      "check": {
+        "type": "keyword_any",
+        "keywords": [
+          "SMD",
+          "经济意义",
+          "标准化"
+        ],
+        "scope": "answer"
+      },
+      "depends_on": []
+    },
+    {
+      "id": "S2.1",
+      "step": "S2",
+      "desc": "报告两组样本量（先剔除 roa_next 缺失口径约 26,546/26,502；或先按全样本分组 29,398/29,399，两种口径均给分）",
+      "points": 8.0,
+      "check": {
+        "type": "keyword_any",
+        "keywords": [
+          "26,546",
+          "26546",
+          "26,502",
+          "26502",
+          "29,398",
+          "29398",
+          "29,399",
+          "29399"
+        ],
+        "scope": "answer"
+      },
+      "depends_on": []
+    },
+    {
+      "id": "S2.2",
+      "step": "S2",
+      "desc": "说明年度 1%/99% 缩尾与缺失处理",
+      "points": 6.0,
+      "check": {
+        "type": "keyword_any",
+        "keywords": [
+          "缩尾",
+          "1%",
+          "99%",
+          "缺失"
+        ],
+        "scope": "answer"
+      },
+      "depends_on": []
+    },
+    {
+      "id": "S3.1",
+      "step": "S3",
+      "desc": "调用 compare_groups（或 run_python 等价实现）",
+      "points": 6.0,
+      "check": {
+        "type": "tool_used",
+        "tools": [
+          "compare_groups",
+          "run_python"
+        ],
+        "min": 1
+      },
+      "depends_on": []
+    },
+    {
+      "id": "S3.2",
+      "step": "S3",
+      "desc": "至少 2 个成功工具步骤",
+      "points": 6.0,
+      "check": {
+        "type": "min_steps",
+        "n": 2
+      },
+      "depends_on": []
+    },
+    {
+      "id": "S4.1",
+      "step": "S4",
+      "desc": "报告 Welch t 与 p 值并判断显著性",
+      "points": 7.0,
+      "check": {
+        "type": "numeric_set",
+        "values": [
+          -46.43
+        ],
+        "abs_tol": 2.0,
+        "rel_tol": 0.05,
+        "evidence_scope": "computed"
+      },
+      "depends_on": []
+    },
+    {
+      "id": "S4.2",
+      "step": "S4",
+      "desc": "报告 SMD 并判断经济量级",
+      "points": 7.0,
+      "check": {
+        "type": "numeric_set",
+        "values": [
+          -0.4032
+        ],
+        "abs_tol": 0.02,
+        "rel_tol": 0.05,
+        "evidence_scope": "computed"
+      },
+      "depends_on": []
+    },
+    {
+      "id": "S5.1",
+      "step": "S5",
+      "desc": "两组均值：0.0128 与 0.0443",
+      "points": 6.0,
+      "check": {
+        "type": "numeric_set",
+        "values": [
+          0.0128,
+          0.0443
+        ],
+        "abs_tol": 0.003,
+        "rel_tol": 0.05,
+        "evidence_scope": "computed"
+      },
+      "depends_on": []
+    },
+    {
+      "id": "S5.2",
+      "step": "S5",
+      "desc": "两组中位数/标准差：0.0212、0.0791、0.0477、0.0768",
+      "points": 6.0,
+      "check": {
+        "type": "numeric_set",
+        "values": [
+          0.0212,
+          0.0791,
+          0.0477,
+          0.0768
+        ],
+        "abs_tol": 0.004,
+        "rel_tol": 0.05,
+        "evidence_scope": "computed"
+      },
+      "depends_on": []
+    },
+    {
+      "id": "S5.3",
+      "step": "S5",
+      "desc": "两组规模均值 22.7078 与 21.5403；均值差 −0.0314",
+      "points": 5.0,
+      "check": {
+        "type": "numeric_set",
+        "values": [
+          22.7078,
+          21.5403,
+          -0.0314
+        ],
+        "abs_tol": 0.03,
+        "rel_tol": 0.05,
+        "evidence_scope": "computed"
+      },
+      "depends_on": []
+    },
+    {
+      "id": "S5.4",
+      "step": "S5",
+      "desc": "报告中位数分组阈值 0.4176",
+      "points": 5.0,
+      "check": {
+        "type": "numeric_set",
+        "values": [
+          0.4176
+        ],
+        "abs_tol": 0.01,
+        "rel_tol": 0.0001,
+        "evidence_scope": "computed"
+      },
+      "depends_on": []
+    },
+    {
+      "id": "S6.1",
+      "step": "S6",
+      "desc": "解释均值−中位数背离（左偏/极端亏损）",
+      "points": 4.0,
+      "check": {
+        "type": "keyword_any",
+        "keywords": [
+          "左偏",
+          "均值",
+          "中位数",
+          "极端"
+        ],
+        "scope": "answer"
+      },
+      "depends_on": []
+    },
+    {
+      "id": "S6.2",
+      "step": "S6",
+      "desc": "说明大样本下 p 小与 SMD 的关系",
+      "points": 4.0,
+      "check": {
+        "type": "keyword_any",
+        "keywords": [
+          "SMD",
+          "样本",
+          "经济",
+          "实际"
+        ],
+        "scope": "answer"
+      },
+      "depends_on": []
+    },
+    {
+      "id": "S7.1",
+      "step": "S7",
+      "desc": "给出杠杆与下期 ROA 的经济解释",
+      "points": 6.0,
+      "check": {
+        "type": "keyword_any",
+        "keywords": [
+          "杠杆",
+          "ROA",
+          "风险",
+          "下期"
+        ],
+        "scope": "answer"
+      },
+      "depends_on": []
+    },
+    {
+      "id": "S7.2",
+      "step": "S7",
+      "desc": "规范表述：不显著≠相同（或显著≠经济重要）",
+      "points": 4.0,
+      "check": {
+        "type": "keyword_any",
+        "keywords": [
+          "不显著",
+          "相同",
+          "证据",
+          "经济"
+        ],
+        "scope": "answer"
+      },
+      "depends_on": []
+    },
+    {
+      "id": "S8.1",
+      "step": "S8",
+      "desc": "工具链可溯源、计划闭环",
+      "points": 8.0,
+      "check": {
+        "type": "min_steps",
+        "n": 2
+      },
+      "depends_on": []
+    }
+  ]
+}

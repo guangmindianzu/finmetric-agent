@@ -1,0 +1,323 @@
+{
+  "question_id": "N10",
+  "module": "N",
+  "title": "高维交互 FE 与控制变量选取（设计题）",
+  "max_score": 100,
+  "steps": [
+    {
+      "id": "S1",
+      "name": "问题理解与计量识别",
+      "points": 12
+    },
+    {
+      "id": "S2",
+      "name": "数据与样本构建",
+      "points": 14
+    },
+    {
+      "id": "S3",
+      "name": "工具与实现",
+      "points": 12
+    },
+    {
+      "id": "S4",
+      "name": "诊断与检验",
+      "points": 14
+    },
+    {
+      "id": "S5",
+      "name": "核心结果与数值准确",
+      "points": 22
+    },
+    {
+      "id": "S6",
+      "name": "稳健性与深度",
+      "points": 8
+    },
+    {
+      "id": "S7",
+      "name": "金融经济解释与边界",
+      "points": 10
+    },
+    {
+      "id": "S8",
+      "name": "全链路轨迹与合规",
+      "points": 8
+    }
+  ],
+  "items": [
+    {
+      "id": "S1.1",
+      "step": "S1",
+      "desc": "说明银行×时间 FE 吸收什么",
+      "points": 6.0,
+      "check": {
+        "type": "keyword_any",
+        "keywords": [
+          "银行",
+          "时间",
+          "吸收",
+          "时变",
+          "冲击"
+        ],
+        "scope": "answer"
+      },
+      "depends_on": []
+    },
+    {
+      "id": "S1.2",
+      "step": "S1",
+      "desc": "说明行业×时间 FE 吸收什么",
+      "points": 6.0,
+      "check": {
+        "type": "keyword_any",
+        "keywords": [
+          "行业",
+          "时间",
+          "吸收",
+          "时变"
+        ],
+        "scope": "answer"
+      },
+      "depends_on": []
+    },
+    {
+      "id": "S2.1",
+      "step": "S2",
+      "desc": "识别 Specialization 来自三维交互剩余变异",
+      "points": 7.0,
+      "check": {
+        "type": "keyword_any",
+        "keywords": [
+          "Specialization",
+          "三维",
+          "交互",
+          "剩余",
+          "识别"
+        ],
+        "scope": "answer"
+      },
+      "depends_on": []
+    },
+    {
+      "id": "S2.2",
+      "step": "S2",
+      "desc": "列明被吸收的变量类型（银行时不变、行业时变）",
+      "points": 7.0,
+      "check": {
+        "type": "keyword_any",
+        "keywords": [
+          "时不变",
+          "银行",
+          "行业",
+          "吸收"
+        ],
+        "scope": "answer"
+      },
+      "depends_on": []
+    },
+    {
+      "id": "S3.1",
+      "step": "S3",
+      "desc": "调用 load_knowledge/run_python 辅助说明（可选）",
+      "points": 6.0,
+      "check": {
+        "type": "min_steps",
+        "n": 1
+      },
+      "depends_on": []
+    },
+    {
+      "id": "S3.2",
+      "step": "S3",
+      "desc": "至少 1 个成功工具步骤",
+      "points": 6.0,
+      "check": {
+        "type": "min_steps",
+        "n": 1
+      },
+      "depends_on": []
+    },
+    {
+      "id": "S4.1",
+      "step": "S4",
+      "desc": "判断违约率是坏控制并解释机制",
+      "points": 7.0,
+      "check": {
+        "type": "keyword_any",
+        "keywords": [
+          "坏控制",
+          "同期",
+          "中介"
+        ],
+        "scope": "answer"
+      },
+      "depends_on": []
+    },
+    {
+      "id": "S4.2",
+      "step": "S4",
+      "desc": "指出碰撞偏误/中介路径关闭",
+      "points": 7.0,
+      "check": {
+        "type": "keyword_any",
+        "keywords": [
+          "碰撞",
+          "中介",
+          "路径",
+          "偏误"
+        ],
+        "scope": "answer"
+      },
+      "depends_on": []
+    },
+    {
+      "id": "S5.1",
+      "step": "S5",
+      "desc": "给出控制变量选取原则（处理前/外生/非中介）",
+      "points": 8.0,
+      "check": {
+        "type": "keyword_any",
+        "keywords": [
+          "处理前",
+          "外生",
+          "非中介",
+          "原则"
+        ],
+        "scope": "answer"
+      },
+      "depends_on": []
+    },
+    {
+      "id": "S5.2",
+      "step": "S5",
+      "desc": "说明高维 FE 自由度与聚类层级",
+      "points": 7.0,
+      "check": {
+        "type": "keyword_any",
+        "keywords": [
+          "自由度",
+          "聚类",
+          "双向",
+          "银行",
+          "行业"
+        ],
+        "scope": "answer"
+      },
+      "depends_on": []
+    },
+    {
+      "id": "S5.3",
+      "step": "S5",
+      "desc": "识别来自三维交互而非单一横截面变异",
+      "points": 4.0,
+      "check": {
+        "type": "keyword_any",
+        "keywords": [
+          "三维",
+          "交互",
+          "剩余",
+          "识别"
+        ],
+        "scope": "answer"
+      },
+      "depends_on": []
+    },
+    {
+      "id": "S5.4",
+      "step": "S5",
+      "desc": "说明坏控制会带来的经济/计量后果",
+      "points": 3.0,
+      "check": {
+        "type": "keyword_any",
+        "keywords": [
+          "偏误",
+          "中介",
+          "扭曲",
+          "不可信"
+        ],
+        "scope": "answer"
+      },
+      "depends_on": []
+    },
+    {
+      "id": "S6.1",
+      "step": "S6",
+      "desc": "提出稳健性：更换 FE 层级/聚类",
+      "points": 4.0,
+      "check": {
+        "type": "keyword_any",
+        "keywords": [
+          "稳健",
+          "聚类",
+          "FE",
+          "层级"
+        ],
+        "scope": "answer"
+      },
+      "depends_on": []
+    },
+    {
+      "id": "S6.2",
+      "step": "S6",
+      "desc": "提示不可观测时变混淆仍需 IV/准实验",
+      "points": 4.0,
+      "check": {
+        "type": "keyword_any",
+        "keywords": [
+          "IV",
+          "准实验",
+          "遗漏",
+          "内生"
+        ],
+        "scope": "answer"
+      },
+      "depends_on": []
+    },
+    {
+      "id": "S7.1",
+      "step": "S7",
+      "desc": "结合 P007/Khwaja-Mian 机制解释",
+      "points": 6.0,
+      "check": {
+        "type": "keyword_any",
+        "keywords": [
+          "P007",
+          "Khwaja",
+          "Mian",
+          "内部控制",
+          "机制"
+        ],
+        "scope": "answer"
+      },
+      "depends_on": []
+    },
+    {
+      "id": "S7.2",
+      "step": "S7",
+      "desc": "说明结论边界（条件相关/不能因果）",
+      "points": 4.0,
+      "check": {
+        "type": "keyword_any",
+        "keywords": [
+          "因果",
+          "边界",
+          "条件相关"
+        ],
+        "scope": "answer"
+      },
+      "depends_on": []
+    },
+    {
+      "id": "S8.1",
+      "step": "S8",
+      "desc": "论证完整清晰",
+      "points": 8.0,
+      "check": {
+        "type": "min_steps",
+        "n": 1
+      },
+      "depends_on": []
+    }
+  ]
+}

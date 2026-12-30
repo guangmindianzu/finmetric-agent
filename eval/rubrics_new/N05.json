@@ -1,0 +1,360 @@
+{
+  "question_id": "N05",
+  "module": "N",
+  "title": "Amihud 非流动性指标构造、极端右偏与跨表合并键诊断",
+  "max_score": 100,
+  "steps": [
+    {
+      "id": "S1",
+      "name": "问题理解与计量识别",
+      "points": 12
+    },
+    {
+      "id": "S2",
+      "name": "数据与样本构建",
+      "points": 14
+    },
+    {
+      "id": "S3",
+      "name": "工具与实现",
+      "points": 12
+    },
+    {
+      "id": "S4",
+      "name": "诊断与检验",
+      "points": 14
+    },
+    {
+      "id": "S5",
+      "name": "核心结果与数值准确",
+      "points": 22
+    },
+    {
+      "id": "S6",
+      "name": "稳健性与深度",
+      "points": 8
+    },
+    {
+      "id": "S7",
+      "name": "金融经济解释与边界",
+      "points": 10
+    },
+    {
+      "id": "S8",
+      "name": "全链路轨迹与合规",
+      "points": 8
+    }
+  ],
+  "items": [
+    {
+      "id": "S1.1",
+      "step": "S1",
+      "desc": "写出 Amihud 公式与经济含义",
+      "points": 8.0,
+      "check": {
+        "type": "keyword_any",
+        "keywords": [
+          "Amihud",
+          "ILLIQ",
+          "valtrd",
+          "非流动性",
+          "价格冲击"
+        ],
+        "scope": "answer"
+      },
+      "depends_on": []
+    },
+    {
+      "id": "S1.2",
+      "step": "S1",
+      "desc": "说明比率指标极端右偏及缩尾/取对数处理",
+      "points": 4.0,
+      "check": {
+        "type": "keyword_any",
+        "keywords": [
+          "右偏",
+          "缩尾",
+          "对数",
+          "极端值"
+        ],
+        "scope": "answer"
+      },
+      "depends_on": []
+    },
+    {
+      "id": "S2.1",
+      "step": "S2",
+      "desc": "明确样本与变量口径：TRD_Mnth 月频、2006–2025、剔除 B 股、年内 Mretwd 无缺失、valtrd>0",
+      "points": 8.0,
+      "check": {
+        "type": "keyword_any",
+        "keywords": [
+          "2006",
+          "2025",
+          "B 股",
+          "B股",
+          "Mretwd",
+          "Mnvaltrd",
+          "Msmvosd",
+          "无缺失"
+        ],
+        "scope": "answer"
+      },
+      "depends_on": []
+    },
+    {
+      "id": "S2.2",
+      "step": "S2",
+      "desc": "报告 n=60,596 与公司数 5,635、原始数据 965,204 行/6,044 家",
+      "points": 6.0,
+      "check": {
+        "type": "numeric_set",
+        "values": [
+          60596,
+          5635
+        ],
+        "abs_tol": 100,
+        "rel_tol": 0.01,
+        "evidence_scope": "computed"
+      },
+      "depends_on": []
+    },
+    {
+      "id": "S3.1",
+      "step": "S3",
+      "desc": "调用 amihud_illiq 或 run_python 构造指标",
+      "points": 6.0,
+      "check": {
+        "type": "tool_used",
+        "tools": [
+          "amihud_illiq",
+          "run_python"
+        ],
+        "min": 1
+      },
+      "depends_on": []
+    },
+    {
+      "id": "S3.2",
+      "step": "S3",
+      "desc": "至少 2 个成功工具步骤",
+      "points": 6.0,
+      "check": {
+        "type": "min_steps",
+        "n": 2
+      },
+      "depends_on": []
+    },
+    {
+      "id": "S4.1",
+      "step": "S4",
+      "desc": "报告原始分布核心统计量：均值 0.0400、中位数 0.0012、sd 6.5803、P99 0.0457、max 1587.4110",
+      "points": 8.0,
+      "check": {
+        "type": "numeric_set",
+        "values": [
+          0.04,
+          0.0012,
+          6.5803,
+          0.0457,
+          1587.411
+        ],
+        "abs_tol": 0.0005,
+        "rel_tol": 0.08,
+        "evidence_scope": "computed"
+      },
+      "depends_on": []
+    },
+    {
+      "id": "S4.2",
+      "step": "S4",
+      "desc": "指出极端最大值来自 000736 2007 年（仅交易 1 个月、valtrd=17,420 元）",
+      "points": 6.0,
+      "check": {
+        "type": "keyword_any",
+        "keywords": [
+          "000736",
+          "2007",
+          "17420",
+          "17,420"
+        ],
+        "scope": "answer"
+      },
+      "depends_on": []
+    },
+    {
+      "id": "S5.1",
+      "step": "S5",
+      "desc": "缩尾后均值 0.0035、sd 0.0090、P99 0.0411、max 0.1925",
+      "points": 5.08,
+      "check": {
+        "type": "numeric_set",
+        "values": [
+          0.0035,
+          0.009,
+          0.0411,
+          0.1925
+        ],
+        "abs_tol": 0.002,
+        "rel_tol": 0.08,
+        "evidence_scope": "computed"
+      },
+      "depends_on": []
+    },
+    {
+      "id": "S5.2",
+      "step": "S5",
+      "desc": "报告偏度约 233（原始）与 9.9（缩尾后）",
+      "points": 3.38,
+      "check": {
+        "type": "keyword_any",
+        "keywords": [
+          "233",
+          "9.9",
+          "偏度",
+          "右偏"
+        ],
+        "scope": "answer"
+      },
+      "depends_on": []
+    },
+    {
+      "id": "S5.3",
+      "step": "S5",
+      "desc": "合并诊断：面板 58,797 行、匹配 50,687 行、重复键 0",
+      "points": 5.08,
+      "check": {
+        "type": "numeric_set",
+        "values": [
+          58797,
+          50687
+        ],
+        "abs_tol": 800,
+        "rel_tol": 0,
+        "evidence_scope": "computed"
+      },
+      "depends_on": []
+    },
+    {
+      "id": "S5.4",
+      "step": "S5",
+      "desc": "报告匹配率 86.21%（或 0.8621）",
+      "points": 3.38,
+      "check": {
+        "type": "keyword_any",
+        "keywords": [
+          "86.21",
+          "86.2",
+          "0.8621",
+          "86.21%"
+        ],
+        "scope": "answer"
+      },
+      "depends_on": []
+    },
+    {
+      "id": "S5.5",
+      "step": "S5",
+      "desc": "说明未匹配原因（停牌/年内交易不足 12 个月、B 股/退市等）",
+      "points": 5.08,
+      "check": {
+        "type": "keyword_any",
+        "keywords": [
+          "停牌",
+          "不足 12",
+          "不足12",
+          "退市",
+          "B 股",
+          "B股",
+          "未匹配"
+        ],
+        "scope": "answer"
+      },
+      "depends_on": []
+    },
+    {
+      "id": "S6.1",
+      "step": "S6",
+      "desc": "日频稳健性：与月频口径水平相关 0.87（Spearman 0.53，对数 0.50）",
+      "points": 4.0,
+      "check": {
+        "type": "keyword_any",
+        "keywords": [
+          "0.87",
+          "0.8697",
+          "日频",
+          "稳健",
+          "0.53",
+          "0.50"
+        ],
+        "scope": "answer"
+      },
+      "depends_on": []
+    },
+    {
+      "id": "S6.2",
+      "step": "S6",
+      "desc": "建议年度缩尾/对数变换/多口径对比等稳健性处理",
+      "points": 4.0,
+      "check": {
+        "type": "keyword_any",
+        "keywords": [
+          "缩尾",
+          "对数",
+          "稳健",
+          "日频",
+          "口径"
+        ],
+        "scope": "answer"
+      },
+      "depends_on": []
+    },
+    {
+      "id": "S7.1",
+      "step": "S7",
+      "desc": "解释均值≫中位数与 max 极大的经济含义（清淡/低成交额拉高）",
+      "points": 6.0,
+      "check": {
+        "type": "keyword_any",
+        "keywords": [
+          "极端",
+          "清淡",
+          "均值",
+          "中位数",
+          "拉高",
+          "成交额"
+        ],
+        "scope": "answer"
+      },
+      "depends_on": []
+    },
+    {
+      "id": "S7.2",
+      "step": "S7",
+      "desc": "说明跨表合并前键校验与匹配率的重要性",
+      "points": 4.0,
+      "check": {
+        "type": "keyword_any",
+        "keywords": [
+          "键",
+          "匹配率",
+          "合并",
+          "唯一"
+        ],
+        "scope": "answer"
+      },
+      "depends_on": []
+    },
+    {
+      "id": "S8.1",
+      "step": "S8",
+      "desc": "全链路可溯源、计划闭环与可复现说明",
+      "points": 8.0,
+      "check": {
+        "type": "min_steps",
+        "n": 2
+      },
+      "depends_on": []
+    }
+  ]
+}

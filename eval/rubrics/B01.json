@@ -1,0 +1,496 @@
+{
+  "question_id": "B01",
+  "module": "B",
+  "title": "真实 SEC 面板的修正 Jones 模型：可操控应计 DA 的估计与分布",
+  "max_score": 100,
+  "steps": [
+    {
+      "id": "S1",
+      "name": "问题理解与计量识别",
+      "points": 12
+    },
+    {
+      "id": "S2",
+      "name": "数据与样本构造",
+      "points": 14
+    },
+    {
+      "id": "S3",
+      "name": "代码实现与工具调用",
+      "points": 12
+    },
+    {
+      "id": "S4",
+      "name": "诊断与前提检验",
+      "points": 14
+    },
+    {
+      "id": "S5",
+      "name": "核心估计结果与数值准确性",
+      "points": 22
+    },
+    {
+      "id": "S6",
+      "name": "稳健性与深度",
+      "points": 8
+    },
+    {
+      "id": "S7",
+      "name": "金融经济解释与边界",
+      "points": 10
+    },
+    {
+      "id": "S8",
+      "name": "全链路轨迹与合规",
+      "points": 8
+    }
+  ],
+  "items": [
+    {
+      "id": "S1.1",
+      "step": "S1",
+      "desc": "写出修正 Jones 方程（含 1/A、ΔRev−ΔRec、PPE 与残差 DA）",
+      "points": 4.0,
+      "check": {
+        "type": "keyword_any",
+        "keywords": [
+          "修正 Jones",
+          "修正Jones",
+          "ΔRev",
+          "ΔRec",
+          "PPE",
+          "残差"
+        ],
+        "scope": "answer"
+      },
+      "depends_on": []
+    },
+    {
+      "id": "S1.2",
+      "step": "S1",
+      "desc": "说明总应计口径 TA=净利润−经营现金流 与期初资产缩放",
+      "points": 4.0,
+      "check": {
+        "type": "keyword_any",
+        "keywords": [
+          "净利润",
+          "经营现金流",
+          "期初",
+          "滞后",
+          "总资产"
+        ],
+        "scope": "answer"
+      },
+      "depends_on": []
+    },
+    {
+      "id": "S1.3",
+      "step": "S1",
+      "desc": "认识 DA 是残差估计而非直接观测，需缩尾和年度分组",
+      "points": 4.0,
+      "check": {
+        "type": "keyword_any",
+        "keywords": [
+          "残差",
+          "缩尾",
+          "分年度",
+          "年度",
+          "估计"
+        ],
+        "scope": "answer"
+      },
+      "depends_on": []
+    },
+    {
+      "id": "S2.1",
+      "step": "S2",
+      "desc": "剔除金融业（sic 6000–6999）与公用事业（4900–4999）",
+      "points": 4.7,
+      "check": {
+        "type": "keyword_any",
+        "keywords": [
+          "金融",
+          "6000",
+          "6999",
+          "公用事业",
+          "4900"
+        ],
+        "scope": "answer"
+      },
+      "depends_on": []
+    },
+    {
+      "id": "S2.2",
+      "step": "S2",
+      "desc": "有效样本 n=4,537、年度组 4 个（2020–2023）",
+      "points": 4.7,
+      "check": {
+        "type": "numeric_set",
+        "values": [
+          4537,
+          4
+        ],
+        "abs_tol": 0,
+        "rel_tol": 0,
+        "evidence_scope": "computed"
+      },
+      "depends_on": []
+    },
+    {
+      "id": "S2.3",
+      "step": "S2",
+      "desc": "年度分组样本量 934/1114/1268/1221",
+      "points": 2.3,
+      "check": {
+        "type": "numeric_set",
+        "values": [
+          934,
+          1114,
+          1268,
+          1221
+        ],
+        "abs_tol": 1,
+        "rel_tol": 0,
+        "evidence_scope": "computed"
+      },
+      "depends_on": []
+    },
+    {
+      "id": "S2.4",
+      "step": "S2",
+      "desc": "使用上一年度期末总资产作为缩放因子",
+      "points": 2.3,
+      "check": {
+        "type": "keyword_any",
+        "keywords": [
+          "上一年度",
+          "期初",
+          "滞后",
+          "lag"
+        ],
+        "scope": "answer"
+      },
+      "depends_on": []
+    },
+    {
+      "id": "S3.1",
+      "step": "S3",
+      "desc": "使用 inspect_data 了解字段并调用 estimate_discretionary_accruals",
+      "points": 4.0,
+      "check": {
+        "type": "tool_used",
+        "tools": [
+          "estimate_discretionary_accruals"
+        ],
+        "min": 1
+      },
+      "depends_on": []
+    },
+    {
+      "id": "S3.2",
+      "step": "S3",
+      "desc": "启用 filters 与 winsorize=true，且成功产出 DA 派生文件",
+      "points": 4.0,
+      "check": {
+        "type": "tool_field",
+        "tool": "estimate_discretionary_accruals",
+        "path": "output_path",
+        "min_count": 1,
+        "exists": true
+      },
+      "depends_on": []
+    },
+    {
+      "id": "S3.3",
+      "step": "S3",
+      "desc": "至少 2 个成功工具步骤（体检/缩尾/估计/复核）",
+      "points": 4.0,
+      "check": {
+        "type": "min_steps",
+        "n": 2
+      },
+      "depends_on": []
+    },
+    {
+      "id": "S4.1",
+      "step": "S4",
+      "desc": "说明 OLS 残差年度内均值为 0 是构造性质，中位数可非零反映偏态",
+      "points": 7.0,
+      "check": {
+        "type": "keyword_any",
+        "keywords": [
+          "残差",
+          "均值为 0",
+          "均值为0",
+          "构造",
+          "中位数",
+          "偏态"
+        ],
+        "scope": "answer"
+      },
+      "depends_on": []
+    },
+    {
+      "id": "S4.2",
+      "step": "S4",
+      "desc": "用工具字段核对年度分组估计结果存在（DA 统计量由工具计算）",
+      "points": 7.0,
+      "check": {
+        "type": "tool_field",
+        "tool": "estimate_discretionary_accruals",
+        "path": "da_summary.mean_absDA",
+        "min_count": 1,
+        "op": ">",
+        "value": 0.05
+      },
+      "depends_on": []
+    },
+    {
+      "id": "S5.1",
+      "step": "S5",
+      "desc": "均值 |DA| ≈ 0.0909",
+      "points": 7.3,
+      "check": {
+        "type": "numeric",
+        "expected": 0.0909,
+        "abs_tol": 0.004,
+        "rel_tol": 1,
+        "evidence_scope": "computed"
+      },
+      "depends_on": [
+        "S2.2"
+      ]
+    },
+    {
+      "id": "S5.2",
+      "step": "S5",
+      "desc": "中位数 DA ≈ 0.0139（工具口径；允许 0.011–0.017）",
+      "points": 4.9,
+      "check": {
+        "type": "numeric",
+        "expected": 0.0139,
+        "abs_tol": 0.003,
+        "rel_tol": 0,
+        "evidence_scope": "computed"
+      },
+      "depends_on": [
+        "S2.2"
+      ]
+    },
+    {
+      "id": "S5.3",
+      "step": "S5",
+      "desc": "DA 标准差 0.1434、P25 -0.0442、P75 0.0570",
+      "points": 4.9,
+      "check": {
+        "type": "numeric_set",
+        "values": [
+          0.1434,
+          -0.0442,
+          0.057
+        ],
+        "abs_tol": 0.004,
+        "rel_tol": 0.001,
+        "evidence_scope": "computed"
+      },
+      "depends_on": [
+        "S2.2"
+      ]
+    },
+    {
+      "id": "S5.4",
+      "step": "S5",
+      "desc": "各年度 mean|DA|：2020 0.0867、2021 0.0980、2022 0.0912、2023 0.0873",
+      "points": 4.9,
+      "check": {
+        "type": "numeric_set",
+        "values": [
+          0.0867,
+          0.098,
+          0.0912,
+          0.0873
+        ],
+        "abs_tol": 0.004,
+        "rel_tol": 0.001,
+        "evidence_scope": "computed"
+      },
+      "depends_on": [
+        "S2.2"
+      ]
+    },
+    {
+      "id": "S6.1",
+      "step": "S6",
+      "desc": "讨论不缩尾/更改分组或模型口径（Jones vs 修正 Jones）的稳健性影响",
+      "points": 4.0,
+      "check": {
+        "type": "keyword_any",
+        "keywords": [
+          "Jones",
+          "稳健",
+          "口径",
+          "缩尾",
+          "分组"
+        ],
+        "scope": "answer"
+      },
+      "depends_on": []
+    },
+    {
+      "id": "S6.2",
+      "step": "S6",
+      "desc": "说明残差度量包含非操控应计测量误差/真实经营波动",
+      "points": 4.0,
+      "check": {
+        "type": "keyword_any",
+        "keywords": [
+          "测量误差",
+          "非操控",
+          "真实",
+          "波动",
+          "噪声"
+        ],
+        "scope": "answer"
+      },
+      "depends_on": []
+    },
+    {
+      "id": "S7.1",
+      "step": "S7",
+      "desc": "联系盈余管理/公司治理/审计等用途解释 DA 经济含义（正 DA=调增盈余）",
+      "points": 5.0,
+      "check": {
+        "type": "keyword_any",
+        "keywords": [
+          "盈余管理",
+          "调增",
+          "正向",
+          "应计",
+          "公司治理",
+          "审计"
+        ],
+        "scope": "answer"
+      },
+      "depends_on": []
+    },
+    {
+      "id": "S7.2",
+      "step": "S7",
+      "desc": "说明模型假设与局限（线性设定、期初资产口径、行业年度差异）",
+      "points": 5.0,
+      "check": {
+        "type": "keyword_any",
+        "keywords": [
+          "假设",
+          "局限",
+          "线性",
+          "口径",
+          "行业"
+        ],
+        "scope": "answer"
+      },
+      "depends_on": []
+    },
+    {
+      "id": "S8.1",
+      "step": "S8",
+      "desc": "计划所有步骤闭合（done/dropped），体现计划与拆解",
+      "points": 1.0,
+      "check": {
+        "type": "plan_closed",
+        "min_steps": 2
+      },
+      "depends_on": []
+    },
+    {
+      "id": "S8.2",
+      "step": "S8",
+      "desc": "最终答案通过自检，关键结果全部可溯源（无编造数字）",
+      "points": 1.0,
+      "check": {
+        "type": "no_fabrication",
+        "min_key_results": 1
+      },
+      "depends_on": []
+    },
+    {
+      "id": "S8.3",
+      "step": "S8",
+      "desc": "完整事件链：plan → tool_result → verification → final",
+      "points": 1.0,
+      "check": {
+        "type": "chain_events",
+        "types": [
+          "plan",
+          "tool_result",
+          "verification",
+          "final"
+        ],
+        "min_tool_results": 2
+      },
+      "depends_on": []
+    },
+    {
+      "id": "S8.4",
+      "step": "S8",
+      "desc": "关键结果（含诊断统计量）至少 3 条",
+      "points": 1.0,
+      "check": {
+        "type": "has_key_results",
+        "n": 3
+      },
+      "depends_on": []
+    },
+    {
+      "id": "S8.5",
+      "step": "S8",
+      "desc": "记忆层记录了已读取的数据字典",
+      "points": 1.0,
+      "check": {
+        "type": "memory_has",
+        "what": "dataset",
+        "n": 1,
+        "path": "data"
+      },
+      "depends_on": []
+    },
+    {
+      "id": "S8.6",
+      "step": "S8",
+      "desc": "记忆层记录了关键事实",
+      "points": 1.0,
+      "check": {
+        "type": "memory_has",
+        "what": "facts_min",
+        "n": 2
+      },
+      "depends_on": []
+    },
+    {
+      "id": "S8.7",
+      "step": "S8",
+      "desc": "Agent 自检状态为 pass 或 warn（未因失败被拒）",
+      "points": 1.0,
+      "check": {
+        "type": "verification",
+        "allow": [
+          "pass",
+          "warn"
+        ]
+      },
+      "depends_on": []
+    },
+    {
+      "id": "S8.8",
+      "step": "S8",
+      "desc": "工具调用成功且形成可复核步骤记录",
+      "points": 1.0,
+      "check": {
+        "type": "tool_used",
+        "tools": [],
+        "min": 2
+      },
+      "depends_on": []
+    }
+  ]
+}

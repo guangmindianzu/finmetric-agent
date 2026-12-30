@@ -1,0 +1,454 @@
+{
+  "question_id": "E05",
+  "module": "E",
+  "title": "英国脱欧的合成控制：权重、pre-fit、post gap 与空间安慰剂",
+  "max_score": 100,
+  "steps": [
+    {
+      "id": "S1",
+      "name": "问题理解与计量识别",
+      "points": 12
+    },
+    {
+      "id": "S2",
+      "name": "数据与样本构造",
+      "points": 14
+    },
+    {
+      "id": "S3",
+      "name": "代码实现与工具调用",
+      "points": 12
+    },
+    {
+      "id": "S4",
+      "name": "诊断与前提检验",
+      "points": 14
+    },
+    {
+      "id": "S5",
+      "name": "核心估计结果与数值准确性",
+      "points": 22
+    },
+    {
+      "id": "S6",
+      "name": "稳健性与深度",
+      "points": 8
+    },
+    {
+      "id": "S7",
+      "name": "金融经济解释与边界",
+      "points": 10
+    },
+    {
+      "id": "S8",
+      "name": "全链路轨迹与合规",
+      "points": 8
+    }
+  ],
+  "items": [
+    {
+      "id": "S1.1",
+      "step": "S1",
+      "desc": "说明合成控制思想：权重非负和为 1，最小化处理前结果路径误差构造反事实",
+      "points": 6.0,
+      "check": {
+        "type": "keyword_any",
+        "keywords": [
+          "权重",
+          "反事实",
+          "对照池",
+          "处理前",
+          "donor"
+        ],
+        "scope": "answer"
+      },
+      "depends_on": []
+    },
+    {
+      "id": "S1.2",
+      "step": "S1",
+      "desc": "说明识别假设与局限（无溢出、pre-fit、共同冲击/COVID）",
+      "points": 6.0,
+      "check": {
+        "type": "keyword_any",
+        "keywords": [
+          "pre-fit",
+          "处理前拟合",
+          "溢出",
+          "共同冲击",
+          "COVID"
+        ],
+        "scope": "answer"
+      },
+      "depends_on": []
+    },
+    {
+      "id": "S2.1",
+      "step": "S2",
+      "desc": "处理前 16 期、处理后 9 期、20 个对照国；处理时点 2016",
+      "points": 9.3,
+      "check": {
+        "type": "numeric_set",
+        "values": [
+          16,
+          9,
+          20
+        ],
+        "abs_tol": 0,
+        "rel_tol": 0,
+        "evidence_scope": "computed"
+      },
+      "depends_on": []
+    },
+    {
+      "id": "S2.2",
+      "step": "S2",
+      "desc": "明确结果为人均 GDP（现价美元）与 donor pool 列表",
+      "points": 4.7,
+      "check": {
+        "type": "keyword_any",
+        "keywords": [
+          "gdp_pc",
+          "人均 GDP",
+          "OECD",
+          "现价美元"
+        ],
+        "scope": "answer"
+      },
+      "depends_on": []
+    },
+    {
+      "id": "S3.1",
+      "step": "S3",
+      "desc": "使用 inspect_data 查看世界银行面板与缺失",
+      "points": 4.0,
+      "check": {
+        "type": "tool_used",
+        "tools": [
+          "inspect_data"
+        ],
+        "min": 1
+      },
+      "depends_on": []
+    },
+    {
+      "id": "S3.2",
+      "step": "S3",
+      "desc": "调用 synthetic_control（treated_unit=GBR, treat_time=2016, donors=20 国）",
+      "points": 4.0,
+      "check": {
+        "type": "tool_used",
+        "tools": [
+          "synthetic_control"
+        ],
+        "min": 1
+      },
+      "depends_on": []
+    },
+    {
+      "id": "S3.3",
+      "step": "S3",
+      "desc": "至少 2 个成功工具步骤",
+      "points": 4.0,
+      "check": {
+        "type": "min_steps",
+        "n": 2
+      },
+      "depends_on": []
+    },
+    {
+      "id": "S4.1",
+      "step": "S4",
+      "desc": "报告 pre-fit（pre R²≈0.887、pre RMSPE≈2252）与空间安慰剂 p=0.20",
+      "points": 7.0,
+      "check": {
+        "type": "keyword_any",
+        "keywords": [
+          "0.887",
+          "2252",
+          "安慰剂",
+          "0.20",
+          "0.200",
+          "不显著"
+        ],
+        "scope": "answer"
+      },
+      "depends_on": []
+    },
+    {
+      "id": "S4.2",
+      "step": "S4",
+      "desc": "解释 post 期 COVID/能源危机等共同与异质冲击",
+      "points": 7.0,
+      "check": {
+        "type": "keyword_any",
+        "keywords": [
+          "COVID",
+          "疫情",
+          "能源",
+          "冲击",
+          "2020"
+        ],
+        "scope": "answer"
+      },
+      "depends_on": []
+    },
+    {
+      "id": "S5.1",
+      "step": "S5",
+      "desc": "权重前四：IRL 0.5117、JPN 0.3051、PRT 0.1101、KOR 0.0731",
+      "points": 5.5,
+      "check": {
+        "type": "numeric_set",
+        "values": [
+          0.5117,
+          0.3051,
+          0.1101,
+          0.0731
+        ],
+        "abs_tol": 0.03,
+        "rel_tol": 0.05,
+        "evidence_scope": "computed"
+      },
+      "depends_on": [
+        "S2.1"
+      ]
+    },
+    {
+      "id": "S5.2",
+      "step": "S5",
+      "desc": "pre RMSPE≈2252.09、pre R²≈0.8872、post RMSPE≈18355.35、比值≈8.1504",
+      "points": 5.5,
+      "check": {
+        "type": "numeric_set",
+        "values": [
+          2252.09,
+          0.8872,
+          18355.35,
+          8.1504
+        ],
+        "abs_tol": 0.08,
+        "rel_tol": 0.03,
+        "evidence_scope": "computed"
+      },
+      "depends_on": [
+        "S2.1"
+      ]
+    },
+    {
+      "id": "S5.3",
+      "step": "S5",
+      "desc": "post 平均实际 45,480.96、合成 63,210.29、gap≈-17,729.33",
+      "points": 5.5,
+      "check": {
+        "type": "numeric_set",
+        "values": [
+          45480.96,
+          63210.29,
+          -17729.33
+        ],
+        "abs_tol": 0.05,
+        "rel_tol": 0.02,
+        "evidence_scope": "computed"
+      },
+      "depends_on": [
+        "S2.1"
+      ]
+    },
+    {
+      "id": "S5.4",
+      "step": "S5",
+      "desc": "安慰剂 p=0.200、排名 5/20、中位数 4.3728、90% 分位 9.3764",
+      "points": 5.5,
+      "check": {
+        "type": "numeric_set",
+        "values": [
+          0.2,
+          5,
+          4.3728,
+          9.3764
+        ],
+        "abs_tol": 0.05,
+        "rel_tol": 0.05,
+        "evidence_scope": "computed"
+      },
+      "depends_on": [
+        "S2.1"
+      ]
+    },
+    {
+      "id": "S6.1",
+      "step": "S6",
+      "desc": "指出 IRL 权重过高与跨国企业 GDP 扭曲/汇率问题，建议剔除 IRL 敏感性",
+      "points": 4.0,
+      "check": {
+        "type": "keyword_any",
+        "keywords": [
+          "IRL",
+          "爱尔兰",
+          "GDP",
+          "转移",
+          "汇率",
+          "剔除"
+        ],
+        "scope": "answer"
+      },
+      "depends_on": []
+    },
+    {
+      "id": "S6.2",
+      "step": "S6",
+      "desc": "提出替代结果（增速/不变价/log）或 donor pool 敏感性",
+      "points": 4.0,
+      "check": {
+        "type": "keyword_any",
+        "keywords": [
+          "增速",
+          "不变价",
+          "对数",
+          "donor",
+          "敏感性",
+          "稳健"
+        ],
+        "scope": "answer"
+      },
+      "depends_on": []
+    },
+    {
+      "id": "S7.1",
+      "step": "S7",
+      "desc": "结论：安慰剂 p=0.20 不显著，不能声称脱欧导致 1.77 万美元下降",
+      "points": 5.0,
+      "check": {
+        "type": "keyword_any",
+        "keywords": [
+          "不显著",
+          "0.20",
+          "不显著",
+          "归因"
+        ],
+        "scope": "answer"
+      },
+      "depends_on": []
+    },
+    {
+      "id": "S7.2",
+      "step": "S7",
+      "desc": "解释负 gap 的经济含义但强调共同冲击与拟合/外推局限",
+      "points": 5.0,
+      "check": {
+        "type": "keyword_any",
+        "keywords": [
+          "gap",
+          "负",
+          "实际低于",
+          "局限",
+          "冲击"
+        ],
+        "scope": "answer"
+      },
+      "depends_on": []
+    },
+    {
+      "id": "S8.1",
+      "step": "S8",
+      "desc": "计划所有步骤闭合（done/dropped），体现计划与拆解",
+      "points": 1.0,
+      "check": {
+        "type": "plan_closed",
+        "min_steps": 2
+      },
+      "depends_on": []
+    },
+    {
+      "id": "S8.2",
+      "step": "S8",
+      "desc": "最终答案通过自检，关键结果全部可溯源（无编造数字）",
+      "points": 1.0,
+      "check": {
+        "type": "no_fabrication",
+        "min_key_results": 1
+      },
+      "depends_on": []
+    },
+    {
+      "id": "S8.3",
+      "step": "S8",
+      "desc": "完整事件链：plan → tool_result → verification → final",
+      "points": 1.0,
+      "check": {
+        "type": "chain_events",
+        "types": [
+          "plan",
+          "tool_result",
+          "verification",
+          "final"
+        ],
+        "min_tool_results": 2
+      },
+      "depends_on": []
+    },
+    {
+      "id": "S8.4",
+      "step": "S8",
+      "desc": "关键结果（含诊断统计量）至少 3 条",
+      "points": 1.0,
+      "check": {
+        "type": "has_key_results",
+        "n": 3
+      },
+      "depends_on": []
+    },
+    {
+      "id": "S8.5",
+      "step": "S8",
+      "desc": "记忆层记录了已读取的数据字典",
+      "points": 1.0,
+      "check": {
+        "type": "memory_has",
+        "what": "dataset",
+        "n": 1,
+        "path": "data"
+      },
+      "depends_on": []
+    },
+    {
+      "id": "S8.6",
+      "step": "S8",
+      "desc": "记忆层记录了关键事实",
+      "points": 1.0,
+      "check": {
+        "type": "memory_has",
+        "what": "facts_min",
+        "n": 2
+      },
+      "depends_on": []
+    },
+    {
+      "id": "S8.7",
+      "step": "S8",
+      "desc": "Agent 自检状态为 pass 或 warn（未因失败被拒）",
+      "points": 1.0,
+      "check": {
+        "type": "verification",
+        "allow": [
+          "pass",
+          "warn"
+        ]
+      },
+      "depends_on": []
+    },
+    {
+      "id": "S8.8",
+      "step": "S8",
+      "desc": "工具调用成功且形成可复核步骤记录",
+      "points": 1.0,
+      "check": {
+        "type": "tool_used",
+        "tools": [],
+        "min": 2
+      },
+      "depends_on": []
+    }
+  ]
+}

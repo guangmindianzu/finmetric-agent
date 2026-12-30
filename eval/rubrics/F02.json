@@ -1,0 +1,432 @@
+{
+  "question_id": "F02",
+  "module": "F",
+  "title": "CAPM、FF3、FF5 与 Carhart 四模型：alpha、R² 与 AIC 的取舍",
+  "max_score": 100,
+  "steps": [
+    {
+      "id": "S1",
+      "name": "问题理解与计量识别",
+      "points": 12
+    },
+    {
+      "id": "S2",
+      "name": "数据与样本构造",
+      "points": 14
+    },
+    {
+      "id": "S3",
+      "name": "代码实现与工具调用",
+      "points": 12
+    },
+    {
+      "id": "S4",
+      "name": "诊断与前提检验",
+      "points": 14
+    },
+    {
+      "id": "S5",
+      "name": "核心估计结果与数值准确性",
+      "points": 22
+    },
+    {
+      "id": "S6",
+      "name": "稳健性与深度",
+      "points": 8
+    },
+    {
+      "id": "S7",
+      "name": "金融经济解释与边界",
+      "points": 10
+    },
+    {
+      "id": "S8",
+      "name": "全链路轨迹与合规",
+      "points": 8
+    }
+  ],
+  "items": [
+    {
+      "id": "S1.1",
+      "step": "S1",
+      "desc": "明确四个因子模型设定与因子含义（SMB/HML/RMW/CMA/MOM）",
+      "points": 6.0,
+      "check": {
+        "type": "keyword_any",
+        "keywords": [
+          "CAPM",
+          "FF3",
+          "FF5",
+          "Carhart",
+          "rmw",
+          "cma",
+          "mom"
+        ],
+        "scope": "answer"
+      },
+      "depends_on": []
+    },
+    {
+      "id": "S1.2",
+      "step": "S1",
+      "desc": "说明模型选择需综合 AIC/BIC、因子冗余、可解释性与样本外",
+      "points": 6.0,
+      "check": {
+        "type": "keyword_any",
+        "keywords": [
+          "AIC",
+          "BIC",
+          "冗余",
+          "样本外",
+          "选择"
+        ],
+        "scope": "answer"
+      },
+      "depends_on": []
+    },
+    {
+      "id": "S2.1",
+      "step": "S2",
+      "desc": "样本 N=420、1990–2024、同一 SMALL LoBM 组合与 HAC 标准误",
+      "points": 9.3,
+      "check": {
+        "type": "numeric_set",
+        "values": [
+          420
+        ],
+        "abs_tol": 0,
+        "rel_tol": 0,
+        "evidence_scope": "computed"
+      },
+      "depends_on": []
+    },
+    {
+      "id": "S2.2",
+      "step": "S2",
+      "desc": "说明超额收益 ret−rf 为因变量",
+      "points": 4.7,
+      "check": {
+        "type": "keyword_any",
+        "keywords": [
+          "超额",
+          "ret−rf",
+          "ret-rf",
+          "rf"
+        ],
+        "scope": "answer"
+      },
+      "depends_on": []
+    },
+    {
+      "id": "S3.1",
+      "step": "S3",
+      "desc": "使用 factor_regression 四次（不同 factors 列表）",
+      "points": 6.0,
+      "check": {
+        "type": "tool_used",
+        "tools": [
+          "factor_regression"
+        ],
+        "min": 4
+      },
+      "depends_on": []
+    },
+    {
+      "id": "S3.2",
+      "step": "S3",
+      "desc": "至少 3 个成功工具步骤",
+      "points": 6.0,
+      "check": {
+        "type": "min_steps",
+        "n": 3
+      },
+      "depends_on": []
+    },
+    {
+      "id": "S4.1",
+      "step": "S4",
+      "desc": "工具字段确认 FF5 与 Carhart 均被估计（nw_lags 与 n==420 或多次调用）",
+      "points": 7.0,
+      "check": {
+        "type": "tool_used",
+        "tools": [
+          "factor_regression"
+        ],
+        "min": 4
+      },
+      "depends_on": []
+    },
+    {
+      "id": "S4.2",
+      "step": "S4",
+      "desc": "识别 FF5 拟合最优（AIC 最低、R² 最高）",
+      "points": 7.0,
+      "check": {
+        "type": "keyword_any",
+        "keywords": [
+          "FF5",
+          "最优",
+          "AIC",
+          "最 低",
+          "最低",
+          "0.902"
+        ],
+        "scope": "answer"
+      },
+      "depends_on": []
+    },
+    {
+      "id": "S5.1",
+      "step": "S5",
+      "desc": "CAPM：alpha -0.0874、R² 0.5750、AIC -1275.8",
+      "points": 4.9,
+      "check": {
+        "type": "numeric_set",
+        "values": [
+          -0.0874,
+          0.575,
+          -1275.8
+        ],
+        "abs_tol": 0.02,
+        "rel_tol": 0.02,
+        "evidence_scope": "computed"
+      },
+      "depends_on": [
+        "S2.1"
+      ]
+    },
+    {
+      "id": "S5.2",
+      "step": "S5",
+      "desc": "FF3：alpha -0.0708、R² 0.8810、AIC -1806.3",
+      "points": 4.9,
+      "check": {
+        "type": "numeric_set",
+        "values": [
+          -0.0708,
+          0.881,
+          -1806.3
+        ],
+        "abs_tol": 0.02,
+        "rel_tol": 0.02,
+        "evidence_scope": "computed"
+      },
+      "depends_on": [
+        "S2.1"
+      ]
+    },
+    {
+      "id": "S5.3",
+      "step": "S5",
+      "desc": "FF5：alpha -0.0368、R² 0.9024、AIC -1885.7、t≈-2.74",
+      "points": 7.3,
+      "check": {
+        "type": "numeric_set",
+        "values": [
+          -0.0368,
+          0.9024,
+          -1885.7,
+          -2.74
+        ],
+        "abs_tol": 0.02,
+        "rel_tol": 0.03,
+        "evidence_scope": "computed"
+      },
+      "depends_on": [
+        "S2.1"
+      ]
+    },
+    {
+      "id": "S5.4",
+      "step": "S5",
+      "desc": "Carhart：alpha -0.0633、R² 0.8830、AIC -1811.6",
+      "points": 4.9,
+      "check": {
+        "type": "numeric_set",
+        "values": [
+          -0.0633,
+          0.883,
+          -1811.6
+        ],
+        "abs_tol": 0.02,
+        "rel_tol": 0.02,
+        "evidence_scope": "computed"
+      },
+      "depends_on": [
+        "S2.1"
+      ]
+    },
+    {
+      "id": "S6.1",
+      "step": "S6",
+      "desc": "提示样本期/单组合局限与子期/多组合稳健性",
+      "points": 4.0,
+      "check": {
+        "type": "keyword_any",
+        "keywords": [
+          "单组合",
+          "样本期",
+          "子期",
+          "多组合",
+          "稳健"
+        ],
+        "scope": "answer"
+      },
+      "depends_on": []
+    },
+    {
+      "id": "S6.2",
+      "step": "S6",
+      "desc": "提示因子冗余/模型非嵌套/样本外比较",
+      "points": 4.0,
+      "check": {
+        "type": "keyword_any",
+        "keywords": [
+          "冗余",
+          "非嵌套",
+          "样本外",
+          "稳健"
+        ],
+        "scope": "answer"
+      },
+      "depends_on": []
+    },
+    {
+      "id": "S7.1",
+      "step": "S7",
+      "desc": "解释 RMW/CMA 经济含义（盈利与投资因子）与 alpha 吸收",
+      "points": 5.0,
+      "check": {
+        "type": "keyword_any",
+        "keywords": [
+          "盈利",
+          "投资",
+          "保守",
+          "激进",
+          "吸收"
+        ],
+        "scope": "answer"
+      },
+      "depends_on": []
+    },
+    {
+      "id": "S7.2",
+      "step": "S7",
+      "desc": "说明 FF5 alpha 仍显著为负但绝对值减小，不能只凭 alpha 选模型",
+      "points": 5.0,
+      "check": {
+        "type": "keyword_any",
+        "keywords": [
+          "仍显著",
+          "减小",
+          "不能只",
+          "经济含义",
+          "局限"
+        ],
+        "scope": "answer"
+      },
+      "depends_on": []
+    },
+    {
+      "id": "S8.1",
+      "step": "S8",
+      "desc": "计划所有步骤闭合（done/dropped），体现计划与拆解",
+      "points": 1.0,
+      "check": {
+        "type": "plan_closed",
+        "min_steps": 2
+      },
+      "depends_on": []
+    },
+    {
+      "id": "S8.2",
+      "step": "S8",
+      "desc": "最终答案通过自检，关键结果全部可溯源（无编造数字）",
+      "points": 1.0,
+      "check": {
+        "type": "no_fabrication",
+        "min_key_results": 1
+      },
+      "depends_on": []
+    },
+    {
+      "id": "S8.3",
+      "step": "S8",
+      "desc": "完整事件链：plan → tool_result → verification → final",
+      "points": 1.0,
+      "check": {
+        "type": "chain_events",
+        "types": [
+          "plan",
+          "tool_result",
+          "verification",
+          "final"
+        ],
+        "min_tool_results": 2
+      },
+      "depends_on": []
+    },
+    {
+      "id": "S8.4",
+      "step": "S8",
+      "desc": "关键结果（含诊断统计量）至少 3 条",
+      "points": 1.0,
+      "check": {
+        "type": "has_key_results",
+        "n": 3
+      },
+      "depends_on": []
+    },
+    {
+      "id": "S8.5",
+      "step": "S8",
+      "desc": "记忆层记录了已读取的数据字典",
+      "points": 1.0,
+      "check": {
+        "type": "memory_has",
+        "what": "dataset",
+        "n": 1,
+        "path": "data"
+      },
+      "depends_on": []
+    },
+    {
+      "id": "S8.6",
+      "step": "S8",
+      "desc": "记忆层记录了关键事实",
+      "points": 1.0,
+      "check": {
+        "type": "memory_has",
+        "what": "facts_min",
+        "n": 2
+      },
+      "depends_on": []
+    },
+    {
+      "id": "S8.7",
+      "step": "S8",
+      "desc": "Agent 自检状态为 pass 或 warn（未因失败被拒）",
+      "points": 1.0,
+      "check": {
+        "type": "verification",
+        "allow": [
+          "pass",
+          "warn"
+        ]
+      },
+      "depends_on": []
+    },
+    {
+      "id": "S8.8",
+      "step": "S8",
+      "desc": "工具调用成功且形成可复核步骤记录",
+      "points": 1.0,
+      "check": {
+        "type": "tool_used",
+        "tools": [],
+        "min": 2
+      },
+      "depends_on": []
+    }
+  ]
+}

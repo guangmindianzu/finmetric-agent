@@ -1,0 +1,446 @@
+{
+  "question_id": "D05",
+  "module": "D",
+  "title": "Durbin 修正案前后的动态效应：4 个事前期与 10 个事后期的联合检验",
+  "max_score": 100,
+  "steps": [
+    {
+      "id": "S1",
+      "name": "问题理解与计量识别",
+      "points": 12
+    },
+    {
+      "id": "S2",
+      "name": "数据与样本构造",
+      "points": 14
+    },
+    {
+      "id": "S3",
+      "name": "代码实现与工具调用",
+      "points": 12
+    },
+    {
+      "id": "S4",
+      "name": "诊断与前提检验",
+      "points": 14
+    },
+    {
+      "id": "S5",
+      "name": "核心估计结果与数值准确性",
+      "points": 22
+    },
+    {
+      "id": "S6",
+      "name": "稳健性与深度",
+      "points": 8
+    },
+    {
+      "id": "S7",
+      "name": "金融经济解释与边界",
+      "points": 10
+    },
+    {
+      "id": "S8",
+      "name": "全链路轨迹与合规",
+      "points": 8
+    }
+  ],
+  "items": [
+    {
+      "id": "S1.1",
+      "step": "S1",
+      "desc": "写出动态 DID 设定（事件期虚拟变量、基准期末 -1、个体+时间 FE）",
+      "points": 6.0,
+      "check": {
+        "type": "keyword_any",
+        "keywords": [
+          "动态",
+          "event_time",
+          "基准",
+          "-1",
+          "固定效应"
+        ],
+        "scope": "answer"
+      },
+      "depends_on": []
+    },
+    {
+      "id": "S1.2",
+      "step": "S1",
+      "desc": "说明事前联合检验不能证明平行趋势成立，只能作为诊断",
+      "points": 6.0,
+      "check": {
+        "type": "keyword_any",
+        "keywords": [
+          "不能证明",
+          "未拒绝",
+          "诊断",
+          "功效"
+        ],
+        "scope": "answer"
+      },
+      "depends_on": []
+    },
+    {
+      "id": "S2.1",
+      "step": "S2",
+      "desc": "样本 n=103,619、8,086 家银行；事件期 k=-5…9（事前 4 期、事后 10 期）",
+      "points": 9.3,
+      "check": {
+        "type": "numeric_set",
+        "values": [
+          103619,
+          8086
+        ],
+        "abs_tol": 30,
+        "rel_tol": 0,
+        "evidence_scope": "computed"
+      },
+      "depends_on": []
+    },
+    {
+      "id": "S2.2",
+      "step": "S2",
+      "desc": "保留 event_time 为空的对照组（不 dropna 丢弃）",
+      "points": 4.7,
+      "check": {
+        "type": "keyword_any",
+        "keywords": [
+          "对照组",
+          "空",
+          "保留",
+          "从未处理"
+        ],
+        "scope": "answer"
+      },
+      "depends_on": []
+    },
+    {
+      "id": "S3.1",
+      "step": "S3",
+      "desc": "使用 inspect_data 了解 event_time 结构后调用 did_estimate(dynamic=true)",
+      "points": 4.0,
+      "check": {
+        "type": "tool_used",
+        "tools": [
+          "did_estimate"
+        ],
+        "min": 1
+      },
+      "depends_on": []
+    },
+    {
+      "id": "S3.2",
+      "step": "S3",
+      "desc": "设置 entity=cert, time=year, treat=treat, event_time=event_time, dynamic=true",
+      "points": 4.0,
+      "check": {
+        "type": "tool_field",
+        "tool": "did_estimate",
+        "path": "n_pre_periods",
+        "min_count": 1,
+        "exists": true
+      },
+      "depends_on": []
+    },
+    {
+      "id": "S3.3",
+      "step": "S3",
+      "desc": "至少 2 个成功工具步骤",
+      "points": 4.0,
+      "check": {
+        "type": "min_steps",
+        "n": 2
+      },
+      "depends_on": []
+    },
+    {
+      "id": "S4.1",
+      "step": "S4",
+      "desc": "工具字段确认事前趋势联合检验存在且 p≈0.634（不拒绝）",
+      "points": 4.6,
+      "check": {
+        "type": "tool_field",
+        "tool": "did_estimate",
+        "path": "pre_trend_test.p",
+        "min_count": 1,
+        "op": ">",
+        "value": 0.05
+      },
+      "depends_on": []
+    },
+    {
+      "id": "S4.2",
+      "step": "S4",
+      "desc": "解释不拒绝不等于证明平行趋势成立（功效/异质性）",
+      "points": 4.7,
+      "check": {
+        "type": "keyword_any",
+        "keywords": [
+          "不拒绝",
+          "不等于",
+          "证明",
+          "功效"
+        ],
+        "scope": "answer"
+      },
+      "depends_on": []
+    },
+    {
+      "id": "S4.3",
+      "step": "S4",
+      "desc": "说明 2010 年生效的局部暴露/预期效应/效应异质性等局限",
+      "points": 4.7,
+      "check": {
+        "type": "keyword_any",
+        "keywords": [
+          "预期",
+          "暴露",
+          "异质",
+          "2010"
+        ],
+        "scope": "answer"
+      },
+      "depends_on": []
+    },
+    {
+      "id": "S5.1",
+      "step": "S5",
+      "desc": "事前联合 Wald≈2.561、df=4、p≈0.6337",
+      "points": 7.4,
+      "check": {
+        "type": "numeric_set",
+        "values": [
+          2.561,
+          0.6337
+        ],
+        "abs_tol": 0.2,
+        "rel_tol": 0.05,
+        "evidence_scope": "computed"
+      },
+      "depends_on": []
+    },
+    {
+      "id": "S5.2",
+      "step": "S5",
+      "desc": "k=0 系数 -0.0027（se 0.0019）、k=1 -0.0032（se 0.0021）",
+      "points": 7.3,
+      "check": {
+        "type": "numeric_set",
+        "values": [
+          -0.0027,
+          0.0019,
+          -0.0032,
+          0.0021
+        ],
+        "abs_tol": 0.0008,
+        "rel_tol": 0.05,
+        "evidence_scope": "computed"
+      },
+      "depends_on": []
+    },
+    {
+      "id": "S5.3",
+      "step": "S5",
+      "desc": "k=2 系数 0.0003、k=-2 系数 0.0123",
+      "points": 4.9,
+      "check": {
+        "type": "numeric_set",
+        "values": [
+          0.0003,
+          0.0123
+        ],
+        "abs_tol": 0.001,
+        "rel_tol": 0.05,
+        "evidence_scope": "computed"
+      },
+      "depends_on": []
+    },
+    {
+      "id": "S5.4",
+      "step": "S5",
+      "desc": "事后平均效应 -0.00063、n=103,619",
+      "points": 2.4,
+      "check": {
+        "type": "numeric_set",
+        "values": [
+          -0.00063,
+          103619
+        ],
+        "abs_tol": 0.0005,
+        "rel_tol": 0.01,
+        "evidence_scope": "computed"
+      },
+      "depends_on": []
+    },
+    {
+      "id": "S6.1",
+      "step": "S6",
+      "desc": "提出改变 post 定义（2010 起）、限制控制带、安慰剂政策时点等稳健性",
+      "points": 4.0,
+      "check": {
+        "type": "keyword_any",
+        "keywords": [
+          "2010",
+          "控制带",
+          "安慰剂",
+          "稳健"
+        ],
+        "scope": "answer"
+      },
+      "depends_on": []
+    },
+    {
+      "id": "S6.2",
+      "step": "S6",
+      "desc": "提出按队列/规模异质性分样本或 Callaway-Sant'Anna 等估计",
+      "points": 4.0,
+      "check": {
+        "type": "keyword_any",
+        "keywords": [
+          "异质",
+          "分样本",
+          "Callaway",
+          "队列"
+        ],
+        "scope": "answer"
+      },
+      "depends_on": []
+    },
+    {
+      "id": "S7.1",
+      "step": "S7",
+      "desc": "结论：动态效应不显著、不能证明政策无效，也不能声称平行趋势成立",
+      "points": 5.0,
+      "check": {
+        "type": "keyword_any",
+        "keywords": [
+          "不显著",
+          "不能证明",
+          "无效",
+          "平行趋势"
+        ],
+        "scope": "answer"
+      },
+      "depends_on": []
+    },
+    {
+      "id": "S7.2",
+      "step": "S7",
+      "desc": "解释系数经济含义（约 -0.3 个百分点但不显著，量级小）",
+      "points": 5.0,
+      "check": {
+        "type": "keyword_any",
+        "keywords": [
+          "百分点",
+          "量级",
+          "经济含义",
+          "不显著"
+        ],
+        "scope": "answer"
+      },
+      "depends_on": []
+    },
+    {
+      "id": "S8.1",
+      "step": "S8",
+      "desc": "计划所有步骤闭合（done/dropped），体现计划与拆解",
+      "points": 1.0,
+      "check": {
+        "type": "plan_closed",
+        "min_steps": 2
+      },
+      "depends_on": []
+    },
+    {
+      "id": "S8.2",
+      "step": "S8",
+      "desc": "最终答案通过自检，关键结果全部可溯源（无编造数字）",
+      "points": 1.0,
+      "check": {
+        "type": "no_fabrication",
+        "min_key_results": 1
+      },
+      "depends_on": []
+    },
+    {
+      "id": "S8.3",
+      "step": "S8",
+      "desc": "完整事件链：plan → tool_result → verification → final",
+      "points": 1.0,
+      "check": {
+        "type": "chain_events",
+        "types": [
+          "plan",
+          "tool_result",
+          "verification",
+          "final"
+        ],
+        "min_tool_results": 2
+      },
+      "depends_on": []
+    },
+    {
+      "id": "S8.4",
+      "step": "S8",
+      "desc": "关键结果（含诊断统计量）至少 3 条",
+      "points": 1.0,
+      "check": {
+        "type": "has_key_results",
+        "n": 3
+      },
+      "depends_on": []
+    },
+    {
+      "id": "S8.5",
+      "step": "S8",
+      "desc": "记忆层记录了已读取的数据字典",
+      "points": 1.0,
+      "check": {
+        "type": "memory_has",
+        "what": "dataset",
+        "n": 1,
+        "path": "data"
+      },
+      "depends_on": []
+    },
+    {
+      "id": "S8.6",
+      "step": "S8",
+      "desc": "记忆层记录了关键事实",
+      "points": 1.0,
+      "check": {
+        "type": "memory_has",
+        "what": "facts_min",
+        "n": 2
+      },
+      "depends_on": []
+    },
+    {
+      "id": "S8.7",
+      "step": "S8",
+      "desc": "Agent 自检状态为 pass 或 warn（未因失败被拒）",
+      "points": 1.0,
+      "check": {
+        "type": "verification",
+        "allow": [
+          "pass",
+          "warn"
+        ]
+      },
+      "depends_on": []
+    },
+    {
+      "id": "S8.8",
+      "step": "S8",
+      "desc": "工具调用成功且形成可复核步骤记录",
+      "points": 1.0,
+      "check": {
+        "type": "tool_used",
+        "tools": [],
+        "min": 2
+      },
+      "depends_on": []
+    }
+  ]
+}

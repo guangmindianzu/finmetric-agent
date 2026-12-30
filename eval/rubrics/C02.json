@@ -1,0 +1,432 @@
+{
+  "question_id": "C02",
+  "module": "C",
+  "title": "聚类到公司、行业还是仅稳健？SEC 面板标准误的层级敏感性",
+  "max_score": 100,
+  "steps": [
+    {
+      "id": "S1",
+      "name": "问题理解与计量识别",
+      "points": 12
+    },
+    {
+      "id": "S2",
+      "name": "数据与样本构造",
+      "points": 14
+    },
+    {
+      "id": "S3",
+      "name": "代码实现与工具调用",
+      "points": 12
+    },
+    {
+      "id": "S4",
+      "name": "诊断与前提检验",
+      "points": 14
+    },
+    {
+      "id": "S5",
+      "name": "核心估计结果与数值准确性",
+      "points": 22
+    },
+    {
+      "id": "S6",
+      "name": "稳健性与深度",
+      "points": 8
+    },
+    {
+      "id": "S7",
+      "name": "金融经济解释与边界",
+      "points": 10
+    },
+    {
+      "id": "S8",
+      "name": "全链路轨迹与合规",
+      "points": 8
+    }
+  ],
+  "items": [
+    {
+      "id": "S1.1",
+      "step": "S1",
+      "desc": "明确三种推断方式（公司聚类/稳健/行业聚类）与同一 FE 设定",
+      "points": 6.0,
+      "check": {
+        "type": "keyword_any",
+        "keywords": [
+          "聚类",
+          "稳健",
+          "行业",
+          "固定效应"
+        ],
+        "scope": "answer"
+      },
+      "depends_on": []
+    },
+    {
+      "id": "S1.2",
+      "step": "S1",
+      "desc": "说明聚类层级应与误差相关结构/处理分配层级一致",
+      "points": 6.0,
+      "check": {
+        "type": "keyword_any",
+        "keywords": [
+          "分配层级",
+          "处理",
+          "相关结构",
+          "层级"
+        ],
+        "scope": "answer"
+      },
+      "depends_on": []
+    },
+    {
+      "id": "S2.1",
+      "step": "S2",
+      "desc": "保留每年每行业至少 8 家公司的样本，n=4,100、26 个行业",
+      "points": 9.3,
+      "check": {
+        "type": "numeric_set",
+        "values": [
+          4100,
+          26
+        ],
+        "abs_tol": 1,
+        "rel_tol": 0,
+        "evidence_scope": "computed"
+      },
+      "depends_on": []
+    },
+    {
+      "id": "S2.2",
+      "step": "S2",
+      "desc": "先做年度 1%/99% 缩尾再估计",
+      "points": 4.7,
+      "check": {
+        "type": "keyword_any",
+        "keywords": [
+          "缩尾",
+          "1%",
+          "99%"
+        ],
+        "scope": "answer"
+      },
+      "depends_on": []
+    },
+    {
+      "id": "S3.1",
+      "step": "S3",
+      "desc": "使用 build_indicator/run_python 构造缩尾与行业样本筛选",
+      "points": 4.0,
+      "check": {
+        "type": "tool_used",
+        "tools": [
+          "build_indicator",
+          "run_python"
+        ],
+        "min": 1
+      },
+      "depends_on": []
+    },
+    {
+      "id": "S3.2",
+      "step": "S3",
+      "desc": "使用 panel_model 至少两次（不同 cluster / cluster_col=\"sic2\"）",
+      "points": 4.0,
+      "check": {
+        "type": "tool_used",
+        "tools": [
+          "panel_model"
+        ],
+        "min": 2
+      },
+      "depends_on": []
+    },
+    {
+      "id": "S3.3",
+      "step": "S3",
+      "desc": "至少 3 个成功工具步骤",
+      "points": 4.0,
+      "check": {
+        "type": "min_steps",
+        "n": 3
+      },
+      "depends_on": []
+    },
+    {
+      "id": "S4.1",
+      "step": "S4",
+      "desc": "工具字段核对行业聚类被实际执行（cluster_col=sic2 或等价）",
+      "points": 7.0,
+      "check": {
+        "type": "tool_field",
+        "tool": "panel_model",
+        "path": "cov_type",
+        "min_count": 1,
+        "op": "==",
+        "value": "clustered:col:sic2"
+      },
+      "depends_on": []
+    },
+    {
+      "id": "S4.2",
+      "step": "S4",
+      "desc": "指出行业簇仅 26 个（<30–50），聚类推断需谨慎",
+      "points": 7.0,
+      "check": {
+        "type": "keyword_any",
+        "keywords": [
+          "26",
+          "少簇",
+          "簇数",
+          "少于",
+          "bootstrap"
+        ],
+        "scope": "answer"
+      },
+      "depends_on": []
+    },
+    {
+      "id": "S5.1",
+      "step": "S5",
+      "desc": "leverage 系数 -0.394，公司聚类 SE≈0.0628",
+      "points": 6.3,
+      "check": {
+        "type": "numeric_set",
+        "values": [
+          -0.394,
+          0.0628
+        ],
+        "abs_tol": 0.006,
+        "rel_tol": 0.001,
+        "evidence_scope": "computed"
+      },
+      "depends_on": [
+        "S2.1"
+      ]
+    },
+    {
+      "id": "S5.2",
+      "step": "S5",
+      "desc": "仅稳健 SE≈0.0502、行业聚类 SE≈0.0779",
+      "points": 6.3,
+      "check": {
+        "type": "numeric_set",
+        "values": [
+          0.0502,
+          0.0779
+        ],
+        "abs_tol": 0.006,
+        "rel_tol": 0.001,
+        "evidence_scope": "computed"
+      },
+      "depends_on": [
+        "S2.1"
+      ]
+    },
+    {
+      "id": "S5.3",
+      "step": "S5",
+      "desc": "SE 比值：行业/公司≈1.24、robust/公司≈0.80",
+      "points": 6.3,
+      "check": {
+        "type": "numeric_set",
+        "values": [
+          1.24,
+          0.8
+        ],
+        "abs_tol": 0.08,
+        "rel_tol": 0.05,
+        "evidence_scope": "computed"
+      },
+      "depends_on": [
+        "S2.1"
+      ]
+    },
+    {
+      "id": "S5.4",
+      "step": "S5",
+      "desc": "log_assets 的公司聚类 SE≈0.0238（或三列 SE 结果完整）",
+      "points": 3.1,
+      "check": {
+        "type": "numeric",
+        "expected": 0.02376,
+        "abs_tol": 0.004,
+        "rel_tol": 0.05,
+        "evidence_scope": "computed"
+      },
+      "depends_on": [
+        "S2.1"
+      ]
+    },
+    {
+      "id": "S6.1",
+      "step": "S6",
+      "desc": "提出 wild cluster bootstrap / 随机化推断 / 报告不同聚类稳健性",
+      "points": 4.0,
+      "check": {
+        "type": "keyword_any",
+        "keywords": [
+          "wild",
+          "bootstrap",
+          "随机化",
+          "稳健性"
+        ],
+        "scope": "answer"
+      },
+      "depends_on": []
+    },
+    {
+      "id": "S6.2",
+      "step": "S6",
+      "desc": "说明聚类层级变化不改变点估计、只改变标准误与推断",
+      "points": 4.0,
+      "check": {
+        "type": "keyword_any",
+        "keywords": [
+          "点估计",
+          "不变",
+          "标准误",
+          "推断"
+        ],
+        "scope": "answer"
+      },
+      "depends_on": []
+    },
+    {
+      "id": "S7.1",
+      "step": "S7",
+      "desc": "解释仅稳健 SE 忽略组内相关而低估不确定性",
+      "points": 5.0,
+      "check": {
+        "type": "keyword_any",
+        "keywords": [
+          "低估",
+          "组内相关",
+          "序列相关",
+          "忽略"
+        ],
+        "scope": "answer"
+      },
+      "depends_on": []
+    },
+    {
+      "id": "S7.2",
+      "step": "S7",
+      "desc": "给出研究设计下应选何层级（处理在行业层面→行业聚类）",
+      "points": 5.0,
+      "check": {
+        "type": "keyword_any",
+        "keywords": [
+          "行业层面",
+          "处理",
+          "分配",
+          "应选"
+        ],
+        "scope": "answer"
+      },
+      "depends_on": []
+    },
+    {
+      "id": "S8.1",
+      "step": "S8",
+      "desc": "计划所有步骤闭合（done/dropped），体现计划与拆解",
+      "points": 1.0,
+      "check": {
+        "type": "plan_closed",
+        "min_steps": 2
+      },
+      "depends_on": []
+    },
+    {
+      "id": "S8.2",
+      "step": "S8",
+      "desc": "最终答案通过自检，关键结果全部可溯源（无编造数字）",
+      "points": 1.0,
+      "check": {
+        "type": "no_fabrication",
+        "min_key_results": 1
+      },
+      "depends_on": []
+    },
+    {
+      "id": "S8.3",
+      "step": "S8",
+      "desc": "完整事件链：plan → tool_result → verification → final",
+      "points": 1.0,
+      "check": {
+        "type": "chain_events",
+        "types": [
+          "plan",
+          "tool_result",
+          "verification",
+          "final"
+        ],
+        "min_tool_results": 2
+      },
+      "depends_on": []
+    },
+    {
+      "id": "S8.4",
+      "step": "S8",
+      "desc": "关键结果（含诊断统计量）至少 3 条",
+      "points": 1.0,
+      "check": {
+        "type": "has_key_results",
+        "n": 3
+      },
+      "depends_on": []
+    },
+    {
+      "id": "S8.5",
+      "step": "S8",
+      "desc": "记忆层记录了已读取的数据字典",
+      "points": 1.0,
+      "check": {
+        "type": "memory_has",
+        "what": "dataset",
+        "n": 1,
+        "path": "data"
+      },
+      "depends_on": []
+    },
+    {
+      "id": "S8.6",
+      "step": "S8",
+      "desc": "记忆层记录了关键事实",
+      "points": 1.0,
+      "check": {
+        "type": "memory_has",
+        "what": "facts_min",
+        "n": 2
+      },
+      "depends_on": []
+    },
+    {
+      "id": "S8.7",
+      "step": "S8",
+      "desc": "Agent 自检状态为 pass 或 warn（未因失败被拒）",
+      "points": 1.0,
+      "check": {
+        "type": "verification",
+        "allow": [
+          "pass",
+          "warn"
+        ]
+      },
+      "depends_on": []
+    },
+    {
+      "id": "S8.8",
+      "step": "S8",
+      "desc": "工具调用成功且形成可复核步骤记录",
+      "points": 1.0,
+      "check": {
+        "type": "tool_used",
+        "tools": [],
+        "min": 2
+      },
+      "depends_on": []
+    }
+  ]
+}

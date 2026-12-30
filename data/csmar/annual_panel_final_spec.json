@@ -1,0 +1,161 @@
+{
+  "file": "workspace/data/年度面板_最终.csv",
+  "built_by": "scripts/build_annual_panel_final.py",
+  "source": "CSMAR 月个股回报率文件 TRD_Mnth.csv（1991–2025）",
+  "sample": {
+    "years": "2006–2025",
+    "filter": "nmonth>=10（当年至少 10 个有效交易月）",
+    "rows": 60795,
+    "firms": 5744,
+    "winsor": "ret/size/turnover 按全样本 1%/99% 缩尾（列名后缀 _w）；ret_next_w 为同公司下一年 ret_w"
+  },
+  "variables": {
+    "ret_w": "年度个股收益率（∏(1+Mretwd)−1），全样本 1%/99% 缩尾",
+    "ret_next_w": "下一期（t+1 年）ret_w，2025 年与下一年缺失者为 NaN",
+    "size_w": "ln(年末流通市值，千元)，全样本 1%/99% 缩尾",
+    "turnover_w": "年换手率（Σ月 成交股数/流通股本），全样本 1%/99% 缩尾",
+    "rmrf_w": "年度市场超额收益 = 上一年末流通市值加权市场年收益 − 1年期定存基准利率（年末值）"
+  },
+  "market_by_year": [
+    {
+      "year": 2006,
+      "mkt_ret_vw": 1.1075,
+      "rf_pct": 2.52,
+      "rmrf_w": 1.0823,
+      "n_firm_mkt": 1445.0
+    },
+    {
+      "year": 2007,
+      "mkt_ret_vw": 1.6976,
+      "rf_pct": 4.14,
+      "rmrf_w": 1.6562,
+      "n_firm_mkt": 1468.0
+    },
+    {
+      "year": 2008,
+      "mkt_ret_vw": -0.6266,
+      "rf_pct": 2.25,
+      "rmrf_w": -0.6491,
+      "n_firm_mkt": 1545.0
+    },
+    {
+      "year": 2009,
+      "mkt_ret_vw": 1.1088,
+      "rf_pct": 2.25,
+      "rmrf_w": 1.0863,
+      "n_firm_mkt": 1665.0
+    },
+    {
+      "year": 2010,
+      "mkt_ret_vw": -0.0663,
+      "rf_pct": 2.75,
+      "rmrf_w": -0.0938,
+      "n_firm_mkt": 1766.0
+    },
+    {
+      "year": 2011,
+      "mkt_ret_vw": -0.2165,
+      "rf_pct": 3.5,
+      "rmrf_w": -0.2515,
+      "n_firm_mkt": 2095.0
+    },
+    {
+      "year": 2012,
+      "mkt_ret_vw": 0.0507,
+      "rf_pct": 3.0,
+      "rmrf_w": 0.0207,
+      "n_firm_mkt": 2373.0
+    },
+    {
+      "year": 2013,
+      "mkt_ret_vw": -0.0011,
+      "rf_pct": 3.0,
+      "rmrf_w": -0.0311,
+      "n_firm_mkt": 2531.0
+    },
+    {
+      "year": 2014,
+      "mkt_ret_vw": 0.5257,
+      "rf_pct": 2.75,
+      "rmrf_w": 0.4982,
+      "n_firm_mkt": 2510.0
+    },
+    {
+      "year": 2015,
+      "mkt_ret_vw": 0.2207,
+      "rf_pct": 1.5,
+      "rmrf_w": 0.2057,
+      "n_firm_mkt": 2549.0
+    },
+    {
+      "year": 2016,
+      "mkt_ret_vw": -0.1077,
+      "rf_pct": 1.5,
+      "rmrf_w": -0.1227,
+      "n_firm_mkt": 2730.0
+    },
+    {
+      "year": 2017,
+      "mkt_ret_vw": 0.0885,
+      "rf_pct": 1.5,
+      "rmrf_w": 0.0735,
+      "n_firm_mkt": 3001.0
+    },
+    {
+      "year": 2018,
+      "mkt_ret_vw": -0.2434,
+      "rf_pct": 1.5,
+      "rmrf_w": -0.2584,
+      "n_firm_mkt": 3418.0
+    },
+    {
+      "year": 2019,
+      "mkt_ret_vw": 0.2941,
+      "rf_pct": 1.5,
+      "rmrf_w": 0.2791,
+      "n_firm_mkt": 3652.0
+    },
+    {
+      "year": 2020,
+      "mkt_ret_vw": 0.2352,
+      "rf_pct": 1.5,
+      "rmrf_w": 0.2202,
+      "n_firm_mkt": 3843.0
+    },
+    {
+      "year": 2021,
+      "mkt_ret_vw": 0.0838,
+      "rf_pct": 1.5,
+      "rmrf_w": 0.0688,
+      "n_firm_mkt": 4259.0
+    },
+    {
+      "year": 2022,
+      "mkt_ret_vw": -0.1585,
+      "rf_pct": 1.5,
+      "rmrf_w": -0.1735,
+      "n_firm_mkt": 4769.0
+    },
+    {
+      "year": 2023,
+      "mkt_ret_vw": -0.0287,
+      "rf_pct": 1.45,
+      "rmrf_w": -0.0432,
+      "n_firm_mkt": 5153.0
+    },
+    {
+      "year": 2024,
+      "mkt_ret_vw": 0.1307,
+      "rf_pct": 1.1,
+      "rmrf_w": 0.1197,
+      "n_firm_mkt": 5417.0
+    },
+    {
+      "year": 2025,
+      "mkt_ret_vw": 0.2458,
+      "rf_pct": 0.95,
+      "rmrf_w": 0.2363,
+      "n_firm_mkt": 5462.0
+    }
+  ]
+}

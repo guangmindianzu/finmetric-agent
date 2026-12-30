@@ -1,0 +1,246 @@
+[
+  {
+    "file": "ff_factors_daily.csv",
+    "source": "Kenneth R. French Data Library",
+    "url": "https://mba.tuck.dartmouth.edu/pages/faculty/ken.french/ftp/F-F_Research_Data_Factors_daily_CSV.zip ; F-F_Momentum_Factor_daily_CSV.zip",
+    "rows": 6748,
+    "cols": 6,
+    "columns": [
+      "date",
+      "mkt_rf",
+      "smb",
+      "hml",
+      "rf",
+      "mom"
+    ],
+    "downloaded_at": "2026-12-21 23:28:54",
+    "sha256": "da401d6e6b276bb21adcefb322f7059f5ee9b2861b8c355196aea11bf3a7f894",
+    "notes": "日度因子（小数收益）；列：date, mkt_rf, smb, hml, mom, rf；2000-01-01 起"
+  },
+  {
+    "file": "ff_factors_monthly.csv",
+    "source": "Kenneth R. French Data Library",
+    "url": "https://mba.tuck.dartmouth.edu/pages/faculty/ken.french/ftp/F-F_Research_Data_Factors_CSV.zip ; F-F_Research_Data_5_Factors_2x3_CSV.zip ; F-F_Momentum_Factor_CSV.zip",
+    "rows": 442,
+    "cols": 8,
+    "columns": [
+      "date",
+      "mkt_rf",
+      "smb",
+      "hml",
+      "rf",
+      "rmw",
+      "cma",
+      "mom"
+    ],
+    "downloaded_at": "2026-12-21 23:29:01",
+    "sha256": "359fa5165ad82b7e5e1e9536fd075d338db9a0d52de049b40963a057cef13729",
+    "notes": "月度因子（小数收益）：date, mkt_rf, smb, hml, rmw, cma, mom, rf；1990-01 起"
+  },
+  {
+    "file": "ff49_industry_daily.csv",
+    "source": "Kenneth R. French Data Library",
+    "url": "https://mba.tuck.dartmouth.edu/pages/faculty/ken.french/ftp/49_Industry_Portfolios_daily_CSV.zip",
+    "rows": 330652,
+    "cols": 3,
+    "columns": [
+      "date",
+      "industry",
+      "ret"
+    ],
+    "downloaded_at": "2026-12-21 23:29:32",
+    "sha256": "107f41d67d9c63f411e71ee9ba88a49d2ecffe52070f5fea51a839c5048d3418",
+    "notes": "49 行业组合日度价值加权收益（小数），长表 date, industry, ret；2000-01 起"
+  },
+  {
+    "file": "ff25_size_bm_monthly.csv",
+    "source": "Kenneth R. French Data Library",
+    "url": "https://mba.tuck.dartmouth.edu/pages/faculty/ken.french/ftp/25_Portfolios_5x5_CSV.zip",
+    "rows": 11050,
+    "cols": 3,
+    "columns": [
+      "date",
+      "portfolio",
+      "ret"
+    ],
+    "downloaded_at": "2026-12-21 23:29:35",
+    "sha256": "7a30f8dcb26f848465acbc65cba844a8c3db4db5725adf2a2259e8010bdad07f",
+    "notes": "25 个 5×5 规模-账面市值比组合月度收益（小数），长表 date, portfolio, ret；1990-01 起；portfolio 列名形如 'SMALL LoBM'"
+  },
+  {
+    "file": "treasury_yields.csv",
+    "source": "U.S. Department of the Treasury",
+    "url": "https://home.treasury.gov/resource-center/data-chart-center/interest-rates/TextView?type=daily_treasury_yield_curve",
+    "rows": 6745,
+    "cols": 14,
+    "columns": [
+      "date",
+      "y3m",
+      "y6m",
+      "y1y",
+      "y2y",
+      "y3y",
+      "y5y",
+      "y7y",
+      "y10y",
+      "y20y",
+      "y30y",
+      "y1m",
+      "y2m",
+      "y4m"
+    ],
+    "downloaded_at": "2026-12-21 23:30:12",
+    "sha256": "e2b76ad478b45b1fca369766ee011c8d8b1222c90332294e5a12aaec46e2d321",
+    "notes": "美国国债日度平价收益率（%，如 4.25 表示 4.25%）；列 y1m..y30y；2000 至今"
+  },
+  {
+    "file": "vix_daily.csv",
+    "source": "Cboe Global Markets (CBOE)",
+    "url": "https://cdn.cboe.com/api/global/us_indices/daily_prices/VIX_History.csv",
+    "rows": 6817,
+    "cols": 2,
+    "columns": [
+      "date",
+      "close"
+    ],
+    "downloaded_at": "2026-12-21 23:30:15",
+    "sha256": "b2f168589bcc3936cd461364978abe49b23f7213d8704b5847e0f7e10029a76a",
+    "notes": "VIX 日度收盘价；2000-01 起"
+  },
+  {
+    "file": "wb_macro_panel.csv",
+    "source": "World Bank Open Data API",
+    "url": "https://api.worldbank.org/v2/",
+    "rows": 5425,
+    "cols": 13,
+    "columns": [
+      "iso3",
+      "year",
+      "gdp_pc",
+      "gdp_growth",
+      "inflation",
+      "trade_openness",
+      "population",
+      "unemployment",
+      "gfcf",
+      "country_code",
+      "country_name",
+      "region",
+      "income_level"
+    ],
+    "downloaded_at": "2026-12-21 23:34:13",
+    "sha256": "d36af3e645c4f5d0010e7b27d6bafe6f00352e7341029ec74d29025eb0936bef",
+    "notes": "2000–2024 国家-年度宏观面板（iso3, year, gdp_pc 现价美元, gdp_growth 年增长率%, inflation 消费者价格通胀%, trade_openness 贸易占GDP%, population, unemployment 占劳动力%, gfcf 资本形成占GDP%）"
+  },
+  {
+    "file": "wb_country_meta.csv",
+    "source": "World Bank Open Data API",
+    "url": "https://api.worldbank.org/v2/country",
+    "rows": 217,
+    "cols": 9,
+    "columns": [
+      "iso3",
+      "country_code",
+      "country_name",
+      "region",
+      "incomeLevel",
+      "capitalCity",
+      "latitude",
+      "longitude",
+      "income_level"
+    ],
+    "downloaded_at": "2026-12-21 23:34:13",
+    "sha256": "b427a240ba8c00d250a68559d1cf08837365d0945d46f06de490d4278661fb82",
+    "notes": "国家元数据：country_code, iso3, country_name, region, income_level, capitalCity, 经纬度"
+  },
+  {
+    "file": "fomc_dates.csv",
+    "source": "Board of Governors of the Federal Reserve System",
+    "url": "https://www.federalreserve.gov/monetarypolicy/fomchistorical{year}.htm ; https://www.federalreserve.gov/monetarypolicy/fomccalendars.htm",
+    "rows": 203,
+    "cols": 4,
+    "columns": [
+      "meeting_date",
+      "year",
+      "month",
+      "days"
+    ],
+    "downloaded_at": "2026-12-21 23:34:47",
+    "sha256": "39814d7abb52d86508d474e0c8adc23642eb8858c30d242e243de80ecbb477fd",
+    "notes": "FOMC 会议日期（取会议最后一天/声明日）；2000–2025；由美联储官方历史会议页与日历页解析"
+  },
+  {
+    "file": "fdic_bank_panel.csv",
+    "source": "FDIC BankFind Suite API (Financials)",
+    "url": "https://banks.data.fdic.gov/api/financials",
+    "rows": 255883,
+    "cols": 22,
+    "columns": [
+      "roa",
+      "date",
+      "employees",
+      "roe",
+      "assets",
+      "state",
+      "interest_income",
+      "net_income",
+      "equity",
+      "deposits",
+      "offices_foreign",
+      "securities",
+      "nim",
+      "name",
+      "offices_domestic",
+      "cert",
+      "established",
+      "noninterest_income",
+      "liabilities",
+      "net_loans",
+      "specialty_group",
+      "ID"
+    ],
+    "downloaded_at": "2026-12-21 23:47:02",
+    "sha256": "eb3ddc85b7db6462f0468d7671340f91e61a9bea7bc5dad99933cdc212a69601",
+    "notes": "美国 FDIC 承保银行 2005–2023 年半年度（6/30 与 12/31）财务面板；assets/equity/deposits/noninterest_income 等为千美元；roa/roe/nim/efficiency_ratio 为百分比数值；cert 为银行证书号"
+  },
+  {
+    "file": "sec_fundamentals_raw.csv",
+    "source": "U.S. SEC EDGAR XBRL Frames API",
+    "url": "https://data.sec.gov/api/xbrl/frames/",
+    "rows": 36499,
+    "cols": null,
+    "downloaded_at": "2026-12-22 00:06:02",
+    "sha256": "37adb727f0b6d93b6f3b8f2c60f2c84abd02bb0e467f6f9378f82c23a42b05ec",
+    "notes": "SEC XBRL Frames 2019–2023 年度面板（USD，全部申报主体）"
+  },
+  {
+    "file": "sec_fundamentals_clean.csv",
+    "source": "U.S. SEC EDGAR XBRL Frames API（衍生清洗样本）",
+    "url": "https://data.sec.gov/api/xbrl/frames/",
+    "rows": 8084,
+    "cols": null,
+    "downloaded_at": "2026-12-22 00:06:02",
+    "sha256": "b1b4d3db2f1b91961b23cf864aae635d469cef7761d908980080c6e4b7e54fb5",
+    "notes": "清洗样本：总资产≥$10M、权益>0、营收>0 且核心科目完整"
+  },
+  {
+    "file": "sec_sic.csv",
+    "source": "U.S. SEC DERA Financial Statement Data Sets 2023q4 sub.txt + Submissions API",
+    "url": "https://www.sec.gov/files/dera/data/financial-statement-data-sets/2023q4.zip",
+    "rows": 6029,
+    "cols": null,
+    "downloaded_at": "2026-12-22 00:06:02",
+    "sha256": "d135eec55c65d5162d6564826dd17cb8c1a68dc478d73d4bfa8d74c85df8c910",
+    "notes": "CIK→SIC 行业映射（6,029 家公司，覆盖清洗样本 84% 行）"
+  },
+  {
+    "file": "sec_fundamentals_industry.csv",
+    "source": "SEC XBRL Frames + sub.txt SIC（合并）",
+    "url": "https://data.sec.gov/ ; https://www.sec.gov/dera/data/financial-statement-data-sets",
+    "rows": 8084,
+    "cols": null,
+    "downloaded_at": "2026-12-22 00:06:02",
+    "sha256": "81955fa9c3d5773835e70f4d9ace75de95a63be0d7b06aa874a29fbe2f6547ce",
+    "notes": "清洗样本左连接 SIC 行业；sic2 为两位 SIC 行业码"
+  }
+]

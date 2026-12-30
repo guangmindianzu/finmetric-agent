@@ -1,0 +1,335 @@
+{
+  "question_id": "N01",
+  "module": "N",
+  "title": "A 股年度面板标准描述统计表（偏度/峰度）",
+  "max_score": 100,
+  "steps": [
+    {
+      "id": "S1",
+      "name": "问题理解与计量识别",
+      "points": 12
+    },
+    {
+      "id": "S2",
+      "name": "数据与样本构建",
+      "points": 14
+    },
+    {
+      "id": "S3",
+      "name": "工具与实现",
+      "points": 12
+    },
+    {
+      "id": "S4",
+      "name": "诊断与检验",
+      "points": 14
+    },
+    {
+      "id": "S5",
+      "name": "核心结果与数值准确",
+      "points": 22
+    },
+    {
+      "id": "S6",
+      "name": "稳健性与深度",
+      "points": 8
+    },
+    {
+      "id": "S7",
+      "name": "金融经济解释与边界",
+      "points": 10
+    },
+    {
+      "id": "S8",
+      "name": "全链路轨迹与合规",
+      "points": 8
+    }
+  ],
+  "items": [
+    {
+      "id": "S1.1",
+      "step": "S1",
+      "desc": "明确四变量定义、年度缩尾与样本口径",
+      "points": 7.0,
+      "check": {
+        "type": "keyword_any",
+        "keywords": [
+          "缩尾",
+          "1%",
+          "99%",
+          "ROA",
+          "lev",
+          "size",
+          "rev_growth"
+        ],
+        "scope": "answer"
+      },
+      "depends_on": []
+    },
+    {
+      "id": "S1.2",
+      "step": "S1",
+      "desc": "明确 ddof=1 与峰度为超额峰度口径",
+      "points": 5.0,
+      "check": {
+        "type": "keyword_any",
+        "keywords": [
+          "ddof",
+          "峰度",
+          "kurtosis",
+          "超额"
+        ],
+        "scope": "answer"
+      },
+      "depends_on": []
+    },
+    {
+      "id": "S2.1",
+      "step": "S2",
+      "desc": "报告样本 2009–2024、5,749 家、58,797 观测",
+      "points": 8.0,
+      "check": {
+        "type": "numeric_set",
+        "values": [
+          5749,
+          58797
+        ],
+        "abs_tol": 2,
+        "rel_tol": 0.0001,
+        "evidence_scope": "computed"
+      },
+      "depends_on": []
+    },
+    {
+      "id": "S2.2",
+      "step": "S2",
+      "desc": "说明数据来自合并报表与年度 12-31",
+      "points": 6.0,
+      "check": {
+        "type": "keyword_any",
+        "keywords": [
+          "合并",
+          "年度",
+          "12-31",
+          "CSMAR"
+        ],
+        "scope": "answer"
+      },
+      "depends_on": []
+    },
+    {
+      "id": "S3.1",
+      "step": "S3",
+      "desc": "调用 describe 或 run_python 计算统计量",
+      "points": 6.0,
+      "check": {
+        "type": "tool_used",
+        "tools": [
+          "describe",
+          "run_python"
+        ],
+        "min": 1
+      },
+      "depends_on": []
+    },
+    {
+      "id": "S3.2",
+      "step": "S3",
+      "desc": "至少 2 个成功工具步骤",
+      "points": 6.0,
+      "check": {
+        "type": "min_steps",
+        "n": 2
+      },
+      "depends_on": []
+    },
+    {
+      "id": "S4.1",
+      "step": "S4",
+      "desc": "报告偏度与峰度并解读分布形态",
+      "points": 8.0,
+      "check": {
+        "type": "keyword_any",
+        "keywords": [
+          "偏度",
+          "峰度",
+          "右偏",
+          "左偏"
+        ],
+        "scope": "answer"
+      },
+      "depends_on": []
+    },
+    {
+      "id": "S4.2",
+      "step": "S4",
+      "desc": "检查缺失/缩尾后样本量差异（rev_growth N=52,031）",
+      "points": 6.0,
+      "check": {
+        "type": "keyword_any",
+        "keywords": [
+          "52031",
+          "52,031",
+          "缺失"
+        ],
+        "scope": "answer"
+      },
+      "depends_on": []
+    },
+    {
+      "id": "S5.1",
+      "step": "S5",
+      "desc": "ROA 全统计量：0.0319/0.0789/0.0356/−2.6954/17.6040",
+      "points": 6.0,
+      "check": {
+        "type": "numeric_set",
+        "values": [
+          0.0319,
+          0.0789,
+          0.0356,
+          -2.6954,
+          17.604
+        ],
+        "abs_tol": 0.01,
+        "rel_tol": 0.03,
+        "evidence_scope": "computed"
+      },
+      "depends_on": []
+    },
+    {
+      "id": "S5.2",
+      "step": "S5",
+      "desc": "lev：0.4344/0.2299/0.4176；size：22.1240/1.5131",
+      "points": 6.0,
+      "check": {
+        "type": "numeric_set",
+        "values": [
+          0.4344,
+          0.2299,
+          0.4176,
+          22.124,
+          1.5131
+        ],
+        "abs_tol": 0.03,
+        "rel_tol": 0.02,
+        "evidence_scope": "computed"
+      },
+      "depends_on": []
+    },
+    {
+      "id": "S5.3",
+      "step": "S5",
+      "desc": "rev_growth：0.1571/0.5139/0.0859/5.7815",
+      "points": 5.0,
+      "check": {
+        "type": "numeric_set",
+        "values": [
+          0.1571,
+          0.5139,
+          0.0859,
+          5.7815
+        ],
+        "abs_tol": 0.03,
+        "rel_tol": 0.05,
+        "evidence_scope": "computed"
+      },
+      "depends_on": []
+    },
+    {
+      "id": "S5.4",
+      "step": "S5",
+      "desc": "数值保留 4 位小数、列顺序符合题面",
+      "points": 5.0,
+      "check": {
+        "type": "keyword_any",
+        "keywords": [
+          "四位",
+          "4 位",
+          "列",
+          "P25",
+          "中位数"
+        ],
+        "scope": "answer"
+      },
+      "depends_on": []
+    },
+    {
+      "id": "S6.1",
+      "step": "S6",
+      "desc": "解释均值≫中位数的右偏含义",
+      "points": 4.0,
+      "check": {
+        "type": "keyword_any",
+        "keywords": [
+          "右偏",
+          "均值",
+          "中位数"
+        ],
+        "scope": "answer"
+      },
+      "depends_on": []
+    },
+    {
+      "id": "S6.2",
+      "step": "S6",
+      "desc": "说明缩尾对极端值处理的作用",
+      "points": 4.0,
+      "check": {
+        "type": "keyword_any",
+        "keywords": [
+          "缩尾",
+          "极端值",
+          "异常值",
+          "稳健"
+        ],
+        "scope": "answer"
+      },
+      "depends_on": []
+    },
+    {
+      "id": "S7.1",
+      "step": "S7",
+      "desc": "给出分布特征的金融含义（ROA 左偏/增长率右偏）",
+      "points": 6.0,
+      "check": {
+        "type": "keyword_any",
+        "keywords": [
+          "左偏",
+          "右偏",
+          "亏损",
+          "增长"
+        ],
+        "scope": "answer"
+      },
+      "depends_on": []
+    },
+    {
+      "id": "S7.2",
+      "step": "S7",
+      "desc": "说明样本口径局限（合并报表、年度、缩尾）",
+      "points": 4.0,
+      "check": {
+        "type": "keyword_any",
+        "keywords": [
+          "口径",
+          "局限",
+          "合并报表",
+          "年度"
+        ],
+        "scope": "answer"
+      },
+      "depends_on": []
+    },
+    {
+      "id": "S8.1",
+      "step": "S8",
+      "desc": "计划闭环并给出可溯源关键数字",
+      "points": 8.0,
+      "check": {
+        "type": "min_steps",
+        "n": 2
+      },
+      "depends_on": []
+    }
+  ]
+}

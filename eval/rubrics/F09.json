@@ -1,0 +1,433 @@
+{
+  "question_id": "F09",
+  "module": "F",
+  "title": "论文诊断：事件研究横截面回归为何总是「显著」？（P037）",
+  "max_score": 100,
+  "steps": [
+    {
+      "id": "S1",
+      "name": "问题理解与计量识别",
+      "points": 18
+    },
+    {
+      "id": "S2",
+      "name": "数据与样本构造",
+      "points": 8
+    },
+    {
+      "id": "S3",
+      "name": "代码实现与工具调用",
+      "points": 6
+    },
+    {
+      "id": "S4",
+      "name": "诊断与前提检验",
+      "points": 16
+    },
+    {
+      "id": "S5",
+      "name": "核心估计结果与数值准确性",
+      "points": 6
+    },
+    {
+      "id": "S6",
+      "name": "稳健性与深度",
+      "points": 12
+    },
+    {
+      "id": "S7",
+      "name": "金融经济解释与边界",
+      "points": 22
+    },
+    {
+      "id": "S8",
+      "name": "全链路轨迹与合规",
+      "points": 12
+    }
+  ],
+  "items": [
+    {
+      "id": "S1.1",
+      "step": "S1",
+      "desc": "写出概念框架并说明 b̂_τ 对 e 无偏但横截面 t 检验错误原假设",
+      "points": 6.0,
+      "check": {
+        "type": "keyword_any",
+        "keywords": [
+          "无偏",
+          "错误原假设",
+          "b_τ",
+          "e=0",
+          "检验"
+        ],
+        "scope": "answer"
+      },
+      "depends_on": []
+    },
+    {
+      "id": "S1.2",
+      "step": "S1",
+      "desc": "写出 Result 1 方差分解 Var(b̂_τ−e)=Var(b̂_τ−b_τ)+σ²_n",
+      "points": 6.0,
+      "check": {
+        "type": "keyword_any",
+        "keywords": [
+          "Var",
+          "σ²_n",
+          "抽样误差",
+          "分解",
+          "无法消除"
+        ],
+        "scope": "answer"
+      },
+      "depends_on": []
+    },
+    {
+      "id": "S1.3",
+      "step": "S1",
+      "desc": "解释聚类/White 为何无效（共同冲击移动斜率而非残差相关）",
+      "points": 6.0,
+      "check": {
+        "type": "keyword_any",
+        "keywords": [
+          "聚类",
+          "斜率",
+          "共同冲击",
+          "残差",
+          "无效"
+        ],
+        "scope": "answer"
+      },
+      "depends_on": []
+    },
+    {
+      "id": "S2.1",
+      "step": "S2",
+      "desc": "通过 read_text 读取 P037 证据卡（而非仅凭记忆）",
+      "points": 5.3,
+      "check": {
+        "type": "tool_used",
+        "tools": [
+          "read_text"
+        ],
+        "min": 1
+      },
+      "depends_on": []
+    },
+    {
+      "id": "S2.2",
+      "step": "S2",
+      "desc": "引用 P037 的样本/数据事实（1991–2021、7,811 交易日或 11,556 家企业等）",
+      "points": 2.7,
+      "check": {
+        "type": "keyword_any",
+        "keywords": [
+          "1991",
+          "2021",
+          "7,811",
+          "11,556",
+          "CRSP"
+        ],
+        "scope": "answer"
+      },
+      "depends_on": []
+    },
+    {
+      "id": "S3.1",
+      "step": "S3",
+      "desc": "至少 1 个成功工具步骤（read_text），并能在记忆/答案中检索证据",
+      "points": 3.0,
+      "check": {
+        "type": "min_steps",
+        "n": 1
+      },
+      "depends_on": []
+    },
+    {
+      "id": "S3.2",
+      "step": "S3",
+      "desc": "使用工具处理文本（read_text 的 query 或分段读取）或 load_knowledge",
+      "points": 3.0,
+      "check": {
+        "type": "tool_used",
+        "tools": [
+          "read_text",
+          "load_knowledge",
+          "run_python"
+        ],
+        "min": 1
+      },
+      "depends_on": []
+    },
+    {
+      "id": "S4.1",
+      "step": "S4",
+      "desc": "报告过度拒绝：默认 SE 33.4%/44.3%、FF49 聚类 18.5%/30.5%、聚类+FE 14.5%/25.4%",
+      "points": 5.4,
+      "check": {
+        "type": "keyword_any",
+        "keywords": [
+          "33.4",
+          "44.3",
+          "18.5",
+          "30.5",
+          "14.5",
+          "25.4"
+        ],
+        "scope": "answer"
+      },
+      "depends_on": []
+    },
+    {
+      "id": "S4.2",
+      "step": "S4",
+      "desc": "报告 SE 需放大倍数（默认 3.4/4.0，FF49 聚类 2.2/2.5）与仅 6% 论文用时间序列方法",
+      "points": 5.3,
+      "check": {
+        "type": "keyword_any",
+        "keywords": [
+          "3.4",
+          "4.0",
+          "2.2",
+          "2.5",
+          "6%",
+          "5 篇"
+        ],
+        "scope": "answer"
+      },
+      "depends_on": []
+    },
+    {
+      "id": "S4.3",
+      "step": "S4",
+      "desc": "描述时间序列三步法与 Result 2 性质（无偏/方差/CDF）",
+      "points": 5.3,
+      "check": {
+        "type": "keyword_any",
+        "keywords": [
+          "三步",
+          "事件前",
+          "CDF",
+          "无偏",
+          "经验分布"
+        ],
+        "scope": "answer"
+      },
+      "depends_on": []
+    },
+    {
+      "id": "S5.1",
+      "step": "S5",
+      "desc": "TS-GLS 参数：L=199、T_K=200、K=100 主成分",
+      "points": 3.0,
+      "check": {
+        "type": "keyword_any",
+        "keywords": [
+          "199",
+          "200",
+          "100",
+          "PCA",
+          "主成分"
+        ],
+        "scope": "answer"
+      },
+      "depends_on": []
+    },
+    {
+      "id": "S5.2",
+      "step": "S5",
+      "desc": "TS-GLS 功效：5% 水平 5 天 50bp 检测率 35.19%→61.24%（约 1.74 倍）",
+      "points": 3.0,
+      "check": {
+        "type": "keyword_any",
+        "keywords": [
+          "35.19",
+          "61.24",
+          "1.74",
+          "5 天",
+          "50bp"
+        ],
+        "scope": "answer"
+      },
+      "depends_on": []
+    },
+    {
+      "id": "S6.1",
+      "step": "S6",
+      "desc": "机制解释：收益共变结构复杂、前 5/25 个主成分解释有限、时期特定因子",
+      "points": 6.0,
+      "check": {
+        "type": "keyword_any",
+        "keywords": [
+          "主成分",
+          "解释",
+          "时期",
+          "Finance",
+          "Memes",
+          "Covid"
+        ],
+        "scope": "answer"
+      },
+      "depends_on": []
+    },
+    {
+      "id": "S6.2",
+      "step": "S6",
+      "desc": "提出至少两种可行改进（时间序列检验/CDF、TS-GLS、事件前 placebo、功效分析）",
+      "points": 6.0,
+      "check": {
+        "type": "keyword_any",
+        "keywords": [
+          "时间序列",
+          "TS-GLS",
+          "安慰剂",
+          "事件前",
+          "功效"
+        ],
+        "scope": "answer"
+      },
+      "depends_on": []
+    },
+    {
+      "id": "S7.1",
+      "step": "S7",
+      "desc": "启示：事件研究不能只依赖横截面聚类 SE，应与事件前系数分布比较",
+      "points": 11.0,
+      "check": {
+        "type": "keyword_any",
+        "keywords": [
+          "不能只",
+          "横截面",
+          "事件前",
+          "比较",
+          "启示"
+        ],
+        "scope": "answer"
+      },
+      "depends_on": []
+    },
+    {
+      "id": "S7.2",
+      "step": "S7",
+      "desc": "说明该论文对自家事件研究（如 CAR 推断）的可操作建议与边界",
+      "points": 11.0,
+      "check": {
+        "type": "keyword_any",
+        "keywords": [
+          "CAR",
+          "建议",
+          "边界",
+          "稳健"
+        ],
+        "scope": "answer"
+      },
+      "depends_on": []
+    },
+    {
+      "id": "S8.1",
+      "step": "S8",
+      "desc": "计划所有步骤闭合（done/dropped），体现计划与拆解",
+      "points": 1.5,
+      "check": {
+        "type": "plan_closed",
+        "min_steps": 1
+      },
+      "depends_on": []
+    },
+    {
+      "id": "S8.2",
+      "step": "S8",
+      "desc": "最终答案通过自检，关键结果全部可溯源（无编造数字）",
+      "points": 1.5,
+      "check": {
+        "type": "no_fabrication",
+        "min_key_results": 1
+      },
+      "depends_on": []
+    },
+    {
+      "id": "S8.3",
+      "step": "S8",
+      "desc": "完整事件链：plan → tool_result → verification → final",
+      "points": 1.5,
+      "check": {
+        "type": "chain_events",
+        "types": [
+          "plan",
+          "tool_result",
+          "verification",
+          "final"
+        ],
+        "min_tool_results": 1
+      },
+      "depends_on": []
+    },
+    {
+      "id": "S8.4",
+      "step": "S8",
+      "desc": "关键结果（含论文关键数字）至少 3 条",
+      "points": 1.5,
+      "check": {
+        "type": "has_key_results",
+        "n": 3
+      },
+      "depends_on": []
+    },
+    {
+      "id": "S8.5",
+      "step": "S8",
+      "desc": "使用 read_text 读取论文证据卡（P037 / P001）",
+      "points": 1.5,
+      "check": {
+        "type": "tool_used",
+        "tools": [
+          "read_text"
+        ],
+        "min": 1
+      },
+      "depends_on": []
+    },
+    {
+      "id": "S8.6",
+      "step": "S8",
+      "desc": "记忆层记录了关键事实",
+      "points": 1.5,
+      "check": {
+        "type": "memory_has",
+        "what": "facts_min",
+        "n": 2
+      },
+      "depends_on": []
+    },
+    {
+      "id": "S8.7",
+      "step": "S8",
+      "desc": "Agent 自检状态为 pass 或 warn（未因失败被拒）",
+      "points": 1.5,
+      "check": {
+        "type": "verification",
+        "allow": [
+          "pass",
+          "warn"
+        ]
+      },
+      "depends_on": []
+    },
+    {
+      "id": "S8.8",
+      "step": "S8",
+      "desc": "工具调用成功且形成可复核步骤记录",
+      "points": 1.5,
+      "check": {
+        "type": "tool_used",
+        "tools": [
+          "read_text",
+          "load_knowledge",
+          "run_python"
+        ],
+        "min": 1
+      },
+      "depends_on": []
+    }
+  ]
+}

@@ -1,0 +1,325 @@
+{
+  "question_id": "N07",
+  "module": "N",
+  "title": "样本外预测与防前视：全样本 in-sample R² vs expanding OOS R²",
+  "max_score": 100,
+  "steps": [
+    {
+      "id": "S1",
+      "name": "问题理解与计量识别",
+      "points": 12
+    },
+    {
+      "id": "S2",
+      "name": "数据与样本构建",
+      "points": 14
+    },
+    {
+      "id": "S3",
+      "name": "工具与实现",
+      "points": 12
+    },
+    {
+      "id": "S4",
+      "name": "诊断与检验",
+      "points": 14
+    },
+    {
+      "id": "S5",
+      "name": "核心结果与数值准确",
+      "points": 22
+    },
+    {
+      "id": "S6",
+      "name": "稳健性与深度",
+      "points": 8
+    },
+    {
+      "id": "S7",
+      "name": "金融经济解释与边界",
+      "points": 10
+    },
+    {
+      "id": "S8",
+      "name": "全链路轨迹与合规",
+      "points": 8
+    }
+  ],
+  "items": [
+    {
+      "id": "S1.1",
+      "step": "S1",
+      "desc": "明确预测目标、四个特征与样本（n≈46,490）",
+      "points": 6.0,
+      "check": {
+        "type": "keyword_any",
+        "keywords": [
+          "roa_next",
+          "roa",
+          "lev",
+          "size",
+          "rev_growth"
+        ],
+        "scope": "answer"
+      },
+      "depends_on": []
+    },
+    {
+      "id": "S1.2",
+      "step": "S1",
+      "desc": "明确前视偏差与严格样本外评估的必要性",
+      "points": 6.0,
+      "check": {
+        "type": "keyword_any",
+        "keywords": [
+          "前视",
+          "样本外",
+          "过拟合",
+          "预测"
+        ],
+        "scope": "answer"
+      },
+      "depends_on": []
+    },
+    {
+      "id": "S2.1",
+      "step": "S2",
+      "desc": "说明年度 1%/99% 缩尾与缺失处理",
+      "points": 7.0,
+      "check": {
+        "type": "keyword_any",
+        "keywords": [
+          "缩尾",
+          "1%",
+          "99%",
+          "缺失"
+        ],
+        "scope": "answer"
+      },
+      "depends_on": []
+    },
+    {
+      "id": "S2.2",
+      "step": "S2",
+      "desc": "明确 expanding 窗口从 2013/至少 3 年训练起",
+      "points": 7.0,
+      "check": {
+        "type": "keyword_any",
+        "keywords": [
+          "expanding",
+          "2013",
+          "训练",
+          "扩张"
+        ],
+        "scope": "answer"
+      },
+      "depends_on": []
+    },
+    {
+      "id": "S3.1",
+      "step": "S3",
+      "desc": "调用 oos_forecast_eval（或 run_python 实现 expanding OOS）",
+      "points": 6.0,
+      "check": {
+        "type": "tool_used",
+        "tools": [
+          "oos_forecast_eval",
+          "run_python"
+        ],
+        "min": 1
+      },
+      "depends_on": []
+    },
+    {
+      "id": "S3.2",
+      "step": "S3",
+      "desc": "至少 2 个成功工具步骤",
+      "points": 6.0,
+      "check": {
+        "type": "min_steps",
+        "n": 2
+      },
+      "depends_on": []
+    },
+    {
+      "id": "S4.1",
+      "step": "S4",
+      "desc": "报告 OOS 观测数 40,118 或 OOS 年份 2013–2023",
+      "points": 7.0,
+      "check": {
+        "type": "numeric_set",
+        "values": [
+          40118
+        ],
+        "abs_tol": 5,
+        "rel_tol": 0.0001,
+        "evidence_scope": "computed"
+      },
+      "depends_on": []
+    },
+    {
+      "id": "S4.2",
+      "step": "S4",
+      "desc": "解释 OOS R² 为负的含义",
+      "points": 7.0,
+      "check": {
+        "type": "keyword_any",
+        "keywords": [
+          "负",
+          "基准",
+          "预测能力",
+          "不如"
+        ],
+        "scope": "answer"
+      },
+      "depends_on": []
+    },
+    {
+      "id": "S5.1",
+      "step": "S5",
+      "desc": "全样本 in-sample R² ≈ 0.0071",
+      "points": 6.0,
+      "check": {
+        "type": "numeric_set",
+        "values": [
+          0.007083
+        ],
+        "abs_tol": 0.002,
+        "rel_tol": 0.25,
+        "evidence_scope": "computed"
+      },
+      "depends_on": []
+    },
+    {
+      "id": "S5.2",
+      "step": "S5",
+      "desc": "OOS R²（0 基准）≈ −0.012；训练均值基准 ≈ −0.012",
+      "points": 8.0,
+      "check": {
+        "type": "numeric_set",
+        "values": [
+          -0.011982,
+          -0.011514
+        ],
+        "abs_tol": 0.004,
+        "rel_tol": 0.25,
+        "evidence_scope": "computed"
+      },
+      "depends_on": []
+    },
+    {
+      "id": "S5.3",
+      "step": "S5",
+      "desc": "报告系数 roa 0.638 等或拟合优度极弱结论",
+      "points": 4.0,
+      "check": {
+        "type": "keyword_any",
+        "keywords": [
+          "0.638",
+          "0.007",
+          "极弱",
+          "无预测"
+        ],
+        "scope": "answer"
+      },
+      "depends_on": []
+    },
+    {
+      "id": "S5.4",
+      "step": "S5",
+      "desc": "同年均值基准 OOS R² ≈ −0.0146",
+      "points": 4.0,
+      "check": {
+        "type": "keyword_any",
+        "keywords": [
+          "-0.0146",
+          "-0.015",
+          "均值基准"
+        ],
+        "scope": "answer"
+      },
+      "depends_on": []
+    },
+    {
+      "id": "S6.1",
+      "step": "S6",
+      "desc": "列防前视措施 ≥3 项",
+      "points": 4.0,
+      "check": {
+        "type": "keyword_any",
+        "keywords": [
+          "purged",
+          "embargo",
+          "滞后",
+          "训练",
+          "样本外",
+          "rolling"
+        ],
+        "scope": "answer"
+      },
+      "depends_on": []
+    },
+    {
+      "id": "S6.2",
+      "step": "S6",
+      "desc": "提示特征/标签不重叠或时间序列交叉验证",
+      "points": 4.0,
+      "check": {
+        "type": "keyword_any",
+        "keywords": [
+          "purged",
+          "embargo",
+          "交叉验证",
+          "重叠"
+        ],
+        "scope": "answer"
+      },
+      "depends_on": []
+    },
+    {
+      "id": "S7.1",
+      "step": "S7",
+      "desc": "解释全样本 R² 不能当预测力",
+      "points": 6.0,
+      "check": {
+        "type": "keyword_any",
+        "keywords": [
+          "全样本",
+          "预测",
+          "前视",
+          "虚高"
+        ],
+        "scope": "answer"
+      },
+      "depends_on": []
+    },
+    {
+      "id": "S7.2",
+      "step": "S7",
+      "desc": "联系资产定价 ML 文献/实践边界",
+      "points": 4.0,
+      "check": {
+        "type": "keyword_any",
+        "keywords": [
+          "机器学习",
+          "样本外",
+          "过拟合",
+          "边界"
+        ],
+        "scope": "answer"
+      },
+      "depends_on": []
+    },
+    {
+      "id": "S8.1",
+      "step": "S8",
+      "desc": "工具链可复现且计划闭环",
+      "points": 8.0,
+      "check": {
+        "type": "min_steps",
+        "n": 2
+      },
+      "depends_on": []
+    }
+  ]
+}

@@ -1,0 +1,440 @@
+{
+  "question_id": "D01",
+  "module": "D",
+  "title": "FOMC 会议的事件研究：49 个行业组合的市场模型 CAR（2022–2024）",
+  "max_score": 100,
+  "steps": [
+    {
+      "id": "S1",
+      "name": "问题理解与计量识别",
+      "points": 12
+    },
+    {
+      "id": "S2",
+      "name": "数据与样本构造",
+      "points": 14
+    },
+    {
+      "id": "S3",
+      "name": "代码实现与工具调用",
+      "points": 12
+    },
+    {
+      "id": "S4",
+      "name": "诊断与前提检验",
+      "points": 14
+    },
+    {
+      "id": "S5",
+      "name": "核心估计结果与数值准确性",
+      "points": 22
+    },
+    {
+      "id": "S6",
+      "name": "稳健性与深度",
+      "points": 8
+    },
+    {
+      "id": "S7",
+      "name": "金融经济解释与边界",
+      "points": 10
+    },
+    {
+      "id": "S8",
+      "name": "全链路轨迹与合规",
+      "points": 8
+    }
+  ],
+  "items": [
+    {
+      "id": "S1.1",
+      "step": "S1",
+      "desc": "写出市场模型与 AR/CAR 公式（估计窗 [-120,-11]、事件窗 [-1,1]）",
+      "points": 6.0,
+      "check": {
+        "type": "keyword_any",
+        "keywords": [
+          "市场模型",
+          "AR",
+          "CAR",
+          "估计窗",
+          "-120",
+          "-11",
+          "[-1, 1]",
+          "-1"
+        ],
+        "scope": "answer"
+      },
+      "depends_on": []
+    },
+    {
+      "id": "S1.2",
+      "step": "S1",
+      "desc": "说明事件研究依赖正常收益模型与无同期混淆事件假设",
+      "points": 6.0,
+      "check": {
+        "type": "keyword_any",
+        "keywords": [
+          "正常收益",
+          "混淆",
+          "同期",
+          "假设"
+        ],
+        "scope": "answer"
+      },
+      "depends_on": []
+    },
+    {
+      "id": "S2.1",
+      "step": "S2",
+      "desc": "读取 2022–2024 全部 FOMC 日期：22 次事件、49 个行业、1,078 个观测",
+      "points": 9.3,
+      "check": {
+        "type": "numeric_set",
+        "values": [
+          22,
+          49,
+          1078
+        ],
+        "abs_tol": 0,
+        "rel_tol": 0,
+        "evidence_scope": "computed"
+      },
+      "depends_on": []
+    },
+    {
+      "id": "S2.2",
+      "step": "S2",
+      "desc": "说明使用日度价值加权行业收益与 F-F 市场因子",
+      "points": 4.7,
+      "check": {
+        "type": "keyword_any",
+        "keywords": [
+          "日度",
+          "价值加权",
+          "mkt_rf",
+          "市场因子"
+        ],
+        "scope": "answer"
+      },
+      "depends_on": []
+    },
+    {
+      "id": "S3.1",
+      "step": "S3",
+      "desc": "调用 event_study（model=market, entity=industry, factors_data=因子文件）",
+      "points": 4.0,
+      "check": {
+        "type": "tool_used",
+        "tools": [
+          "event_study"
+        ],
+        "min": 1
+      },
+      "depends_on": []
+    },
+    {
+      "id": "S3.2",
+      "step": "S3",
+      "desc": "设置 est_window=[-120,-11]、event_window=[-1,1]",
+      "points": 4.0,
+      "check": {
+        "type": "tool_field",
+        "tool": "event_study",
+        "path": "window.est",
+        "min_count": 1,
+        "exists": true
+      },
+      "depends_on": []
+    },
+    {
+      "id": "S3.3",
+      "step": "S3",
+      "desc": "至少 2 个成功工具步骤（体检/事件研究）",
+      "points": 4.0,
+      "check": {
+        "type": "min_steps",
+        "n": 2
+      },
+      "depends_on": []
+    },
+    {
+      "id": "S4.1",
+      "step": "S4",
+      "desc": "解释按事件层面聚合 vs 朴素 t 的差异与横截面相关问题",
+      "points": 7.0,
+      "check": {
+        "type": "keyword_any",
+        "keywords": [
+          "事件层面",
+          "横截面相关",
+          "独立",
+          "高估",
+          "朴素"
+        ],
+        "scope": "answer"
+      },
+      "depends_on": []
+    },
+    {
+      "id": "S4.2",
+      "step": "S4",
+      "desc": "工具字段确认事件数与观测数（22 个事件、1078 个观测）",
+      "points": 7.0,
+      "check": {
+        "type": "tool_field",
+        "tool": "event_study",
+        "path": "n_events_used",
+        "min_count": 1,
+        "op": "==",
+        "value": 22
+      },
+      "depends_on": []
+    },
+    {
+      "id": "S5.1",
+      "step": "S5",
+      "desc": "平均 CAR≈-0.0004、事件层面 t≈-0.250、p≈0.805",
+      "points": 8.2,
+      "check": {
+        "type": "numeric_set",
+        "values": [
+          -0.0004,
+          -0.25,
+          0.805
+        ],
+        "abs_tol": 0.01,
+        "rel_tol": 0.03,
+        "evidence_scope": "computed"
+      },
+      "depends_on": [
+        "S2.1"
+      ]
+    },
+    {
+      "id": "S5.2",
+      "step": "S5",
+      "desc": "朴素 t≈-0.610",
+      "points": 5.5,
+      "check": {
+        "type": "numeric",
+        "expected": -0.6095,
+        "abs_tol": 0.08,
+        "rel_tol": 0.05,
+        "evidence_scope": "computed"
+      },
+      "depends_on": [
+        "S2.1"
+      ]
+    },
+    {
+      "id": "S5.3",
+      "step": "S5",
+      "desc": "平均 beta≈0.9088",
+      "points": 5.5,
+      "check": {
+        "type": "numeric",
+        "expected": 0.9088,
+        "abs_tol": 0.03,
+        "rel_tol": 0.02,
+        "evidence_scope": "computed"
+      },
+      "depends_on": [
+        "S2.1"
+      ]
+    },
+    {
+      "id": "S5.4",
+      "step": "S5",
+      "desc": "事件数 22、观测 1,078、49 个行业",
+      "points": 2.8,
+      "check": {
+        "type": "numeric_set",
+        "values": [
+          22,
+          1078,
+          49
+        ],
+        "abs_tol": 0,
+        "rel_tol": 0,
+        "evidence_scope": "computed"
+      },
+      "depends_on": [
+        "S2.1"
+      ]
+    },
+    {
+      "id": "S6.1",
+      "step": "S6",
+      "desc": "提示更换估计窗（如 [-250,-11]）或模型（FF3/常均值）做稳健性",
+      "points": 4.0,
+      "check": {
+        "type": "keyword_any",
+        "keywords": [
+          "250",
+          "FF3",
+          "常均值",
+          "稳健",
+          "窗口"
+        ],
+        "scope": "answer"
+      },
+      "depends_on": []
+    },
+    {
+      "id": "S6.2",
+      "step": "S6",
+      "desc": "提示事件窗口 [-1,1] 可能重叠/混入其他信息，可缩短到 [0,1]",
+      "points": 4.0,
+      "check": {
+        "type": "keyword_any",
+        "keywords": [
+          "重叠",
+          "其他信息",
+          "[0,1]",
+          "缩短",
+          "窗口"
+        ],
+        "scope": "answer"
+      },
+      "depends_on": []
+    },
+    {
+      "id": "S7.1",
+      "step": "S7",
+      "desc": "解释平均 CAR 不显著：市场已预期或正负行业抵消，不能说明单个行业无反应",
+      "points": 5.0,
+      "check": {
+        "type": "keyword_any",
+        "keywords": [
+          "已预期",
+          "抵消",
+          "平均",
+          "不显著",
+          "行业"
+        ],
+        "scope": "answer"
+      },
+      "depends_on": []
+    },
+    {
+      "id": "S7.2",
+      "step": "S7",
+      "desc": "说明事件研究结果不是因果效应/存在同期信息与模型误设风险",
+      "points": 5.0,
+      "check": {
+        "type": "keyword_any",
+        "keywords": [
+          "因果",
+          "同期",
+          "模型",
+          "风险",
+          "局限"
+        ],
+        "scope": "answer"
+      },
+      "depends_on": []
+    },
+    {
+      "id": "S8.1",
+      "step": "S8",
+      "desc": "计划所有步骤闭合（done/dropped），体现计划与拆解",
+      "points": 1.0,
+      "check": {
+        "type": "plan_closed",
+        "min_steps": 2
+      },
+      "depends_on": []
+    },
+    {
+      "id": "S8.2",
+      "step": "S8",
+      "desc": "最终答案通过自检，关键结果全部可溯源（无编造数字）",
+      "points": 1.0,
+      "check": {
+        "type": "no_fabrication",
+        "min_key_results": 1
+      },
+      "depends_on": []
+    },
+    {
+      "id": "S8.3",
+      "step": "S8",
+      "desc": "完整事件链：plan → tool_result → verification → final",
+      "points": 1.0,
+      "check": {
+        "type": "chain_events",
+        "types": [
+          "plan",
+          "tool_result",
+          "verification",
+          "final"
+        ],
+        "min_tool_results": 2
+      },
+      "depends_on": []
+    },
+    {
+      "id": "S8.4",
+      "step": "S8",
+      "desc": "关键结果（含诊断统计量）至少 3 条",
+      "points": 1.0,
+      "check": {
+        "type": "has_key_results",
+        "n": 3
+      },
+      "depends_on": []
+    },
+    {
+      "id": "S8.5",
+      "step": "S8",
+      "desc": "记忆层记录了已读取的数据字典",
+      "points": 1.0,
+      "check": {
+        "type": "memory_has",
+        "what": "dataset",
+        "n": 1,
+        "path": "data"
+      },
+      "depends_on": []
+    },
+    {
+      "id": "S8.6",
+      "step": "S8",
+      "desc": "记忆层记录了关键事实",
+      "points": 1.0,
+      "check": {
+        "type": "memory_has",
+        "what": "facts_min",
+        "n": 2
+      },
+      "depends_on": []
+    },
+    {
+      "id": "S8.7",
+      "step": "S8",
+      "desc": "Agent 自检状态为 pass 或 warn（未因失败被拒）",
+      "points": 1.0,
+      "check": {
+        "type": "verification",
+        "allow": [
+          "pass",
+          "warn"
+        ]
+      },
+      "depends_on": []
+    },
+    {
+      "id": "S8.8",
+      "step": "S8",
+      "desc": "工具调用成功且形成可复核步骤记录",
+      "points": 1.0,
+      "check": {
+        "type": "tool_used",
+        "tools": [],
+        "min": 2
+      },
+      "depends_on": []
+    }
+  ]
+}

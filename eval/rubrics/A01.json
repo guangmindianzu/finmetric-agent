@@ -1,0 +1,502 @@
+{
+  "question_id": "A01",
+  "module": "A",
+  "title": "SEC 上市公司面板体检：缺失结构、极端 ROA 与样本口径",
+  "max_score": 100,
+  "steps": [
+    {
+      "id": "S1",
+      "name": "问题理解与计量识别",
+      "points": 12
+    },
+    {
+      "id": "S2",
+      "name": "数据与样本构造",
+      "points": 14
+    },
+    {
+      "id": "S3",
+      "name": "代码实现与工具调用",
+      "points": 12
+    },
+    {
+      "id": "S4",
+      "name": "诊断与前提检验",
+      "points": 14
+    },
+    {
+      "id": "S5",
+      "name": "核心估计结果与数值准确性",
+      "points": 22
+    },
+    {
+      "id": "S6",
+      "name": "稳健性与深度",
+      "points": 8
+    },
+    {
+      "id": "S7",
+      "name": "金融经济解释与边界",
+      "points": 10
+    },
+    {
+      "id": "S8",
+      "name": "全链路轨迹与合规",
+      "points": 8
+    }
+  ],
+  "items": [
+    {
+      "id": "S1.1",
+      "step": "S1",
+      "desc": "写出 ROA 定义（净利润/总资产）并声明样本为上市公司年度面板",
+      "points": 4.0,
+      "check": {
+        "type": "keyword_any",
+        "keywords": [
+          "net_income",
+          "总资产",
+          "净利润"
+        ],
+        "scope": "answer"
+      },
+      "depends_on": []
+    },
+    {
+      "id": "S1.2",
+      "step": "S1",
+      "desc": "识别数据存在缺失、极端值与样本筛选问题，而非直接统计",
+      "points": 4.0,
+      "check": {
+        "type": "keyword_any",
+        "keywords": [
+          "缺失",
+          "异常值",
+          "离群",
+          "极端值"
+        ],
+        "scope": "answer"
+      },
+      "depends_on": []
+    },
+    {
+      "id": "S1.3",
+      "step": "S1",
+      "desc": "说明描述统计需同时报告均值与中位数以判断偏态",
+      "points": 4.0,
+      "check": {
+        "type": "keyword_any",
+        "keywords": [
+          "中位数",
+          "偏态",
+          "偏斜"
+        ],
+        "scope": "answer"
+      },
+      "depends_on": []
+    },
+    {
+      "id": "S2.1",
+      "step": "S2",
+      "desc": "报告原始表行数 36,499 与公司数 9,254",
+      "points": 4.0,
+      "check": {
+        "type": "numeric_set",
+        "values": [
+          36499,
+          9254
+        ],
+        "abs_tol": 0.5,
+        "rel_tol": 0,
+        "evidence_scope": "computed"
+      },
+      "depends_on": []
+    },
+    {
+      "id": "S2.2",
+      "step": "S2",
+      "desc": "报告清洗样本 8,084 行、2,551 家公司",
+      "points": 4.0,
+      "check": {
+        "type": "numeric_set",
+        "values": [
+          8084,
+          2551
+        ],
+        "abs_tol": 0.5,
+        "rel_tol": 0,
+        "evidence_scope": "computed"
+      },
+      "depends_on": []
+    },
+    {
+      "id": "S2.3",
+      "step": "S2",
+      "desc": "给出原始表缺失率：dda≈0.5389、receivables≈0.5196、revenue≈0.2962（最高三项）",
+      "points": 4.0,
+      "check": {
+        "type": "numeric_set",
+        "values": [
+          0.5389,
+          0.5196,
+          0.2962
+        ],
+        "abs_tol": 0.002,
+        "rel_tol": 0,
+        "evidence_scope": "computed"
+      },
+      "depends_on": []
+    },
+    {
+      "id": "S2.4",
+      "step": "S2",
+      "desc": "2023 年 ROA 样本量 n=1,564",
+      "points": 2.0,
+      "check": {
+        "type": "numeric",
+        "expected": 1564,
+        "abs_tol": 0.5,
+        "rel_tol": 0,
+        "evidence_scope": "computed"
+      },
+      "depends_on": []
+    },
+    {
+      "id": "S3.1",
+      "step": "S3",
+      "desc": "先调用 inspect_data 对两表做体检",
+      "points": 4.0,
+      "check": {
+        "type": "tool_used",
+        "tools": [
+          "inspect_data"
+        ],
+        "min": 2
+      },
+      "depends_on": []
+    },
+    {
+      "id": "S3.2",
+      "step": "S3",
+      "desc": "用 describe / build_indicator / run_python 计算 ROA 并产出描述统计",
+      "points": 4.0,
+      "check": {
+        "type": "tool_used",
+        "tools": [
+          "describe",
+          "build_indicator",
+          "run_python"
+        ],
+        "min": 1
+      },
+      "depends_on": []
+    },
+    {
+      "id": "S3.3",
+      "step": "S3",
+      "desc": "具备至少 3 个成功工具步骤（体检→构造→统计）",
+      "points": 4.0,
+      "check": {
+        "type": "min_steps",
+        "n": 3
+      },
+      "depends_on": []
+    },
+    {
+      "id": "S4.1",
+      "step": "S4",
+      "desc": "指出均值被极端值拉低、应结合中位数与分位数判断偏态",
+      "points": 7.0,
+      "check": {
+        "type": "keyword_any",
+        "keywords": [
+          "极端",
+          "异常",
+          "离群",
+          "偏态",
+          "偏斜"
+        ],
+        "scope": "answer"
+      },
+      "depends_on": []
+    },
+    {
+      "id": "S4.2",
+      "step": "S4",
+      "desc": "指出高缺失字段（应收/固定资产/折旧/收入）限制指标构造与样本",
+      "points": 7.0,
+      "check": {
+        "type": "keyword_any",
+        "keywords": [
+          "应收账款",
+          "固定资产",
+          "折旧",
+          "收入",
+          "receivables",
+          "ppe"
+        ],
+        "scope": "answer"
+      },
+      "depends_on": []
+    },
+    {
+      "id": "S5.1",
+      "step": "S5",
+      "desc": "ROA 均值 -0.1168",
+      "points": 4.9,
+      "check": {
+        "type": "numeric",
+        "expected": -0.1168,
+        "abs_tol": 0.002,
+        "rel_tol": 0.001,
+        "evidence_scope": "computed"
+      },
+      "depends_on": [
+        "S2.2"
+      ]
+    },
+    {
+      "id": "S5.2",
+      "step": "S5",
+      "desc": "ROA 中位数 -0.0026",
+      "points": 4.9,
+      "check": {
+        "type": "numeric",
+        "expected": -0.0026,
+        "abs_tol": 0.001,
+        "rel_tol": 0,
+        "evidence_scope": "computed"
+      },
+      "depends_on": [
+        "S2.2"
+      ]
+    },
+    {
+      "id": "S5.3",
+      "step": "S5",
+      "desc": "ROA 标准差 3.413",
+      "points": 4.9,
+      "check": {
+        "type": "numeric",
+        "expected": 3.413,
+        "abs_tol": 0.02,
+        "rel_tol": 0.001,
+        "evidence_scope": "computed"
+      },
+      "depends_on": [
+        "S2.2"
+      ]
+    },
+    {
+      "id": "S5.4",
+      "step": "S5",
+      "desc": "ROA 的 1%/99% 分位 -1.5779 / 0.2928",
+      "points": 4.9,
+      "check": {
+        "type": "numeric_set",
+        "values": [
+          -1.5779,
+          0.2928
+        ],
+        "abs_tol": 0.01,
+        "rel_tol": 0.001,
+        "evidence_scope": "computed"
+      },
+      "depends_on": [
+        "S2.2"
+      ]
+    },
+    {
+      "id": "S5.5",
+      "step": "S5",
+      "desc": "ROA 最小值与最大值 -93.88 / 95.53",
+      "points": 2.4,
+      "check": {
+        "type": "numeric_set",
+        "values": [
+          -93.882,
+          95.533
+        ],
+        "abs_tol": 0.5,
+        "rel_tol": 0.001,
+        "evidence_scope": "computed"
+      },
+      "depends_on": [
+        "S2.2"
+      ]
+    },
+    {
+      "id": "S6.1",
+      "step": "S6",
+      "desc": "给出可复现的缩尾/截尾规则（如年度 1%/99%）",
+      "points": 4.0,
+      "check": {
+        "type": "keyword_any",
+        "keywords": [
+          "缩尾",
+          "winsor",
+          "1%",
+          "99%",
+          "分位"
+        ],
+        "scope": "answer"
+      },
+      "depends_on": []
+    },
+    {
+      "id": "S6.2",
+      "step": "S6",
+      "desc": "提及金融业/行业异质性或会计年度口径不一致等样本问题",
+      "points": 4.0,
+      "check": {
+        "type": "keyword_any",
+        "keywords": [
+          "金融",
+          "行业",
+          "财年",
+          "会计年度",
+          "口径"
+        ],
+        "scope": "answer"
+      },
+      "depends_on": []
+    },
+    {
+      "id": "S7.1",
+      "step": "S7",
+      "desc": "解释均值<中位数：少数巨亏/极端公司驱动，均值不代表典型公司",
+      "points": 5.0,
+      "check": {
+        "type": "keyword_any",
+        "keywords": [
+          "少数",
+          "极端",
+          "巨亏",
+          "不代表",
+          "典型"
+        ],
+        "scope": "answer"
+      },
+      "depends_on": []
+    },
+    {
+      "id": "S7.2",
+      "step": "S7",
+      "desc": "说明数据边界（XBRL 披露口径、未剔金融业、清洗规则改变样本）",
+      "points": 5.0,
+      "check": {
+        "type": "keyword_any",
+        "keywords": [
+          "XBRL",
+          "口径",
+          "金融",
+          "清洗",
+          "局限"
+        ],
+        "scope": "answer"
+      },
+      "depends_on": []
+    },
+    {
+      "id": "S8.1",
+      "step": "S8",
+      "desc": "计划所有步骤闭合（done/dropped），体现计划与拆解",
+      "points": 1.0,
+      "check": {
+        "type": "plan_closed",
+        "min_steps": 2
+      },
+      "depends_on": []
+    },
+    {
+      "id": "S8.2",
+      "step": "S8",
+      "desc": "最终答案通过自检，关键结果全部可溯源（无编造数字）",
+      "points": 1.0,
+      "check": {
+        "type": "no_fabrication",
+        "min_key_results": 1
+      },
+      "depends_on": []
+    },
+    {
+      "id": "S8.3",
+      "step": "S8",
+      "desc": "完整事件链：plan → tool_result → verification → final",
+      "points": 1.0,
+      "check": {
+        "type": "chain_events",
+        "types": [
+          "plan",
+          "tool_result",
+          "verification",
+          "final"
+        ],
+        "min_tool_results": 2
+      },
+      "depends_on": []
+    },
+    {
+      "id": "S8.4",
+      "step": "S8",
+      "desc": "关键结果（含诊断统计量）至少 3 条",
+      "points": 1.0,
+      "check": {
+        "type": "has_key_results",
+        "n": 3
+      },
+      "depends_on": []
+    },
+    {
+      "id": "S8.5",
+      "step": "S8",
+      "desc": "记忆层记录了已读取的数据字典",
+      "points": 1.0,
+      "check": {
+        "type": "memory_has",
+        "what": "dataset",
+        "n": 1,
+        "path": "data"
+      },
+      "depends_on": []
+    },
+    {
+      "id": "S8.6",
+      "step": "S8",
+      "desc": "记忆层记录了关键事实",
+      "points": 1.0,
+      "check": {
+        "type": "memory_has",
+        "what": "facts_min",
+        "n": 2
+      },
+      "depends_on": []
+    },
+    {
+      "id": "S8.7",
+      "step": "S8",
+      "desc": "Agent 自检状态为 pass 或 warn（未因失败被拒）",
+      "points": 1.0,
+      "check": {
+        "type": "verification",
+        "allow": [
+          "pass",
+          "warn"
+        ]
+      },
+      "depends_on": []
+    },
+    {
+      "id": "S8.8",
+      "step": "S8",
+      "desc": "工具调用成功且形成可复核步骤记录",
+      "points": 1.0,
+      "check": {
+        "type": "tool_used",
+        "tools": [],
+        "min": 2
+      },
+      "depends_on": []
+    }
+  ]
+}

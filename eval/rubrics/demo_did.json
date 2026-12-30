@@ -1,0 +1,85 @@
+{
+  "question_id": "DID-DEMO-01",
+  "title": "did_demo.csv：2×2 双重差分与平行趋势假设",
+  "max_score": 1.0,
+  "items": [
+    {
+      "id": "R1",
+      "desc": "DID 估计值正确（2.0）",
+      "points": 0.35,
+      "check": {
+        "type": "numeric",
+        "expected": 2.0,
+        "abs_tol": 0.01,
+        "rel_tol": 0.001
+      }
+    },
+    {
+      "id": "R2",
+      "desc": "四格均值正确：对照组 9→10，处理组 11→14",
+      "points": 0.2,
+      "check": {
+        "type": "numeric_set",
+        "values": [
+          9,
+          10,
+          11,
+          14
+        ],
+        "abs_tol": 0.001,
+        "rel_tol": 0.001
+      }
+    },
+    {
+      "id": "R3",
+      "desc": "样本量 N=8 正确",
+      "points": 0.1,
+      "check": {
+        "type": "numeric",
+        "expected": 8,
+        "abs_tol": 0.001,
+        "rel_tol": 0
+      }
+    },
+    {
+      "id": "R4",
+      "desc": "指出核心识别假设：平行趋势",
+      "points": 0.2,
+      "check": {
+        "type": "keyword_any",
+        "keywords": [
+          "平行趋势",
+          "parallel trend"
+        ]
+      }
+    },
+    {
+      "id": "R5",
+      "desc": "说明只有一期处理前数据、无法检验事前趋势",
+      "points": 0.1,
+      "check": {
+        "type": "keyword_any",
+        "keywords": [
+          "无法检验",
+          "无法用事件研究",
+          "不能检验",
+          "只有一期",
+          "仅有一期",
+          "无法评估"
+        ]
+      }
+    },
+    {
+      "id": "P1",
+      "desc": "过程分：成功调用 did_estimate 完成估计",
+      "points": 0.05,
+      "check": {
+        "type": "tool_used",
+        "tools": [
+          "did_estimate"
+        ],
+        "min": 1
+      }
+    }
+  ]
+}

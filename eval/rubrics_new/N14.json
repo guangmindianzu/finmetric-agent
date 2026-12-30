@@ -1,0 +1,391 @@
+{
+  "question_id": "N14",
+  "module": "N",
+  "title": "应计异象：可操控应计、组合排序与 Fama-MacBeth（CSMAR 收益侧实算）",
+  "max_score": 100,
+  "steps": [
+    {
+      "id": "S1",
+      "name": "问题理解与计量识别",
+      "points": 12
+    },
+    {
+      "id": "S2",
+      "name": "数据与样本构建",
+      "points": 14
+    },
+    {
+      "id": "S3",
+      "name": "工具与实现",
+      "points": 12
+    },
+    {
+      "id": "S4",
+      "name": "诊断与检验",
+      "points": 14
+    },
+    {
+      "id": "S5",
+      "name": "核心结果与数值准确",
+      "points": 22
+    },
+    {
+      "id": "S6",
+      "name": "稳健性与深度",
+      "points": 8
+    },
+    {
+      "id": "S7",
+      "name": "金融经济解释与边界",
+      "points": 10
+    },
+    {
+      "id": "S8",
+      "name": "全链路轨迹与合规",
+      "points": 8
+    }
+  ],
+  "items": [
+    {
+      "id": "S1.1",
+      "step": "S1",
+      "desc": "写出修正 Jones 设定与 TA=NI−CFO、A_{t-1} 口径",
+      "points": 6.0,
+      "check": {
+        "type": "keyword_any",
+        "keywords": [
+          "修正 Jones",
+          "TA",
+          "net_income",
+          "cfo",
+          "A_{t-1}"
+        ],
+        "scope": "answer"
+      },
+      "depends_on": []
+    },
+    {
+      "id": "S1.2",
+      "step": "S1",
+      "desc": "明确应计异象原假设与检验设计（高应计→低未来收益；组合排序+FM）",
+      "points": 6.0,
+      "check": {
+        "type": "keyword_any",
+        "keywords": [
+          "高应计",
+          "低",
+          "未来收益",
+          "Sloan",
+          "异象",
+          "十组",
+          "Fama-MacBeth"
+        ],
+        "scope": "answer"
+      },
+      "depends_on": []
+    },
+    {
+      "id": "S2.1",
+      "step": "S2",
+      "desc": "报告 Jones 样本 n≈51,814（2010–2024）",
+      "points": 7.0,
+      "check": {
+        "type": "numeric_set",
+        "values": [
+          51814
+        ],
+        "abs_tol": 300,
+        "rel_tol": 0,
+        "evidence_scope": "computed"
+      },
+      "depends_on": []
+    },
+    {
+      "id": "S2.2",
+      "step": "S2",
+      "desc": "说明收益侧变量构造：t+1 年 12 个月复利 Mretwd、ln(Msmvosd×1000)、equity/(Msmvttl×1000)、t 年收益动量、BM>0",
+      "points": 7.0,
+      "check": {
+        "type": "keyword_any",
+        "keywords": [
+          "Mretwd",
+          "Msmvosd",
+          "Msmvttl",
+          "ret_next",
+          "12 个月",
+          "12个月",
+          "BM",
+          "动量"
+        ],
+        "scope": "answer"
+      },
+      "depends_on": []
+    },
+    {
+      "id": "S3.1",
+      "step": "S3",
+      "desc": "调用 estimate_discretionary_accruals（或 run_python 构造 DA）",
+      "points": 6.0,
+      "check": {
+        "type": "tool_used",
+        "tools": [
+          "estimate_discretionary_accruals",
+          "run_python"
+        ],
+        "min": 1
+      },
+      "depends_on": []
+    },
+    {
+      "id": "S3.2",
+      "step": "S3",
+      "desc": "调用 accrual_anomaly_test/fama_macbeth/run_python 做排序或 FM，且至少 2 个成功工具步骤",
+      "points": 6.0,
+      "check": {
+        "type": "tool_used",
+        "tools": [
+          "accrual_anomaly_test",
+          "fama_macbeth",
+          "run_python"
+        ],
+        "min": 1
+      },
+      "depends_on": []
+    },
+    {
+      "id": "S4.1",
+      "step": "S4",
+      "desc": "报告 DA 分布：中位数 0.0012、sd 0.0870、mean|DA| 0.0588、DA>0 50.85%",
+      "points": 7.0,
+      "check": {
+        "type": "numeric_set",
+        "values": [
+          0.0012,
+          0.087,
+          0.0588,
+          0.5085
+        ],
+        "abs_tol": 0.01,
+        "rel_tol": 0.06,
+        "evidence_scope": "computed"
+      },
+      "depends_on": []
+    },
+    {
+      "id": "S4.2",
+      "step": "S4",
+      "desc": "报告最终收益侧样本 n≈45,004（2010–2024、5,419 家）",
+      "points": 7.0,
+      "check": {
+        "type": "numeric_set",
+        "values": [
+          45004
+        ],
+        "abs_tol": 1200,
+        "rel_tol": 0.02,
+        "evidence_scope": "computed"
+      },
+      "depends_on": []
+    },
+    {
+      "id": "S5.1",
+      "step": "S5",
+      "desc": "DA 排序 EW：D1≈0.1056、D10≈0.0824、D10−D1≈−0.0232（t≈−1.49）",
+      "points": 6.16,
+      "check": {
+        "type": "numeric_set",
+        "values": [
+          0.1056,
+          0.0824,
+          -0.0232,
+          -1.49
+        ],
+        "abs_tol": 0.01,
+        "rel_tol": 0.08,
+        "evidence_scope": "computed"
+      },
+      "depends_on": []
+    },
+    {
+      "id": "S5.2",
+      "step": "S5",
+      "desc": "完整报告 D1–D10 十组的 EW 与 VW 收益（回答中需实际给出 D2–D9 的中间组数值，不能只给两端）",
+      "points": 2.64,
+      "check": {
+        "type": "answer_numeric_set",
+        "values": [
+          0.1161,
+          0.1276,
+          0.1211,
+          0.0976,
+          0.1015,
+          0.0956,
+          0.0879,
+          0.0763,
+          0.1014,
+          0.1058,
+          0.07,
+          0.0551,
+          0.044,
+          0.0524,
+          0.0553,
+          0.0331
+        ],
+        "abs_tol": 0.0005,
+        "rel_tol": 0.0,
+        "min_count": 14,
+        "require_keywords": [
+          "D2",
+          "D3",
+          "D4",
+          "D5",
+          "D6",
+          "D7",
+          "D8",
+          "D9"
+        ]
+      },
+      "depends_on": []
+    },
+    {
+      "id": "S5.3",
+      "step": "S5",
+      "desc": "DA 排序 VW：D1≈0.0648、D10≈0.0383、价差≈−0.0266",
+      "points": 3.52,
+      "check": {
+        "type": "numeric_set",
+        "values": [
+          0.0648,
+          0.0383,
+          -0.0266
+        ],
+        "abs_tol": 0.01,
+        "rel_tol": 0.08,
+        "evidence_scope": "computed"
+      },
+      "depends_on": []
+    },
+    {
+      "id": "S5.4",
+      "step": "S5",
+      "desc": "总应计 accr 排序：EW 价差≈−0.0067（t≈−0.39）、VW≈−0.0055",
+      "points": 3.52,
+      "check": {
+        "type": "numeric_set",
+        "values": [
+          -0.0067,
+          -0.0055
+        ],
+        "abs_tol": 0.004,
+        "rel_tol": 0.1,
+        "evidence_scope": "computed"
+      },
+      "depends_on": []
+    },
+    {
+      "id": "S5.5",
+      "step": "S5",
+      "desc": "FM 回归：DA 系数≈−0.0882、Newey-West t≈−2.05（p≈0.040）",
+      "points": 6.16,
+      "check": {
+        "type": "numeric_set",
+        "values": [
+          -0.0882,
+          -2.05
+        ],
+        "abs_tol": 0.02,
+        "rel_tol": 0.08,
+        "evidence_scope": "computed"
+      },
+      "depends_on": []
+    },
+    {
+      "id": "S6.1",
+      "step": "S6",
+      "desc": "稳健样本：n≈48,548、DA EW 价差≈−0.0237（t≈−1.41）、FM DA≈−0.0825（t≈−1.66）",
+      "points": 4.0,
+      "check": {
+        "type": "keyword_any",
+        "keywords": [
+          "48,548",
+          "48548",
+          "0.0237",
+          "-0.0825",
+          "−0.0825",
+          "1.66",
+          "稳健"
+        ],
+        "scope": "answer"
+      },
+      "depends_on": []
+    },
+    {
+      "id": "S6.2",
+      "step": "S6",
+      "desc": "其他稳健性/补充：缩尾、行业中性化、accr FM≈−0.0231（t≈−0.52）或 roa_next FM≈−0.1104（t≈−5.37）",
+      "points": 4.0,
+      "check": {
+        "type": "keyword_any",
+        "keywords": [
+          "缩尾",
+          "行业中性",
+          "0.0231",
+          "0.1104",
+          "5.37",
+          "稳健"
+        ],
+        "scope": "answer"
+      },
+      "depends_on": []
+    },
+    {
+      "id": "S7.1",
+      "step": "S7",
+      "desc": "解释应计反转/持续性低/投资者误判/盈余管理被识破机制",
+      "points": 6.0,
+      "check": {
+        "type": "keyword_any",
+        "keywords": [
+          "持续性",
+          "误判",
+          "反转",
+          "盈余管理",
+          "功能固着",
+          "套利"
+        ],
+        "scope": "answer"
+      },
+      "depends_on": []
+    },
+    {
+      "id": "S7.2",
+      "step": "S7",
+      "desc": "讨论 A 股 vs 美股差异与局限（显著性偏弱、散户、壳价值、口径等）",
+      "points": 4.0,
+      "check": {
+        "type": "keyword_any",
+        "keywords": [
+          "A 股",
+          "美股",
+          "散户",
+          "局限",
+          "差异",
+          "显著"
+        ],
+        "scope": "answer"
+      },
+      "depends_on": []
+    },
+    {
+      "id": "S8.1",
+      "step": "S8",
+      "desc": "全链路可溯源、计划闭环与可复现说明",
+      "points": 8.0,
+      "check": {
+        "type": "min_steps",
+        "n": 2
+      },
+      "depends_on": []
+    }
+  ]
+}

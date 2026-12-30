@@ -1,0 +1,451 @@
+{
+  "question_id": "A04",
+  "module": "A",
+  "title": "世界银行面板与国别元数据合并：覆盖率、缺失结构与 2023 完整样本",
+  "max_score": 100,
+  "steps": [
+    {
+      "id": "S1",
+      "name": "问题理解与计量识别",
+      "points": 12
+    },
+    {
+      "id": "S2",
+      "name": "数据与样本构造",
+      "points": 14
+    },
+    {
+      "id": "S3",
+      "name": "代码实现与工具调用",
+      "points": 12
+    },
+    {
+      "id": "S4",
+      "name": "诊断与前提检验",
+      "points": 14
+    },
+    {
+      "id": "S5",
+      "name": "核心估计结果与数值准确性",
+      "points": 22
+    },
+    {
+      "id": "S6",
+      "name": "稳健性与深度",
+      "points": 8
+    },
+    {
+      "id": "S7",
+      "name": "金融经济解释与边界",
+      "points": 10
+    },
+    {
+      "id": "S8",
+      "name": "全链路轨迹与合规",
+      "points": 8
+    }
+  ],
+  "items": [
+    {
+      "id": "S1.1",
+      "step": "S1",
+      "desc": "明确合并键 iso3 与 m:1 关系（元数据按国家唯一）",
+      "points": 6.0,
+      "check": {
+        "type": "keyword_any",
+        "keywords": [
+          "iso3",
+          "m:1",
+          "唯一"
+        ],
+        "scope": "answer"
+      },
+      "depends_on": []
+    },
+    {
+      "id": "S1.2",
+      "step": "S1",
+      "desc": "区分指标缺失与国家未覆盖，关注样本选择",
+      "points": 6.0,
+      "check": {
+        "type": "keyword_any",
+        "keywords": [
+          "样本选择",
+          "缺失",
+          "未覆盖",
+          "非随机"
+        ],
+        "scope": "answer"
+      },
+      "depends_on": []
+    },
+    {
+      "id": "S2.1",
+      "step": "S2",
+      "desc": "报告面板 5,425 行、217 个经济体，元数据 217 国且 iso3 唯一",
+      "points": 4.7,
+      "check": {
+        "type": "numeric_set",
+        "values": [
+          5425,
+          217
+        ],
+        "abs_tol": 0.5,
+        "rel_tol": 0,
+        "evidence_scope": "computed"
+      },
+      "depends_on": []
+    },
+    {
+      "id": "S2.2",
+      "step": "S2",
+      "desc": "报告合并后行数不变、匹配率 100%（m:1 校验通过）",
+      "points": 2.3,
+      "check": {
+        "type": "keyword_any",
+        "keywords": [
+          "100%",
+          "匹配率",
+          "行数不变",
+          "m:1"
+        ],
+        "scope": "answer"
+      },
+      "depends_on": []
+    },
+    {
+      "id": "S2.3",
+      "step": "S2",
+      "desc": "缺失率：inflation 0.165、trade_openness 0.182、gfcf 0.2105、population 0.000",
+      "points": 4.7,
+      "check": {
+        "type": "numeric_set",
+        "values": [
+          0.1653,
+          0.1823,
+          0.2105,
+          0.0
+        ],
+        "abs_tol": 0.0006,
+        "rel_tol": 0.001,
+        "evidence_scope": "computed"
+      },
+      "depends_on": []
+    },
+    {
+      "id": "S2.4",
+      "step": "S2",
+      "desc": "2023 年六指标完整国家 158 个",
+      "points": 2.3,
+      "check": {
+        "type": "numeric",
+        "expected": 158,
+        "abs_tol": 0.5,
+        "rel_tol": 0,
+        "evidence_scope": "computed"
+      },
+      "depends_on": []
+    },
+    {
+      "id": "S3.1",
+      "step": "S3",
+      "desc": "使用 merge_data（含 on/validate/how）完成元数据合并",
+      "points": 4.0,
+      "check": {
+        "type": "tool_used",
+        "tools": [
+          "merge_data"
+        ],
+        "min": 1
+      },
+      "depends_on": []
+    },
+    {
+      "id": "S3.2",
+      "step": "S3",
+      "desc": "使用 inspect_data / describe / build_indicator / run_python 计算缺失与完整样本",
+      "points": 4.0,
+      "check": {
+        "type": "tool_used",
+        "tools": [
+          "inspect_data",
+          "describe",
+          "build_indicator",
+          "run_python"
+        ],
+        "min": 1
+      },
+      "depends_on": []
+    },
+    {
+      "id": "S3.3",
+      "step": "S3",
+      "desc": "至少 3 个成功工具步骤",
+      "points": 4.0,
+      "check": {
+        "type": "min_steps",
+        "n": 3
+      },
+      "depends_on": []
+    },
+    {
+      "id": "S4.1",
+      "step": "S4",
+      "desc": "指出缺失最高/最低指标并解释缺失结构非随机",
+      "points": 7.0,
+      "check": {
+        "type": "keyword_any",
+        "keywords": [
+          "缺失率最高",
+          "缺失率最低",
+          "非随机",
+          "系统性"
+        ],
+        "scope": "answer"
+      },
+      "depends_on": []
+    },
+    {
+      "id": "S4.2",
+      "step": "S4",
+      "desc": "说明直接 dropna 会排除低收入/数据弱的国家，产生样本选择偏差",
+      "points": 7.0,
+      "check": {
+        "type": "keyword_any",
+        "keywords": [
+          "dropna",
+          "剔除",
+          "样本选择",
+          "偏差",
+          "低收入"
+        ],
+        "scope": "answer"
+      },
+      "depends_on": []
+    },
+    {
+      "id": "S5.1",
+      "step": "S5",
+      "desc": "2023 完整样本最多的地区为 Europe & Central Asia（49 国）与 Sub-Saharan Africa（38 国）",
+      "points": 11.0,
+      "check": {
+        "type": "numeric_set",
+        "values": [
+          49,
+          38
+        ],
+        "abs_tol": 1,
+        "rel_tol": 0,
+        "evidence_scope": "computed"
+      },
+      "depends_on": [
+        "S2.2"
+      ]
+    },
+    {
+      "id": "S5.2",
+      "step": "S5",
+      "desc": "gdp_pc 缺失率 0.0337、gdp_growth 0.047（或 inflation 0.165 等缺失率已核对）",
+      "points": 5.5,
+      "check": {
+        "type": "numeric",
+        "expected": 0.034,
+        "abs_tol": 0.0006,
+        "rel_tol": 0.001,
+        "evidence_scope": "computed",
+        "values": [
+          0.0337
+        ]
+      },
+      "depends_on": [
+        "S2.2"
+      ]
+    },
+    {
+      "id": "S5.3",
+      "step": "S5",
+      "desc": "报告 meta 行数 217 与面板 5,425 行且合并后仍为 5,425",
+      "points": 5.5,
+      "check": {
+        "type": "numeric",
+        "expected": 5425,
+        "abs_tol": 1,
+        "rel_tol": 0,
+        "evidence_scope": "computed"
+      },
+      "depends_on": [
+        "S2.2"
+      ]
+    },
+    {
+      "id": "S6.1",
+      "step": "S6",
+      "desc": "建议报告各指标可用样本量/覆盖表，或做多重插补/敏感性比较",
+      "points": 4.0,
+      "check": {
+        "type": "keyword_any",
+        "keywords": [
+          "可用样本",
+          "覆盖",
+          "插补",
+          "敏感性",
+          "稳健"
+        ],
+        "scope": "answer"
+      },
+      "depends_on": []
+    },
+    {
+      "id": "S6.2",
+      "step": "S6",
+      "desc": "提及地区/收入组缺失异质性（如低收入国家资本形成缺失更高）",
+      "points": 4.0,
+      "check": {
+        "type": "keyword_any",
+        "keywords": [
+          "地区",
+          "收入",
+          "低收入",
+          "异质"
+        ],
+        "scope": "answer"
+      },
+      "depends_on": []
+    },
+    {
+      "id": "S7.1",
+      "step": "S7",
+      "desc": "解释 data coverage 本身影响结论外推：完整样本偏向数据能力强的国家",
+      "points": 5.0,
+      "check": {
+        "type": "keyword_any",
+        "keywords": [
+          "外推",
+          "覆盖",
+          "偏向",
+          "代表性"
+        ],
+        "scope": "answer"
+      },
+      "depends_on": []
+    },
+    {
+      "id": "S7.2",
+      "step": "S7",
+      "desc": "说明合并校验的意义：避免重复/丢行与错误匹配",
+      "points": 5.0,
+      "check": {
+        "type": "keyword_any",
+        "keywords": [
+          "重复",
+          "匹配率",
+          "行数",
+          "校验"
+        ],
+        "scope": "answer"
+      },
+      "depends_on": []
+    },
+    {
+      "id": "S8.1",
+      "step": "S8",
+      "desc": "计划所有步骤闭合（done/dropped），体现计划与拆解",
+      "points": 1.0,
+      "check": {
+        "type": "plan_closed",
+        "min_steps": 2
+      },
+      "depends_on": []
+    },
+    {
+      "id": "S8.2",
+      "step": "S8",
+      "desc": "最终答案通过自检，关键结果全部可溯源（无编造数字）",
+      "points": 1.0,
+      "check": {
+        "type": "no_fabrication",
+        "min_key_results": 1
+      },
+      "depends_on": []
+    },
+    {
+      "id": "S8.3",
+      "step": "S8",
+      "desc": "完整事件链：plan → tool_result → verification → final",
+      "points": 1.0,
+      "check": {
+        "type": "chain_events",
+        "types": [
+          "plan",
+          "tool_result",
+          "verification",
+          "final"
+        ],
+        "min_tool_results": 2
+      },
+      "depends_on": []
+    },
+    {
+      "id": "S8.4",
+      "step": "S8",
+      "desc": "关键结果（含诊断统计量）至少 3 条",
+      "points": 1.0,
+      "check": {
+        "type": "has_key_results",
+        "n": 3
+      },
+      "depends_on": []
+    },
+    {
+      "id": "S8.5",
+      "step": "S8",
+      "desc": "记忆层记录了已读取的数据字典",
+      "points": 1.0,
+      "check": {
+        "type": "memory_has",
+        "what": "dataset",
+        "n": 1,
+        "path": "data"
+      },
+      "depends_on": []
+    },
+    {
+      "id": "S8.6",
+      "step": "S8",
+      "desc": "记忆层记录了关键事实",
+      "points": 1.0,
+      "check": {
+        "type": "memory_has",
+        "what": "facts_min",
+        "n": 2
+      },
+      "depends_on": []
+    },
+    {
+      "id": "S8.7",
+      "step": "S8",
+      "desc": "Agent 自检状态为 pass 或 warn（未因失败被拒）",
+      "points": 1.0,
+      "check": {
+        "type": "verification",
+        "allow": [
+          "pass",
+          "warn"
+        ]
+      },
+      "depends_on": []
+    },
+    {
+      "id": "S8.8",
+      "step": "S8",
+      "desc": "工具调用成功且形成可复核步骤记录",
+      "points": 1.0,
+      "check": {
+        "type": "tool_used",
+        "tools": [],
+        "min": 2
+      },
+      "depends_on": []
+    }
+  ]
+}

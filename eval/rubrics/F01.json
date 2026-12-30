@@ -1,0 +1,429 @@
+{
+  "question_id": "F01",
+  "module": "F",
+  "title": "小盘成长组合（SMALL LoBM）的 CAPM 与 FF3 超额收益与 alpha",
+  "max_score": 100,
+  "steps": [
+    {
+      "id": "S1",
+      "name": "问题理解与计量识别",
+      "points": 12
+    },
+    {
+      "id": "S2",
+      "name": "数据与样本构造",
+      "points": 14
+    },
+    {
+      "id": "S3",
+      "name": "代码实现与工具调用",
+      "points": 12
+    },
+    {
+      "id": "S4",
+      "name": "诊断与前提检验",
+      "points": 14
+    },
+    {
+      "id": "S5",
+      "name": "核心估计结果与数值准确性",
+      "points": 22
+    },
+    {
+      "id": "S6",
+      "name": "稳健性与深度",
+      "points": 8
+    },
+    {
+      "id": "S7",
+      "name": "金融经济解释与边界",
+      "points": 10
+    },
+    {
+      "id": "S8",
+      "name": "全链路轨迹与合规",
+      "points": 8
+    }
+  ],
+  "items": [
+    {
+      "id": "S1.1",
+      "step": "S1",
+      "desc": "写出 CAPM/FF3 回归方程与 alpha、年化 alpha 定义",
+      "points": 6.0,
+      "check": {
+        "type": "keyword_any",
+        "keywords": [
+          "alpha",
+          "mkt_rf",
+          "smb",
+          "hml",
+          "超额收益",
+          "年化"
+        ],
+        "scope": "answer"
+      },
+      "depends_on": []
+    },
+    {
+      "id": "S1.2",
+      "step": "S1",
+      "desc": "说明 HAC 标准误与因子暴露/遗漏因子的经济解释",
+      "points": 6.0,
+      "check": {
+        "type": "keyword_any",
+        "keywords": [
+          "HAC",
+          "Newey",
+          "因子",
+          "暴露",
+          "遗漏"
+        ],
+        "scope": "answer"
+      },
+      "depends_on": []
+    },
+    {
+      "id": "S2.1",
+      "step": "S2",
+      "desc": "样本 1990-01 至 2024-12、N=420 个月、使用 SMALL LoBM 组合",
+      "points": 9.3,
+      "check": {
+        "type": "numeric_set",
+        "values": [
+          420
+        ],
+        "abs_tol": 0,
+        "rel_tol": 0,
+        "evidence_scope": "computed"
+      },
+      "depends_on": []
+    },
+    {
+      "id": "S2.2",
+      "step": "S2",
+      "desc": "使用月度超额收益 ret−rf 与 F-F 月度因子",
+      "points": 4.7,
+      "check": {
+        "type": "keyword_any",
+        "keywords": [
+          "ret−rf",
+          "ret-rf",
+          "超额",
+          "月度"
+        ],
+        "scope": "answer"
+      },
+      "depends_on": []
+    },
+    {
+      "id": "S3.1",
+      "step": "S3",
+      "desc": "使用 inspect_data 了解数据并调用 factor_regression 两次（CAPM、FF3）",
+      "points": 6.0,
+      "check": {
+        "type": "tool_used",
+        "tools": [
+          "factor_regression"
+        ],
+        "min": 2
+      },
+      "depends_on": []
+    },
+    {
+      "id": "S3.2",
+      "step": "S3",
+      "desc": "至少 2 个成功工具步骤",
+      "points": 6.0,
+      "check": {
+        "type": "min_steps",
+        "n": 2
+      },
+      "depends_on": []
+    },
+    {
+      "id": "S4.1",
+      "step": "S4",
+      "desc": "工具字段确认 FF3 回归被调用且 HAC 标准误生效",
+      "points": 7.0,
+      "check": {
+        "type": "tool_field",
+        "tool": "factor_regression",
+        "path": "nw_lags",
+        "min_count": 1,
+        "exists": true
+      },
+      "depends_on": []
+    },
+    {
+      "id": "S4.2",
+      "step": "S4",
+      "desc": "比较 CAPM vs FF3 的 R²/AIC 与 alpha 变化",
+      "points": 7.0,
+      "check": {
+        "type": "keyword_any",
+        "keywords": [
+          "R²",
+          "AIC",
+          "0.575",
+          "0.881",
+          "变大",
+          "提高"
+        ],
+        "scope": "answer"
+      },
+      "depends_on": []
+    },
+    {
+      "id": "S5.1",
+      "step": "S5",
+      "desc": "CAPM alpha：月度 -0.00728、年化 -0.0874、t≈-2.86",
+      "points": 6.6,
+      "check": {
+        "type": "numeric_set",
+        "values": [
+          -0.00728,
+          -0.0874,
+          -2.864
+        ],
+        "abs_tol": 0.0004,
+        "rel_tol": 0.03,
+        "evidence_scope": "computed"
+      },
+      "depends_on": [
+        "S2.1"
+      ]
+    },
+    {
+      "id": "S5.2",
+      "step": "S5",
+      "desc": "CAPM beta≈1.3901、R²≈0.5750",
+      "points": 4.4,
+      "check": {
+        "type": "numeric_set",
+        "values": [
+          1.3901,
+          0.575
+        ],
+        "abs_tol": 0.03,
+        "rel_tol": 0.03,
+        "evidence_scope": "computed"
+      },
+      "depends_on": [
+        "S2.1"
+      ]
+    },
+    {
+      "id": "S5.3",
+      "step": "S5",
+      "desc": "FF3 alpha：月度 -0.00590、年化 -0.0708、t≈-4.31",
+      "points": 6.6,
+      "check": {
+        "type": "numeric_set",
+        "values": [
+          -0.0059,
+          -0.0708,
+          -4.314
+        ],
+        "abs_tol": 0.0005,
+        "rel_tol": 0.03,
+        "evidence_scope": "computed"
+      },
+      "depends_on": [
+        "S2.1"
+      ]
+    },
+    {
+      "id": "S5.4",
+      "step": "S5",
+      "desc": "FF3 R²≈0.8810、AIC≈-1806.3、mkt_rf 载荷≈1.1298",
+      "points": 4.4,
+      "check": {
+        "type": "numeric_set",
+        "values": [
+          0.881,
+          -1806.3,
+          1.1298
+        ],
+        "abs_tol": 0.02,
+        "rel_tol": 0.02,
+        "evidence_scope": "computed"
+      },
+      "depends_on": [
+        "S2.1"
+      ]
+    },
+    {
+      "id": "S6.1",
+      "step": "S6",
+      "desc": "提示更换样本期/因子模型（FF5/Carhart）或子期稳健性",
+      "points": 4.0,
+      "check": {
+        "type": "keyword_any",
+        "keywords": [
+          "FF5",
+          "Carhart",
+          "子期",
+          "样本期",
+          "稳健"
+        ],
+        "scope": "answer"
+      },
+      "depends_on": []
+    },
+    {
+      "id": "S6.2",
+      "step": "S6",
+      "desc": "指出年化近似（×12 vs 复利）与交易成本/流动性影响",
+      "points": 4.0,
+      "check": {
+        "type": "keyword_any",
+        "keywords": [
+          "复利",
+          "×12",
+          "交易成本",
+          "流动性",
+          "近似"
+        ],
+        "scope": "answer"
+      },
+      "depends_on": []
+    },
+    {
+      "id": "S7.1",
+      "step": "S7",
+      "desc": "解释 alpha 经济含义：FF3 后仍显著为负，组合表现低于因子模型预期",
+      "points": 5.0,
+      "check": {
+        "type": "keyword_any",
+        "keywords": [
+          "负",
+          "显著",
+          "因子模型",
+          "预期",
+          "表现"
+        ],
+        "scope": "answer"
+      },
+      "depends_on": []
+    },
+    {
+      "id": "S7.2",
+      "step": "S7",
+      "desc": "说明模型/数据局限与 alpha 不直接等于可套利利润",
+      "points": 5.0,
+      "check": {
+        "type": "keyword_any",
+        "keywords": [
+          "套利",
+          "交易成本",
+          "局限",
+          "模型"
+        ],
+        "scope": "answer"
+      },
+      "depends_on": []
+    },
+    {
+      "id": "S8.1",
+      "step": "S8",
+      "desc": "计划所有步骤闭合（done/dropped），体现计划与拆解",
+      "points": 1.0,
+      "check": {
+        "type": "plan_closed",
+        "min_steps": 2
+      },
+      "depends_on": []
+    },
+    {
+      "id": "S8.2",
+      "step": "S8",
+      "desc": "最终答案通过自检，关键结果全部可溯源（无编造数字）",
+      "points": 1.0,
+      "check": {
+        "type": "no_fabrication",
+        "min_key_results": 1
+      },
+      "depends_on": []
+    },
+    {
+      "id": "S8.3",
+      "step": "S8",
+      "desc": "完整事件链：plan → tool_result → verification → final",
+      "points": 1.0,
+      "check": {
+        "type": "chain_events",
+        "types": [
+          "plan",
+          "tool_result",
+          "verification",
+          "final"
+        ],
+        "min_tool_results": 2
+      },
+      "depends_on": []
+    },
+    {
+      "id": "S8.4",
+      "step": "S8",
+      "desc": "关键结果（含诊断统计量）至少 3 条",
+      "points": 1.0,
+      "check": {
+        "type": "has_key_results",
+        "n": 3
+      },
+      "depends_on": []
+    },
+    {
+      "id": "S8.5",
+      "step": "S8",
+      "desc": "记忆层记录了已读取的数据字典",
+      "points": 1.0,
+      "check": {
+        "type": "memory_has",
+        "what": "dataset",
+        "n": 1,
+        "path": "data"
+      },
+      "depends_on": []
+    },
+    {
+      "id": "S8.6",
+      "step": "S8",
+      "desc": "记忆层记录了关键事实",
+      "points": 1.0,
+      "check": {
+        "type": "memory_has",
+        "what": "facts_min",
+        "n": 2
+      },
+      "depends_on": []
+    },
+    {
+      "id": "S8.7",
+      "step": "S8",
+      "desc": "Agent 自检状态为 pass 或 warn（未因失败被拒）",
+      "points": 1.0,
+      "check": {
+        "type": "verification",
+        "allow": [
+          "pass",
+          "warn"
+        ]
+      },
+      "depends_on": []
+    },
+    {
+      "id": "S8.8",
+      "step": "S8",
+      "desc": "工具调用成功且形成可复核步骤记录",
+      "points": 1.0,
+      "check": {
+        "type": "tool_used",
+        "tools": [],
+        "min": 2
+      },
+      "depends_on": []
+    }
+  ]
+}

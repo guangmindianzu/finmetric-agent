@@ -1,0 +1,55 @@
+{
+  "file": "workspace/data/csmar/trd_mnth/TRD_Mnth.csv",
+  "rows": 965204,
+  "firms": 6044,
+  "months": [
+    "1990-12",
+    "2026-11"
+  ],
+  "dup_key": 0,
+  "missing_rate": {
+    "Stkcd": 0.0,
+    "Trdmnt": 0.0,
+    "Opndt": 0.0,
+    "Mopnprc": 0.0,
+    "Clsdt": 0.0,
+    "Mclsprc": 0.0,
+    "Mnshrtrd": 0.0,
+    "Mnvaltrd": 0.0,
+    "Msmvosd": 0.0,
+    "Msmvttl": 0.0,
+    "Ndaytrd": 0.0,
+    "Mretwd": 0.006262,
+    "Mretnd": 0.006262,
+    "Markettype": 0.0,
+    "Capchgdt": 0.0,
+    "Ahshrtrd_M": 0.546429,
+    "Ahvaltrd_M": 0.546429,
+    "year": 0.0,
+    "month": 0.0
+  },
+  "markettype_counts": {
+    "1": 376393,
+    "4": 345943,
+    "16": 151987,
+    "32": 38012,
+    "2": 19452,
+    "8": 18922,
+    "64": 14495
+  },
+  "units": {
+    "Mnvaltrd": "元",
+    "Mnshrtrd": "股",
+    "Msmvosd": "千元",
+    "Msmvttl": "千元",
+    "Mretwd": "小数(月度, 考虑现金红利再投资)"
+  },
+  "annual": {
+    "rows": 66360,
+    "firms": 5765,
+    "years": [
+      2005,
+      2025
+    ]
+  }
+}

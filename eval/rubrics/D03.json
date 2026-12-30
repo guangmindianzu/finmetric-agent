@@ -1,0 +1,452 @@
+{
+  "question_id": "D03",
+  "module": "D",
+  "title": "事件层面 t 与朴素 t：FOMC 长样本（2000–2024）的推断差异",
+  "max_score": 100,
+  "steps": [
+    {
+      "id": "S1",
+      "name": "问题理解与计量识别",
+      "points": 12
+    },
+    {
+      "id": "S2",
+      "name": "数据与样本构造",
+      "points": 14
+    },
+    {
+      "id": "S3",
+      "name": "代码实现与工具调用",
+      "points": 12
+    },
+    {
+      "id": "S4",
+      "name": "诊断与前提检验",
+      "points": 14
+    },
+    {
+      "id": "S5",
+      "name": "核心估计结果与数值准确性",
+      "points": 22
+    },
+    {
+      "id": "S6",
+      "name": "稳健性与深度",
+      "points": 8
+    },
+    {
+      "id": "S7",
+      "name": "金融经济解释与边界",
+      "points": 10
+    },
+    {
+      "id": "S8",
+      "name": "全链路轨迹与合规",
+      "points": 8
+    }
+  ],
+  "items": [
+    {
+      "id": "S1.1",
+      "step": "S1",
+      "desc": "明确事件研究设定（[-120,-11]、[-1,1]、市场模型）与事件层面推断思想",
+      "points": 6.0,
+      "check": {
+        "type": "keyword_any",
+        "keywords": [
+          "事件层面",
+          "市场模型",
+          "[-120,-11]",
+          "[-1, 1]",
+          "聚合"
+        ],
+        "scope": "answer"
+      },
+      "depends_on": []
+    },
+    {
+      "id": "S1.2",
+      "step": "S1",
+      "desc": "识别横截面相关导致朴素 t 高估精度/过度拒绝",
+      "points": 6.0,
+      "check": {
+        "type": "keyword_any",
+        "keywords": [
+          "横截面相关",
+          "过度拒绝",
+          "不独立",
+          "高估"
+        ],
+        "scope": "answer"
+      },
+      "depends_on": []
+    },
+    {
+      "id": "S2.1",
+      "step": "S2",
+      "desc": "报告请求 203 个事件、实际可用 200 个、有效观测 9,800 个（跳过 3 个事件/147 个行业-事件）",
+      "points": 9.3,
+      "check": {
+        "type": "numeric_set",
+        "values": [
+          203,
+          200,
+          9800
+        ],
+        "abs_tol": 0,
+        "rel_tol": 0,
+        "evidence_scope": "computed"
+      },
+      "depends_on": []
+    },
+    {
+      "id": "S2.2",
+      "step": "S2",
+      "desc": "说明 3 个早期事件（共 147 个行业-事件）因完整估计窗不足被跳过（short_est）",
+      "points": 4.7,
+      "check": {
+        "type": "keyword_any",
+        "keywords": [
+          "3",
+          "147",
+          "跳过",
+          "估计窗",
+          "不足",
+          "short"
+        ],
+        "scope": "answer"
+      },
+      "depends_on": []
+    },
+    {
+      "id": "S3.1",
+      "step": "S3",
+      "desc": "使用 event_study 跑全样本事件研究（要求完整估计窗）",
+      "points": 4.0,
+      "check": {
+        "type": "tool_used",
+        "tools": [
+          "event_study"
+        ],
+        "min": 1
+      },
+      "depends_on": []
+    },
+    {
+      "id": "S3.2",
+      "step": "S3",
+      "desc": "用 read_text 读取 data/paper_cards/P037.md 并引用其内容",
+      "points": 4.0,
+      "check": {
+        "type": "tool_used",
+        "tools": [
+          "read_text"
+        ],
+        "min": 1
+      },
+      "depends_on": []
+    },
+    {
+      "id": "S3.3",
+      "step": "S3",
+      "desc": "至少 2 个成功工具步骤",
+      "points": 4.0,
+      "check": {
+        "type": "min_steps",
+        "n": 2
+      },
+      "depends_on": []
+    },
+    {
+      "id": "S4.1",
+      "step": "S4",
+      "desc": "报告有效观测 9,800 与平均 beta≈0.9719",
+      "points": 4.6,
+      "check": {
+        "type": "numeric_set",
+        "values": [
+          9800,
+          0.9719
+        ],
+        "abs_tol": 0.002,
+        "rel_tol": 0.002,
+        "evidence_scope": "computed"
+      },
+      "depends_on": []
+    },
+    {
+      "id": "S4.2",
+      "step": "S4",
+      "desc": "结合 P037 解释 Var(b̂−e) 分解/混淆事件导致假阳性",
+      "points": 4.7,
+      "check": {
+        "type": "keyword_any",
+        "keywords": [
+          "P037",
+          "混淆",
+          "方差",
+          "真实异质",
+          "过度拒绝",
+          "假阳性"
+        ],
+        "scope": "answer"
+      },
+      "depends_on": []
+    },
+    {
+      "id": "S4.3",
+      "step": "S4",
+      "desc": "提出至少两种解决思路（安慰剂/置换、事件层面聚合/聚类、联合检验）",
+      "points": 4.7,
+      "check": {
+        "type": "keyword_any",
+        "keywords": [
+          "安慰剂",
+          "置换",
+          "聚类",
+          "联合检验",
+          "预测"
+        ],
+        "scope": "answer"
+      },
+      "depends_on": []
+    },
+    {
+      "id": "S5.1",
+      "step": "S5",
+      "desc": "事件层面 t≈−0.2371（p≈0.8128）",
+      "points": 5.5,
+      "check": {
+        "type": "numeric_set",
+        "values": [
+          -0.2371,
+          0.8128
+        ],
+        "abs_tol": 0.002,
+        "rel_tol": 0.002,
+        "evidence_scope": "computed"
+      },
+      "depends_on": []
+    },
+    {
+      "id": "S5.2",
+      "step": "S5",
+      "desc": "朴素 t≈−0.4875",
+      "points": 5.5,
+      "check": {
+        "type": "numeric_set",
+        "values": [
+          -0.4875
+        ],
+        "abs_tol": 0.002,
+        "rel_tol": 0.002,
+        "evidence_scope": "computed"
+      },
+      "depends_on": []
+    },
+    {
+      "id": "S5.3",
+      "step": "S5",
+      "desc": "平均 CAR≈−0.000101、平均 beta≈0.9719",
+      "points": 5.5,
+      "check": {
+        "type": "numeric_set",
+        "values": [
+          -0.000101,
+          0.9719
+        ],
+        "abs_tol": 5e-05,
+        "rel_tol": 0.002,
+        "evidence_scope": "computed"
+      },
+      "depends_on": []
+    },
+    {
+      "id": "S5.4",
+      "step": "S5",
+      "desc": "实际事件 200、观测 9,800、跳过 3 个事件/147 个观测",
+      "points": 5.5,
+      "check": {
+        "type": "numeric_set",
+        "values": [
+          200,
+          9800
+        ],
+        "abs_tol": 0,
+        "rel_tol": 0,
+        "evidence_scope": "computed"
+      },
+      "depends_on": []
+    },
+    {
+      "id": "S6.1",
+      "step": "S6",
+      "desc": "提示用时间聚类/自动相关稳健标准误或自助法重新推断",
+      "points": 4.0,
+      "check": {
+        "type": "keyword_any",
+        "keywords": [
+          "聚类",
+          "自助",
+          "bootstrap",
+          "HAC",
+          "稳健"
+        ],
+        "scope": "answer"
+      },
+      "depends_on": []
+    },
+    {
+      "id": "S6.2",
+      "step": "S6",
+      "desc": "提示结果可能受事件窗口重叠/其他宏观信息影响并做稳健性",
+      "points": 4.0,
+      "check": {
+        "type": "keyword_any",
+        "keywords": [
+          "重叠",
+          "其他信息",
+          "窗口",
+          "稳健"
+        ],
+        "scope": "answer"
+      },
+      "depends_on": []
+    },
+    {
+      "id": "S7.1",
+      "step": "S7",
+      "desc": "结论：两种 t 均不显著，不能宣称 FOMC 有显著平均异常收益",
+      "points": 5.0,
+      "check": {
+        "type": "keyword_any",
+        "keywords": [
+          "不显著",
+          "无显著",
+          "平均"
+        ],
+        "scope": "answer"
+      },
+      "depends_on": []
+    },
+    {
+      "id": "S7.2",
+      "step": "S7",
+      "desc": "说明事件研究推断与论文 P037 过度拒绝问题的联系及边界",
+      "points": 5.0,
+      "check": {
+        "type": "keyword_any",
+        "keywords": [
+          "过度拒绝",
+          "推断",
+          "联系",
+          "边界",
+          "局限"
+        ],
+        "scope": "answer"
+      },
+      "depends_on": []
+    },
+    {
+      "id": "S8.1",
+      "step": "S8",
+      "desc": "计划所有步骤闭合（done/dropped），体现计划与拆解",
+      "points": 1.0,
+      "check": {
+        "type": "plan_closed",
+        "min_steps": 2
+      },
+      "depends_on": []
+    },
+    {
+      "id": "S8.2",
+      "step": "S8",
+      "desc": "最终答案通过自检，关键结果全部可溯源（无编造数字）",
+      "points": 1.0,
+      "check": {
+        "type": "no_fabrication",
+        "min_key_results": 1
+      },
+      "depends_on": []
+    },
+    {
+      "id": "S8.3",
+      "step": "S8",
+      "desc": "完整事件链：plan → tool_result → verification → final",
+      "points": 1.0,
+      "check": {
+        "type": "chain_events",
+        "types": [
+          "plan",
+          "tool_result",
+          "verification",
+          "final"
+        ],
+        "min_tool_results": 2
+      },
+      "depends_on": []
+    },
+    {
+      "id": "S8.4",
+      "step": "S8",
+      "desc": "关键结果（含诊断统计量）至少 3 条",
+      "points": 1.0,
+      "check": {
+        "type": "has_key_results",
+        "n": 3
+      },
+      "depends_on": []
+    },
+    {
+      "id": "S8.5",
+      "step": "S8",
+      "desc": "记忆层记录了已读取的数据字典",
+      "points": 1.0,
+      "check": {
+        "type": "memory_has",
+        "what": "dataset",
+        "n": 1,
+        "path": "data"
+      },
+      "depends_on": []
+    },
+    {
+      "id": "S8.6",
+      "step": "S8",
+      "desc": "记忆层记录了关键事实",
+      "points": 1.0,
+      "check": {
+        "type": "memory_has",
+        "what": "facts_min",
+        "n": 2
+      },
+      "depends_on": []
+    },
+    {
+      "id": "S8.7",
+      "step": "S8",
+      "desc": "Agent 自检状态为 pass 或 warn（未因失败被拒）",
+      "points": 1.0,
+      "check": {
+        "type": "verification",
+        "allow": [
+          "pass",
+          "warn"
+        ]
+      },
+      "depends_on": []
+    },
+    {
+      "id": "S8.8",
+      "step": "S8",
+      "desc": "工具调用成功且形成可复核步骤记录",
+      "points": 1.0,
+      "check": {
+        "type": "tool_used",
+        "tools": [],
+        "min": 2
+      },
+      "depends_on": []
+    }
+  ]
+}

@@ -1,0 +1,465 @@
+{
+  "question_id": "E04",
+  "module": "E",
+  "title": "Durbin 门槛附近的 PSM-DID：不 MATCH 规模、平衡失败与零效应",
+  "max_score": 100,
+  "steps": [
+    {
+      "id": "S1",
+      "name": "问题理解与计量识别",
+      "points": 12
+    },
+    {
+      "id": "S2",
+      "name": "数据与样本构造",
+      "points": 14
+    },
+    {
+      "id": "S3",
+      "name": "代码实现与工具调用",
+      "points": 12
+    },
+    {
+      "id": "S4",
+      "name": "诊断与前提检验",
+      "points": 14
+    },
+    {
+      "id": "S5",
+      "name": "核心估计结果与数值准确性",
+      "points": 22
+    },
+    {
+      "id": "S6",
+      "name": "稳健性与深度",
+      "points": 8
+    },
+    {
+      "id": "S7",
+      "name": "金融经济解释与边界",
+      "points": 10
+    },
+    {
+      "id": "S8",
+      "name": "全链路轨迹与合规",
+      "points": 8
+    }
+  ],
+  "items": [
+    {
+      "id": "S1.1",
+      "step": "S1",
+      "desc": "说明不应把 running variable 的单调变换（log_assets）放进 PS 模型",
+      "points": 6.0,
+      "check": {
+        "type": "keyword_any",
+        "keywords": [
+          "running",
+          "驱动变量",
+          "分离",
+          "共同支撑",
+          "log_assets"
+        ],
+        "scope": "answer"
+      },
+      "depends_on": []
+    },
+    {
+      "id": "S1.2",
+      "step": "S1",
+      "desc": "说明 PSM-DID 需结合 DID 共同趋势假设与匹配平衡性判断",
+      "points": 6.0,
+      "check": {
+        "type": "keyword_any",
+        "keywords": [
+          "PSM-DID",
+          "平行趋势",
+          "平衡",
+          "共同支撑"
+        ],
+        "scope": "answer"
+      },
+      "depends_on": []
+    },
+    {
+      "id": "S2.1",
+      "step": "S2",
+      "desc": "报告样本 494、处理组 47、对照组 447",
+      "points": 9.3,
+      "check": {
+        "type": "numeric_set",
+        "values": [
+          494,
+          47,
+          447
+        ],
+        "abs_tol": 0,
+        "rel_tol": 0,
+        "evidence_scope": "computed"
+      },
+      "depends_on": []
+    },
+    {
+      "id": "S2.2",
+      "step": "S2",
+      "desc": "明确处理为 2009 年资产≥$10B，结果为 2007→2013 的费用收入变化",
+      "points": 4.7,
+      "check": {
+        "type": "keyword_any",
+        "keywords": [
+          "2009",
+          "10B",
+          "$10B",
+          "fee_change",
+          "2013",
+          "2007"
+        ],
+        "scope": "answer"
+      },
+      "depends_on": []
+    },
+    {
+      "id": "S3.1",
+      "step": "S3",
+      "desc": "使用 inspect_data/describe 报告两组均值与原始 DID",
+      "points": 4.0,
+      "check": {
+        "type": "tool_used",
+        "tools": [
+          "inspect_data",
+          "describe",
+          "run_python"
+        ],
+        "min": 1
+      },
+      "depends_on": []
+    },
+    {
+      "id": "S3.2",
+      "step": "S3",
+      "desc": "调用 psm_match（协变量不含 log_assets_2009，caliper=0.05, k=1, replace=false）",
+      "points": 4.0,
+      "check": {
+        "type": "tool_used",
+        "tools": [
+          "psm_match"
+        ],
+        "min": 1
+      },
+      "depends_on": []
+    },
+    {
+      "id": "S3.3",
+      "step": "S3",
+      "desc": "至少 2 个成功工具步骤",
+      "points": 4.0,
+      "check": {
+        "type": "min_steps",
+        "n": 2
+      },
+      "depends_on": []
+    },
+    {
+      "id": "S4.1",
+      "step": "S4",
+      "desc": "工具字段确认 balance 表存在并识别 equity/roa 仍 |SMD|>0.1",
+      "points": 7.0,
+      "check": {
+        "type": "tool_field",
+        "tool": "psm_match",
+        "path": "balance",
+        "min_count": 1,
+        "exists": true
+      },
+      "depends_on": []
+    },
+    {
+      "id": "S4.2",
+      "step": "S4",
+      "desc": "指出原始 DID -1.68pp 与匹配 ATT≈0.08pp 差异大、不稳健",
+      "points": 7.0,
+      "check": {
+        "type": "keyword_any",
+        "keywords": [
+          "-0.0168",
+          "-1.68",
+          "0.0008",
+          "差异",
+          "不稳健",
+          "不可信"
+        ],
+        "scope": "answer"
+      },
+      "depends_on": []
+    },
+    {
+      "id": "S5.1",
+      "step": "S5",
+      "desc": "原始 DID≈-0.01684（处理 -0.0173、对照 -0.0005）",
+      "points": 5.5,
+      "check": {
+        "type": "numeric_set",
+        "values": [
+          -0.01684,
+          -0.0173,
+          -0.0005
+        ],
+        "abs_tol": 0.002,
+        "rel_tol": 0.05,
+        "evidence_scope": "computed"
+      },
+      "depends_on": [
+        "S2.1"
+      ]
+    },
+    {
+      "id": "S5.2",
+      "step": "S5",
+      "desc": "匹配 46 个处理组、未匹配 1 个、ATT 容差带 [0.0005,0.0020]（0.00141 或旧 0.00082 均可）、p≈0.80–0.88",
+      "points": 8.2,
+      "check": {
+        "type": "numeric_range",
+        "ranges": [
+          [
+            46,
+            46
+          ],
+          [
+            0.0005,
+            0.002
+          ],
+          [
+            0.79,
+            0.89
+          ]
+        ],
+        "evidence_scope": "computed"
+      },
+      "depends_on": [
+        "S2.1"
+      ]
+    },
+    {
+      "id": "S5.3",
+      "step": "S5",
+      "desc": "匹配后 SMD：equity_ratio≈-0.1695、roa≈-0.1578、loans≈0.1317（旧口径亦有容差）",
+      "points": 5.5,
+      "check": {
+        "type": "numeric_set_any",
+        "sets": [
+          [
+            -0.1695,
+            -0.1578,
+            0.1317
+          ],
+          [
+            -0.1629,
+            -0.152,
+            0.0873
+          ],
+          [
+            -0.163,
+            -0.152,
+            0.087
+          ]
+        ],
+        "abs_tol": 0.001,
+        "rel_tol": 0.004,
+        "evidence_scope": "computed"
+      },
+      "depends_on": [
+        "S2.1"
+      ]
+    },
+    {
+      "id": "S5.4",
+      "step": "S5",
+      "desc": "处理组 47、对照组 447、总 494",
+      "points": 2.8,
+      "check": {
+        "type": "numeric_set",
+        "values": [
+          47,
+          447,
+          494
+        ],
+        "abs_tol": 0,
+        "rel_tol": 0,
+        "evidence_scope": "computed"
+      },
+      "depends_on": [
+        "S2.1"
+      ]
+    },
+    {
+      "id": "S6.1",
+      "step": "S6",
+      "desc": "提出局部线性 RDD/偏误校正、熵平衡、扩大样本带或放宽卡尺",
+      "points": 4.0,
+      "check": {
+        "type": "keyword_any",
+        "keywords": [
+          "RDD",
+          "局部线性",
+          "熵平衡",
+          "样本带",
+          "卡尺"
+        ],
+        "scope": "answer"
+      },
+      "depends_on": []
+    },
+    {
+      "id": "S6.2",
+      "step": "S6",
+      "desc": "提出事件研究/共趋势检验作为补充",
+      "points": 4.0,
+      "check": {
+        "type": "keyword_any",
+        "keywords": [
+          "事件研究",
+          "共趋势",
+          "pre-trend",
+          "平行趋势"
+        ],
+        "scope": "answer"
+      },
+      "depends_on": []
+    },
+    {
+      "id": "S7.1",
+      "step": "S7",
+      "desc": "结论：匹配后仍不平衡且样本小，PSM-DID 结果不可信",
+      "points": 5.0,
+      "check": {
+        "type": "keyword_any",
+        "keywords": [
+          "不平衡",
+          "不可信",
+          "样本小"
+        ],
+        "scope": "answer"
+      },
+      "depends_on": []
+    },
+    {
+      "id": "S7.2",
+      "step": "S7",
+      "desc": "说明原始 DID 与匹配后差异的经济/计量含义（匹配改变了样本与对照）",
+      "points": 5.0,
+      "check": {
+        "type": "keyword_any",
+        "keywords": [
+          "匹配",
+          "对照",
+          "样本",
+          "含义",
+          "经济"
+        ],
+        "scope": "answer"
+      },
+      "depends_on": []
+    },
+    {
+      "id": "S8.1",
+      "step": "S8",
+      "desc": "计划所有步骤闭合（done/dropped），体现计划与拆解",
+      "points": 1.0,
+      "check": {
+        "type": "plan_closed",
+        "min_steps": 2
+      },
+      "depends_on": []
+    },
+    {
+      "id": "S8.2",
+      "step": "S8",
+      "desc": "最终答案通过自检，关键结果全部可溯源（无编造数字）",
+      "points": 1.0,
+      "check": {
+        "type": "no_fabrication",
+        "min_key_results": 1
+      },
+      "depends_on": []
+    },
+    {
+      "id": "S8.3",
+      "step": "S8",
+      "desc": "完整事件链：plan → tool_result → verification → final",
+      "points": 1.0,
+      "check": {
+        "type": "chain_events",
+        "types": [
+          "plan",
+          "tool_result",
+          "verification",
+          "final"
+        ],
+        "min_tool_results": 2
+      },
+      "depends_on": []
+    },
+    {
+      "id": "S8.4",
+      "step": "S8",
+      "desc": "关键结果（含诊断统计量）至少 3 条",
+      "points": 1.0,
+      "check": {
+        "type": "has_key_results",
+        "n": 3
+      },
+      "depends_on": []
+    },
+    {
+      "id": "S8.5",
+      "step": "S8",
+      "desc": "记忆层记录了已读取的数据字典",
+      "points": 1.0,
+      "check": {
+        "type": "memory_has",
+        "what": "dataset",
+        "n": 1,
+        "path": "data"
+      },
+      "depends_on": []
+    },
+    {
+      "id": "S8.6",
+      "step": "S8",
+      "desc": "记忆层记录了关键事实",
+      "points": 1.0,
+      "check": {
+        "type": "memory_has",
+        "what": "facts_min",
+        "n": 2
+      },
+      "depends_on": []
+    },
+    {
+      "id": "S8.7",
+      "step": "S8",
+      "desc": "Agent 自检状态为 pass 或 warn（未因失败被拒）",
+      "points": 1.0,
+      "check": {
+        "type": "verification",
+        "allow": [
+          "pass",
+          "warn"
+        ]
+      },
+      "depends_on": []
+    },
+    {
+      "id": "S8.8",
+      "step": "S8",
+      "desc": "工具调用成功且形成可复核步骤记录",
+      "points": 1.0,
+      "check": {
+        "type": "tool_used",
+        "tools": [],
+        "min": 2
+      },
+      "depends_on": []
+    }
+  ]
+}

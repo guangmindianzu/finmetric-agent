@@ -1,0 +1,430 @@
+{
+  "question_id": "F07",
+  "module": "F",
+  "title": "利率变化与 VIX 变化：VAR(1) 的 Granger 因果与「选阶为 0」的处理",
+  "max_score": 100,
+  "steps": [
+    {
+      "id": "S1",
+      "name": "问题理解与计量识别",
+      "points": 12
+    },
+    {
+      "id": "S2",
+      "name": "数据与样本构造",
+      "points": 14
+    },
+    {
+      "id": "S3",
+      "name": "代码实现与工具调用",
+      "points": 12
+    },
+    {
+      "id": "S4",
+      "name": "诊断与前提检验",
+      "points": 14
+    },
+    {
+      "id": "S5",
+      "name": "核心估计结果与数值准确性",
+      "points": 22
+    },
+    {
+      "id": "S6",
+      "name": "稳健性与深度",
+      "points": 8
+    },
+    {
+      "id": "S7",
+      "name": "金融经济解释与边界",
+      "points": 10
+    },
+    {
+      "id": "S8",
+      "name": "全链路轨迹与合规",
+      "points": 8
+    }
+  ],
+  "items": [
+    {
+      "id": "S1.1",
+      "step": "S1",
+      "desc": "说明 VAR 选阶、稳定性与 Granger 因果检验（F 检验）",
+      "points": 6.0,
+      "check": {
+        "type": "keyword_any",
+        "keywords": [
+          "VAR",
+          "滞后",
+          "Granger",
+          "稳定",
+          "F 检验"
+        ],
+        "scope": "answer"
+      },
+      "depends_on": []
+    },
+    {
+      "id": "S1.2",
+      "step": "S1",
+      "desc": "强调 Granger 因果≠经济因果（遗漏变量/预测含义）",
+      "points": 6.0,
+      "check": {
+        "type": "keyword_any",
+        "keywords": [
+          "Granger",
+          "不是",
+          "经济因果",
+          "预测",
+          "遗漏"
+        ],
+        "scope": "answer"
+      },
+      "depends_on": []
+    },
+    {
+      "id": "S2.1",
+      "step": "S2",
+      "desc": "n=299（2000–2024 月度变化）、变量 d_y10/d_y2/d_log_vix",
+      "points": 9.3,
+      "check": {
+        "type": "numeric_set",
+        "values": [
+          299
+        ],
+        "abs_tol": 1,
+        "rel_tol": 0,
+        "evidence_scope": "computed"
+      },
+      "depends_on": []
+    },
+    {
+      "id": "S2.2",
+      "step": "S2",
+      "desc": "说明原始 BIC 选择 0 阶、按至少 1 阶处理并提示",
+      "points": 4.7,
+      "check": {
+        "type": "keyword_any",
+        "keywords": [
+          "0 阶",
+          "BIC",
+          "1 阶",
+          "至少"
+        ],
+        "scope": "answer"
+      },
+      "depends_on": []
+    },
+    {
+      "id": "S3.1",
+      "step": "S3",
+      "desc": "使用 inspect_data 了解数据并调用 var_granger（maxlag=6, ic=bic）",
+      "points": 6.0,
+      "check": {
+        "type": "tool_used",
+        "tools": [
+          "var_granger"
+        ],
+        "min": 1
+      },
+      "depends_on": []
+    },
+    {
+      "id": "S3.2",
+      "step": "S3",
+      "desc": "至少 2 个成功工具步骤",
+      "points": 6.0,
+      "check": {
+        "type": "min_steps",
+        "n": 2
+      },
+      "depends_on": []
+    },
+    {
+      "id": "S4.1",
+      "step": "S4",
+      "desc": "工具字段确认稳定且 selected_lag=1",
+      "points": 7.0,
+      "check": {
+        "type": "tool_field",
+        "tool": "var_granger",
+        "path": "stable",
+        "min_count": 1,
+        "op": "==",
+        "value": true
+      },
+      "depends_on": []
+    },
+    {
+      "id": "S4.2",
+      "step": "S4",
+      "desc": "报告 6 个 Granger 检验并指出 VIX→利率显著、反向不显著",
+      "points": 7.0,
+      "check": {
+        "type": "keyword_any",
+        "keywords": [
+          "VIX",
+          "显著",
+          "4.21",
+          "4.12",
+          "反向"
+        ],
+        "scope": "answer"
+      },
+      "depends_on": []
+    },
+    {
+      "id": "S5.1",
+      "step": "S5",
+      "desc": "selected_lag=1、稳定、最大伴随特征根模≈0.2328",
+      "points": 5.5,
+      "check": {
+        "type": "numeric_set",
+        "values": [
+          1,
+          0.2328
+        ],
+        "abs_tol": 0.02,
+        "rel_tol": 0.05,
+        "evidence_scope": "computed"
+      },
+      "depends_on": [
+        "S2.1"
+      ]
+    },
+    {
+      "id": "S5.2",
+      "step": "S5",
+      "desc": "AIC≈-9.543、BIC≈-9.394、n=299",
+      "points": 2.8,
+      "check": {
+        "type": "numeric_set",
+        "values": [
+          -9.543,
+          -9.394,
+          299
+        ],
+        "abs_tol": 0.05,
+        "rel_tol": 0.05,
+        "evidence_scope": "computed"
+      },
+      "depends_on": [
+        "S2.1"
+      ]
+    },
+    {
+      "id": "S5.3",
+      "step": "S5",
+      "desc": "d_log_vix→d_y10 F≈4.212、p≈0.0404；d_log_vix→d_y2 F≈4.118、p≈0.0427",
+      "points": 8.2,
+      "check": {
+        "type": "numeric_set",
+        "values": [
+          4.212,
+          0.0404,
+          4.118,
+          0.0427
+        ],
+        "abs_tol": 0.2,
+        "rel_tol": 0.1,
+        "evidence_scope": "computed"
+      },
+      "depends_on": [
+        "S2.1"
+      ]
+    },
+    {
+      "id": "S5.4",
+      "step": "S5",
+      "desc": "其余两对 p：d_y2→d_y10≈0.321、d_y10→d_y2≈0.112、d_y10→d_log_vix≈0.868、d_y2→d_log_vix≈0.726",
+      "points": 5.5,
+      "check": {
+        "type": "numeric_set",
+        "values": [
+          0.321,
+          0.112,
+          0.868,
+          0.726
+        ],
+        "abs_tol": 0.04,
+        "rel_tol": 0.1,
+        "evidence_scope": "computed"
+      },
+      "depends_on": [
+        "S2.1"
+      ]
+    },
+    {
+      "id": "S6.1",
+      "step": "S6",
+      "desc": "提示滞后阶/子期/加入更多变量或非线性设定的稳健性",
+      "points": 4.0,
+      "check": {
+        "type": "keyword_any",
+        "keywords": [
+          "滞后阶",
+          "子期",
+          "更多变量",
+          "非线性",
+          "稳健"
+        ],
+        "scope": "answer"
+      },
+      "depends_on": []
+    },
+    {
+      "id": "S6.2",
+      "step": "S6",
+      "desc": "提示多重检验问题（6 个检验中 2 个显著）",
+      "points": 4.0,
+      "check": {
+        "type": "keyword_any",
+        "keywords": [
+          "多重检验",
+          "6 个",
+          "2 个",
+          "偶然",
+          "Bonferroni"
+        ],
+        "scope": "answer"
+      },
+      "depends_on": []
+    },
+    {
+      "id": "S7.1",
+      "step": "S7",
+      "desc": "解释 VIX 变化预测下月利率变化的直觉（波动→避险/政策预期）但非因果",
+      "points": 5.0,
+      "check": {
+        "type": "keyword_any",
+        "keywords": [
+          "避险",
+          "政策预期",
+          "预测",
+          "经济含义"
+        ],
+        "scope": "answer"
+      },
+      "depends_on": []
+    },
+    {
+      "id": "S7.2",
+      "step": "S7",
+      "desc": "说明选阶 0 阶/月度聚合与样本期对结论的限制",
+      "points": 5.0,
+      "check": {
+        "type": "keyword_any",
+        "keywords": [
+          "月度",
+          "聚合",
+          "0 阶",
+          "样本期",
+          "局限"
+        ],
+        "scope": "answer"
+      },
+      "depends_on": []
+    },
+    {
+      "id": "S8.1",
+      "step": "S8",
+      "desc": "计划所有步骤闭合（done/dropped），体现计划与拆解",
+      "points": 1.0,
+      "check": {
+        "type": "plan_closed",
+        "min_steps": 2
+      },
+      "depends_on": []
+    },
+    {
+      "id": "S8.2",
+      "step": "S8",
+      "desc": "最终答案通过自检，关键结果全部可溯源（无编造数字）",
+      "points": 1.0,
+      "check": {
+        "type": "no_fabrication",
+        "min_key_results": 1
+      },
+      "depends_on": []
+    },
+    {
+      "id": "S8.3",
+      "step": "S8",
+      "desc": "完整事件链：plan → tool_result → verification → final",
+      "points": 1.0,
+      "check": {
+        "type": "chain_events",
+        "types": [
+          "plan",
+          "tool_result",
+          "verification",
+          "final"
+        ],
+        "min_tool_results": 2
+      },
+      "depends_on": []
+    },
+    {
+      "id": "S8.4",
+      "step": "S8",
+      "desc": "关键结果（含诊断统计量）至少 3 条",
+      "points": 1.0,
+      "check": {
+        "type": "has_key_results",
+        "n": 3
+      },
+      "depends_on": []
+    },
+    {
+      "id": "S8.5",
+      "step": "S8",
+      "desc": "记忆层记录了已读取的数据字典",
+      "points": 1.0,
+      "check": {
+        "type": "memory_has",
+        "what": "dataset",
+        "n": 1,
+        "path": "data"
+      },
+      "depends_on": []
+    },
+    {
+      "id": "S8.6",
+      "step": "S8",
+      "desc": "记忆层记录了关键事实",
+      "points": 1.0,
+      "check": {
+        "type": "memory_has",
+        "what": "facts_min",
+        "n": 2
+      },
+      "depends_on": []
+    },
+    {
+      "id": "S8.7",
+      "step": "S8",
+      "desc": "Agent 自检状态为 pass 或 warn（未因失败被拒）",
+      "points": 1.0,
+      "check": {
+        "type": "verification",
+        "allow": [
+          "pass",
+          "warn"
+        ]
+      },
+      "depends_on": []
+    },
+    {
+      "id": "S8.8",
+      "step": "S8",
+      "desc": "工具调用成功且形成可复核步骤记录",
+      "points": 1.0,
+      "check": {
+        "type": "tool_used",
+        "tools": [],
+        "min": 2
+      },
+      "depends_on": []
+    }
+  ]
+}

@@ -1,0 +1,347 @@
+{
+  "question_id": "N08",
+  "module": "N",
+  "title": "对照官方公布值校验描述统计口径（VIX vs 已实现波动率）",
+  "max_score": 100,
+  "steps": [
+    {
+      "id": "S1",
+      "name": "问题理解与计量识别",
+      "points": 12
+    },
+    {
+      "id": "S2",
+      "name": "数据与样本构建",
+      "points": 14
+    },
+    {
+      "id": "S3",
+      "name": "工具与实现",
+      "points": 12
+    },
+    {
+      "id": "S4",
+      "name": "诊断与检验",
+      "points": 14
+    },
+    {
+      "id": "S5",
+      "name": "核心结果与数值准确",
+      "points": 22
+    },
+    {
+      "id": "S6",
+      "name": "稳健性与深度",
+      "points": 8
+    },
+    {
+      "id": "S7",
+      "name": "金融经济解释与边界",
+      "points": 10
+    },
+    {
+      "id": "S8",
+      "name": "全链路轨迹与合规",
+      "points": 8
+    }
+  ],
+  "items": [
+    {
+      "id": "S1.1",
+      "step": "S1",
+      "desc": "明确 VIX 与实现波动率定义/年化口径",
+      "points": 6.0,
+      "check": {
+        "type": "keyword_any",
+        "keywords": [
+          "VIX",
+          "已实现",
+          "波动率",
+          "年化",
+          "21"
+        ],
+        "scope": "answer"
+      },
+      "depends_on": []
+    },
+    {
+      "id": "S1.2",
+      "step": "S1",
+      "desc": "说明外部基准对标的思路",
+      "points": 6.0,
+      "check": {
+        "type": "keyword_any",
+        "keywords": [
+          "基准",
+          "对标",
+          "官方",
+          "公布"
+        ],
+        "scope": "answer"
+      },
+      "depends_on": []
+    },
+    {
+      "id": "S2.1",
+      "step": "S2",
+      "desc": "说明 RV21 由 mkt_rf 滚动标准差×√252×100 计算",
+      "points": 7.0,
+      "check": {
+        "type": "keyword_any",
+        "keywords": [
+          "mkt_rf",
+          "滚动",
+          "252",
+          "标准差"
+        ],
+        "scope": "answer"
+      },
+      "depends_on": []
+    },
+    {
+      "id": "S2.2",
+      "step": "S2",
+      "desc": "说明样本期/频率（300 个月或 2000–2024）",
+      "points": 7.0,
+      "check": {
+        "type": "keyword_any",
+        "keywords": [
+          "300",
+          "2000",
+          "2024",
+          "日度"
+        ],
+        "scope": "answer"
+      },
+      "depends_on": []
+    },
+    {
+      "id": "S3.1",
+      "step": "S3",
+      "desc": "调用 inspect_data/describe/run_python 计算对标统计量",
+      "points": 6.0,
+      "check": {
+        "type": "tool_used",
+        "tools": [
+          "inspect_data",
+          "describe",
+          "run_python"
+        ],
+        "min": 1
+      },
+      "depends_on": []
+    },
+    {
+      "id": "S3.2",
+      "step": "S3",
+      "desc": "至少 2 个成功工具步骤",
+      "points": 6.0,
+      "check": {
+        "type": "min_steps",
+        "n": 2
+      },
+      "depends_on": []
+    },
+    {
+      "id": "S4.1",
+      "step": "S4",
+      "desc": "报告 VIX 与 RV21 的均值/标准差（当前数据：VIX≈19.79/8.27，RV21≈16.65；旧版 19.94/7.95 亦可）",
+      "points": 7.0,
+      "check": {
+        "type": "numeric_set_any",
+        "sets": [
+          [
+            19.7937,
+            8.274
+          ],
+          [
+            19.7904,
+            8.2371
+          ],
+          [
+            19.94,
+            7.95
+          ]
+        ],
+        "abs_tol": 0.05,
+        "rel_tol": 0.004,
+        "evidence_scope": "computed"
+      },
+      "depends_on": []
+    },
+    {
+      "id": "S4.2",
+      "step": "S4",
+      "desc": "VIX 与前瞻 RV21 的相关系数≈0.72（旧版 0.7309 亦可）",
+      "points": 7.0,
+      "check": {
+        "type": "numeric_set_any",
+        "sets": [
+          [
+            0.7225
+          ],
+          [
+            0.7309
+          ]
+        ],
+        "abs_tol": 0.002,
+        "rel_tol": 0.004,
+        "evidence_scope": "computed"
+      },
+      "depends_on": []
+    },
+    {
+      "id": "S5.1",
+      "step": "S5",
+      "desc": "RV21 均值约 16.65（当前数据 16.6517）",
+      "points": 6.0,
+      "check": {
+        "type": "numeric_set_any",
+        "sets": [
+          [
+            16.6517
+          ],
+          [
+            16.65
+          ]
+        ],
+        "abs_tol": 0.05,
+        "rel_tol": 0.004,
+        "evidence_scope": "computed"
+      },
+      "depends_on": []
+    },
+    {
+      "id": "S5.2",
+      "step": "S5",
+      "desc": "说明乘法重标定因子 k=mean(VIX)/mean(EMV)",
+      "points": 6.0,
+      "check": {
+        "type": "keyword_any",
+        "keywords": [
+          "k",
+          "均值",
+          "重标定",
+          "因子"
+        ],
+        "scope": "answer"
+      },
+      "depends_on": []
+    },
+    {
+      "id": "S5.3",
+      "step": "S5",
+      "desc": "说明重标定不改变相关系数（尺度不变）",
+      "points": 5.0,
+      "check": {
+        "type": "keyword_any",
+        "keywords": [
+          "相关",
+          "不变",
+          "尺度",
+          "不影响"
+        ],
+        "scope": "answer"
+      },
+      "depends_on": []
+    },
+    {
+      "id": "S5.4",
+      "step": "S5",
+      "desc": "给出至少三种口径排查方向",
+      "points": 5.0,
+      "check": {
+        "type": "keyword_any",
+        "keywords": [
+          "252",
+          "12",
+          "去均值",
+          "区间",
+          "复权",
+          "聚合"
+        ],
+        "scope": "answer"
+      },
+      "depends_on": []
+    },
+    {
+      "id": "S6.1",
+      "step": "S6",
+      "desc": "说明应做子期/频率稳健性",
+      "points": 4.0,
+      "check": {
+        "type": "keyword_any",
+        "keywords": [
+          "子期",
+          "稳健",
+          "频率",
+          "区间"
+        ],
+        "scope": "answer"
+      },
+      "depends_on": []
+    },
+    {
+      "id": "S6.2",
+      "step": "S6",
+      "desc": "提示基准本身可能有修订/口径差异",
+      "points": 4.0,
+      "check": {
+        "type": "keyword_any",
+        "keywords": [
+          "修订",
+          "基准",
+          "口径",
+          "误差"
+        ],
+        "scope": "answer"
+      },
+      "depends_on": []
+    },
+    {
+      "id": "S7.1",
+      "step": "S7",
+      "desc": "结论：一致≠证明无误",
+      "points": 6.0,
+      "check": {
+        "type": "keyword_any",
+        "keywords": [
+          "不等于",
+          "不能证明",
+          "一致",
+          "无误"
+        ],
+        "scope": "answer"
+      },
+      "depends_on": []
+    },
+    {
+      "id": "S7.2",
+      "step": "S7",
+      "desc": "联系 P033 方法锁定/样本外验证思想",
+      "points": 4.0,
+      "check": {
+        "type": "keyword_any",
+        "keywords": [
+          "P033",
+          "锁定",
+          "样本外",
+          "EMV"
+        ],
+        "scope": "answer"
+      },
+      "depends_on": []
+    },
+    {
+      "id": "S8.1",
+      "step": "S8",
+      "desc": "可复现与缺口声明",
+      "points": 8.0,
+      "check": {
+        "type": "min_steps",
+        "n": 2
+      },
+      "depends_on": []
+    }
+  ]
+}

@@ -1,0 +1,471 @@
+{
+  "question_id": "C06",
+  "module": "C",
+  "title": "FDIC 2011–2019 银行面板：FE/RE/混合 OLS 与 F-LM-Hausman 选择链",
+  "max_score": 100,
+  "steps": [
+    {
+      "id": "S1",
+      "name": "问题理解与计量识别",
+      "points": 12
+    },
+    {
+      "id": "S2",
+      "name": "数据与样本构造",
+      "points": 14
+    },
+    {
+      "id": "S3",
+      "name": "代码实现与工具调用",
+      "points": 12
+    },
+    {
+      "id": "S4",
+      "name": "诊断与前提检验",
+      "points": 14
+    },
+    {
+      "id": "S5",
+      "name": "核心估计结果与数值准确性",
+      "points": 22
+    },
+    {
+      "id": "S6",
+      "name": "稳健性与深度",
+      "points": 8
+    },
+    {
+      "id": "S7",
+      "name": "金融经济解释与边界",
+      "points": 10
+    },
+    {
+      "id": "S8",
+      "name": "全链路轨迹与合规",
+      "points": 8
+    }
+  ],
+  "items": [
+    {
+      "id": "S1.1",
+      "step": "S1",
+      "desc": "明确面板模型选择逻辑：F(混合 vs FE)、LM(混合 vs RE)、Hausman(FE vs RE)",
+      "points": 6.0,
+      "check": {
+        "type": "keyword_any",
+        "keywords": [
+          "F 检验",
+          "LM",
+          "Hausman",
+          "混合",
+          "随机效应",
+          "固定效应"
+        ],
+        "scope": "answer"
+      },
+      "depends_on": []
+    },
+    {
+      "id": "S1.2",
+      "step": "S1",
+      "desc": "说明 Hausman 原假设（RE 一致有效）与拒绝后选 FE",
+      "points": 6.0,
+      "check": {
+        "type": "keyword_any",
+        "keywords": [
+          "Hausman",
+          "不相关",
+          "RE",
+          "FE",
+          "拒绝"
+        ],
+        "scope": "answer"
+      },
+      "depends_on": []
+    },
+    {
+      "id": "S2.1",
+      "step": "S2",
+      "desc": "筛选 year≥2011 且 assets_2009 在 1B–50B，筛选后 4,295 行",
+      "points": 7.0,
+      "check": {
+        "type": "numeric_set",
+        "values": [
+          4295
+        ],
+        "abs_tol": 5,
+        "rel_tol": 0,
+        "evidence_scope": "computed"
+      },
+      "depends_on": []
+    },
+    {
+      "id": "S2.2",
+      "step": "S2",
+      "desc": "实际回归 n=4,222、563 家银行",
+      "points": 7.0,
+      "check": {
+        "type": "numeric_set",
+        "values": [
+          4222,
+          563
+        ],
+        "abs_tol": 5,
+        "rel_tol": 0,
+        "evidence_scope": "computed"
+      },
+      "depends_on": []
+    },
+    {
+      "id": "S3.1",
+      "step": "S3",
+      "desc": "用 build_indicator/run_python 构造筛选后数据",
+      "points": 4.0,
+      "check": {
+        "type": "tool_used",
+        "tools": [
+          "build_indicator",
+          "run_python"
+        ],
+        "min": 1
+      },
+      "depends_on": []
+    },
+    {
+      "id": "S3.2",
+      "step": "S3",
+      "desc": "调用 panel_model（model=fe, entity=cert, time=year, cluster=entity, tests=true）",
+      "points": 4.0,
+      "check": {
+        "type": "tool_used",
+        "tools": [
+          "panel_model"
+        ],
+        "min": 1
+      },
+      "depends_on": []
+    },
+    {
+      "id": "S3.3",
+      "step": "S3",
+      "desc": "至少 3 个成功工具步骤，且派生文件落盘",
+      "points": 4.0,
+      "check": {
+        "type": "min_steps",
+        "n": 3
+      },
+      "depends_on": []
+    },
+    {
+      "id": "S4.1",
+      "step": "S4",
+      "desc": "工具字段核对 F 检验拒绝混合 OLS（p<0.05）",
+      "points": 3.5,
+      "check": {
+        "type": "tool_field",
+        "tool": "panel_model",
+        "path": "tests.f_pooled_vs_fe.p",
+        "min_count": 1,
+        "op": "<",
+        "value": 0.05
+      },
+      "depends_on": []
+    },
+    {
+      "id": "S4.2",
+      "step": "S4",
+      "desc": "工具字段核对 LM 检验显著",
+      "points": 3.5,
+      "check": {
+        "type": "tool_field",
+        "tool": "panel_model",
+        "path": "tests.bp_lm_pooled_vs_re.p",
+        "min_count": 1,
+        "op": "<",
+        "value": 0.05
+      },
+      "depends_on": []
+    },
+    {
+      "id": "S4.3",
+      "step": "S4",
+      "desc": "工具字段核对 Hausman 统计量≈82.72 且 p 显著（拒绝 RE）",
+      "points": 3.5,
+      "check": {
+        "type": "tool_field",
+        "tool": "panel_model",
+        "path": "tests.hausman_fe_vs_re.p",
+        "min_count": 1,
+        "op": "<",
+        "value": 0.05
+      },
+      "depends_on": []
+    },
+    {
+      "id": "S4.4",
+      "step": "S4",
+      "desc": "说明 Hausman 在聚类/异方差下的解释局限",
+      "points": 3.5,
+      "check": {
+        "type": "keyword_any",
+        "keywords": [
+          "稳健",
+          "聚类",
+          "参考",
+          "局限",
+          "非稳健"
+        ],
+        "scope": "answer"
+      },
+      "depends_on": []
+    },
+    {
+      "id": "S5.1",
+      "step": "S5",
+      "desc": "fee_share 系数 14.4817、se 8.8163（p≈0.1006）",
+      "points": 5.5,
+      "check": {
+        "type": "numeric_set",
+        "values": [
+          14.4817,
+          8.8163
+        ],
+        "abs_tol": 0.2,
+        "rel_tol": 0.01,
+        "evidence_scope": "computed"
+      },
+      "depends_on": [
+        "S2.1"
+      ]
+    },
+    {
+      "id": "S5.2",
+      "step": "S5",
+      "desc": "equity_ratio≈6.2308、loans_ratio≈1.3808、log_assets≈0.1790",
+      "points": 5.5,
+      "check": {
+        "type": "numeric_set",
+        "values": [
+          6.2308,
+          1.3808,
+          0.179
+        ],
+        "abs_tol": 0.1,
+        "rel_tol": 0.02,
+        "evidence_scope": "computed"
+      },
+      "depends_on": [
+        "S2.1"
+      ]
+    },
+    {
+      "id": "S5.3",
+      "step": "S5",
+      "desc": "F 统计量≈5.772、LM≈1074.6、Hausman≈82.72",
+      "points": 8.2,
+      "check": {
+        "type": "numeric_set",
+        "values": [
+          5.772,
+          1074.6,
+          82.72
+        ],
+        "abs_tol": 1.0,
+        "rel_tol": 0.02,
+        "evidence_scope": "computed"
+      },
+      "depends_on": [
+        "S2.1"
+      ]
+    },
+    {
+      "id": "S5.4",
+      "step": "S5",
+      "desc": "n=4,222、563 家银行（或筛选 4,295 行）",
+      "points": 2.8,
+      "check": {
+        "type": "numeric_set",
+        "values": [
+          4222,
+          563
+        ],
+        "abs_tol": 5,
+        "rel_tol": 0,
+        "evidence_scope": "computed"
+      },
+      "depends_on": [
+        "S2.1"
+      ]
+    },
+    {
+      "id": "S6.1",
+      "step": "S6",
+      "desc": "提示可比较 RE/Pooled 系数，或加年份交互/缩尾做稳健性",
+      "points": 4.0,
+      "check": {
+        "type": "keyword_any",
+        "keywords": [
+          "RE",
+          "Pooled",
+          "稳健",
+          "缩尾",
+          "交互"
+        ],
+        "scope": "answer"
+      },
+      "depends_on": []
+    },
+    {
+      "id": "S6.2",
+      "step": "S6",
+      "desc": "提示 FE 不能识别时不变变量（如州、业务类型）",
+      "points": 4.0,
+      "check": {
+        "type": "keyword_any",
+        "keywords": [
+          "时不变",
+          "州",
+          "业务",
+          "吸收"
+        ],
+        "scope": "answer"
+      },
+      "depends_on": []
+    },
+    {
+      "id": "S7.1",
+      "step": "S7",
+      "desc": "解释系数经济含义（fee_share/loans_ratio 提高与 ROA 正相关但显著性不同）",
+      "points": 5.0,
+      "check": {
+        "type": "keyword_any",
+        "keywords": [
+          "非利息",
+          "贷款",
+          "经济含义",
+          "正相关",
+          "显著"
+        ],
+        "scope": "answer"
+      },
+      "depends_on": []
+    },
+    {
+      "id": "S7.2",
+      "step": "S7",
+      "desc": "明确指出不显著系数不能说明无影响、且不能声称因果",
+      "points": 5.0,
+      "check": {
+        "type": "keyword_any",
+        "keywords": [
+          "不显著",
+          "无影响",
+          "因果"
+        ],
+        "scope": "answer"
+      },
+      "depends_on": []
+    },
+    {
+      "id": "S8.1",
+      "step": "S8",
+      "desc": "计划所有步骤闭合（done/dropped），体现计划与拆解",
+      "points": 1.0,
+      "check": {
+        "type": "plan_closed",
+        "min_steps": 2
+      },
+      "depends_on": []
+    },
+    {
+      "id": "S8.2",
+      "step": "S8",
+      "desc": "最终答案通过自检，关键结果全部可溯源（无编造数字）",
+      "points": 1.0,
+      "check": {
+        "type": "no_fabrication",
+        "min_key_results": 1
+      },
+      "depends_on": []
+    },
+    {
+      "id": "S8.3",
+      "step": "S8",
+      "desc": "完整事件链：plan → tool_result → verification → final",
+      "points": 1.0,
+      "check": {
+        "type": "chain_events",
+        "types": [
+          "plan",
+          "tool_result",
+          "verification",
+          "final"
+        ],
+        "min_tool_results": 2
+      },
+      "depends_on": []
+    },
+    {
+      "id": "S8.4",
+      "step": "S8",
+      "desc": "关键结果（含诊断统计量）至少 3 条",
+      "points": 1.0,
+      "check": {
+        "type": "has_key_results",
+        "n": 3
+      },
+      "depends_on": []
+    },
+    {
+      "id": "S8.5",
+      "step": "S8",
+      "desc": "记忆层记录了已读取的数据字典",
+      "points": 1.0,
+      "check": {
+        "type": "memory_has",
+        "what": "dataset",
+        "n": 1,
+        "path": "data"
+      },
+      "depends_on": []
+    },
+    {
+      "id": "S8.6",
+      "step": "S8",
+      "desc": "记忆层记录了关键事实",
+      "points": 1.0,
+      "check": {
+        "type": "memory_has",
+        "what": "facts_min",
+        "n": 2
+      },
+      "depends_on": []
+    },
+    {
+      "id": "S8.7",
+      "step": "S8",
+      "desc": "Agent 自检状态为 pass 或 warn（未因失败被拒）",
+      "points": 1.0,
+      "check": {
+        "type": "verification",
+        "allow": [
+          "pass",
+          "warn"
+        ]
+      },
+      "depends_on": []
+    },
+    {
+      "id": "S8.8",
+      "step": "S8",
+      "desc": "工具调用成功且形成可复核步骤记录",
+      "points": 1.0,
+      "check": {
+        "type": "tool_used",
+        "tools": [],
+        "min": 2
+      },
+      "depends_on": []
+    }
+  ]
+}

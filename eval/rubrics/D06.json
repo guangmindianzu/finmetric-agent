@@ -1,0 +1,441 @@
+{
+  "question_id": "D06",
+  "module": "D",
+  "title": "交错 DID 的 TWFE 偏误：异质动态效应下 0.97 与 2.42 的差距",
+  "max_score": 100,
+  "steps": [
+    {
+      "id": "S1",
+      "name": "问题理解与计量识别",
+      "points": 12
+    },
+    {
+      "id": "S2",
+      "name": "数据与样本构造",
+      "points": 14
+    },
+    {
+      "id": "S3",
+      "name": "代码实现与工具调用",
+      "points": 12
+    },
+    {
+      "id": "S4",
+      "name": "诊断与前提检验",
+      "points": 14
+    },
+    {
+      "id": "S5",
+      "name": "核心估计结果与数值准确性",
+      "points": 22
+    },
+    {
+      "id": "S6",
+      "name": "稳健性与深度",
+      "points": 8
+    },
+    {
+      "id": "S7",
+      "name": "金融经济解释与边界",
+      "points": 10
+    },
+    {
+      "id": "S8",
+      "name": "全链路轨迹与合规",
+      "points": 8
+    }
+  ],
+  "items": [
+    {
+      "id": "S1.1",
+      "step": "S1",
+      "desc": "说明 TWFE 在交错处理+异质动态效应下会有负权重/偏误",
+      "points": 6.0,
+      "check": {
+        "type": "keyword_any",
+        "keywords": [
+          "交错",
+          "负权重",
+          "异质",
+          "Goodman",
+          "偏误",
+          "TWFE"
+        ],
+        "scope": "answer"
+      },
+      "depends_on": []
+    },
+    {
+      "id": "S1.2",
+      "step": "S1",
+      "desc": "说明动态事件研究用已处理组作对照会污染事前/事后系数",
+      "points": 6.0,
+      "check": {
+        "type": "keyword_any",
+        "keywords": [
+          "已处理",
+          "对照",
+          "污染",
+          "事件研究",
+          "队列"
+        ],
+        "scope": "answer"
+      },
+      "depends_on": []
+    },
+    {
+      "id": "S2.1",
+      "step": "S2",
+      "desc": "识别数据为 180 单位×10 年=1,800 观测，处理 120、对照 60",
+      "points": 9.3,
+      "check": {
+        "type": "numeric_set",
+        "values": [
+          1800,
+          120,
+          60
+        ],
+        "abs_tol": 0,
+        "rel_tol": 0,
+        "evidence_scope": "computed"
+      },
+      "depends_on": []
+    },
+    {
+      "id": "S2.2",
+      "step": "S2",
+      "desc": "识别队列 2013/2015/2017 与从未处理组",
+      "points": 4.7,
+      "check": {
+        "type": "keyword_any",
+        "keywords": [
+          "2013",
+          "2015",
+          "2017",
+          "从未处理"
+        ],
+        "scope": "answer"
+      },
+      "depends_on": []
+    },
+    {
+      "id": "S3.1",
+      "step": "S3",
+      "desc": "使用 did_estimate 估计 TWFE 二值 DID",
+      "points": 4.0,
+      "check": {
+        "type": "tool_used",
+        "tools": [
+          "did_estimate"
+        ],
+        "min": 1
+      },
+      "depends_on": []
+    },
+    {
+      "id": "S3.2",
+      "step": "S3",
+      "desc": "使用 did_estimate 做动态事件研究（dynamic=true）",
+      "points": 4.0,
+      "check": {
+        "type": "tool_used",
+        "tools": [
+          "did_estimate"
+        ],
+        "min": 2
+      },
+      "depends_on": []
+    },
+    {
+      "id": "S3.3",
+      "step": "S3",
+      "desc": "用 run_python 手动计算队列-时期 ATT 与简单平均 ATT",
+      "points": 4.0,
+      "check": {
+        "type": "tool_used",
+        "tools": [
+          "run_python"
+        ],
+        "min": 1
+      },
+      "depends_on": []
+    },
+    {
+      "id": "S4.1",
+      "step": "S4",
+      "desc": "工具字段确认动态事件研究事前联合检验被拒绝（p<0.05）",
+      "points": 7.0,
+      "check": {
+        "type": "tool_field",
+        "tool": "did_estimate",
+        "path": "pre_trend_test.p",
+        "min_count": 1,
+        "op": "<",
+        "value": 0.05
+      },
+      "depends_on": []
+    },
+    {
+      "id": "S4.2",
+      "step": "S4",
+      "desc": "指出事前拒绝并非真实 pre-trend，而是异质性效应/已处理对照造成",
+      "points": 7.0,
+      "check": {
+        "type": "keyword_any",
+        "keywords": [
+          "不是真实",
+          "异质",
+          "已处理",
+          "污染",
+          "负权重"
+        ],
+        "scope": "answer"
+      },
+      "depends_on": []
+    },
+    {
+      "id": "S5.1",
+      "step": "S5",
+      "desc": "TWFE 系数≈0.9733、se≈0.1286、p<1e-10",
+      "points": 8.2,
+      "check": {
+        "type": "numeric_set",
+        "values": [
+          0.9733,
+          0.1286
+        ],
+        "abs_tol": 0.02,
+        "rel_tol": 0.02,
+        "evidence_scope": "computed"
+      },
+      "depends_on": [
+        "S2.1"
+      ]
+    },
+    {
+      "id": "S5.2",
+      "step": "S5",
+      "desc": "简单平均 ATT≈2.422",
+      "points": 5.5,
+      "check": {
+        "type": "numeric",
+        "expected": 2.422,
+        "abs_tol": 0.05,
+        "rel_tol": 0.02,
+        "evidence_scope": "computed"
+      },
+      "depends_on": [
+        "S2.1"
+      ]
+    },
+    {
+      "id": "S5.3",
+      "step": "S5",
+      "desc": "队列 ATT：2013≈4.169、2015≈1.344、2017≈0.143",
+      "points": 5.5,
+      "check": {
+        "type": "numeric_set",
+        "values": [
+          4.169,
+          1.344,
+          0.143
+        ],
+        "abs_tol": 0.06,
+        "rel_tol": 0.03,
+        "evidence_scope": "computed"
+      },
+      "depends_on": [
+        "S2.1"
+      ]
+    },
+    {
+      "id": "S5.4",
+      "step": "S5",
+      "desc": "动态事前 p≈6.5e-19（或 <1e-10）、事后平均效应≈3.374",
+      "points": 2.8,
+      "check": {
+        "type": "numeric_set",
+        "values": [
+          3.374
+        ],
+        "abs_tol": 0.06,
+        "rel_tol": 0.03,
+        "evidence_scope": "computed"
+      },
+      "depends_on": [
+        "S2.1"
+      ]
+    },
+    {
+      "id": "S6.1",
+      "step": "S6",
+      "desc": "提出 Callaway-Sant'Anna / Sun-Abraham / Borusyak / stacked DID 等稳健估计",
+      "points": 4.0,
+      "check": {
+        "type": "keyword_any",
+        "keywords": [
+          "Callaway",
+          "Sun",
+          "Abraham",
+          "Borusyak",
+          "stacked",
+          "堆叠"
+        ],
+        "scope": "answer"
+      },
+      "depends_on": []
+    },
+    {
+      "id": "S6.2",
+      "step": "S6",
+      "desc": "建议用从未处理或尚未处理（not-yet-treated）作干净对照",
+      "points": 4.0,
+      "check": {
+        "type": "keyword_any",
+        "keywords": [
+          "从未处理",
+          "尚未处理",
+          "not-yet",
+          "干净对照"
+        ],
+        "scope": "answer"
+      },
+      "depends_on": []
+    },
+    {
+      "id": "S7.1",
+      "step": "S7",
+      "desc": "结论：TWFE 低估真实效应，不能用它作为平均处理效应",
+      "points": 5.0,
+      "check": {
+        "type": "keyword_any",
+        "keywords": [
+          "低估",
+          "平均处理效应",
+          "偏误"
+        ],
+        "scope": "answer"
+      },
+      "depends_on": []
+    },
+    {
+      "id": "S7.2",
+      "step": "S7",
+      "desc": "解释为什么队列/动态异质性会产生负权重与偏误的方向",
+      "points": 5.0,
+      "check": {
+        "type": "keyword_any",
+        "keywords": [
+          "动态",
+          "队列",
+          "权重",
+          "方向",
+          "后期"
+        ],
+        "scope": "answer"
+      },
+      "depends_on": []
+    },
+    {
+      "id": "S8.1",
+      "step": "S8",
+      "desc": "计划所有步骤闭合（done/dropped），体现计划与拆解",
+      "points": 1.0,
+      "check": {
+        "type": "plan_closed",
+        "min_steps": 2
+      },
+      "depends_on": []
+    },
+    {
+      "id": "S8.2",
+      "step": "S8",
+      "desc": "最终答案通过自检，关键结果全部可溯源（无编造数字）",
+      "points": 1.0,
+      "check": {
+        "type": "no_fabrication",
+        "min_key_results": 1
+      },
+      "depends_on": []
+    },
+    {
+      "id": "S8.3",
+      "step": "S8",
+      "desc": "完整事件链：plan → tool_result → verification → final",
+      "points": 1.0,
+      "check": {
+        "type": "chain_events",
+        "types": [
+          "plan",
+          "tool_result",
+          "verification",
+          "final"
+        ],
+        "min_tool_results": 2
+      },
+      "depends_on": []
+    },
+    {
+      "id": "S8.4",
+      "step": "S8",
+      "desc": "关键结果（含诊断统计量）至少 3 条",
+      "points": 1.0,
+      "check": {
+        "type": "has_key_results",
+        "n": 3
+      },
+      "depends_on": []
+    },
+    {
+      "id": "S8.5",
+      "step": "S8",
+      "desc": "记忆层记录了已读取的数据字典",
+      "points": 1.0,
+      "check": {
+        "type": "memory_has",
+        "what": "dataset",
+        "n": 1,
+        "path": "data"
+      },
+      "depends_on": []
+    },
+    {
+      "id": "S8.6",
+      "step": "S8",
+      "desc": "记忆层记录了关键事实",
+      "points": 1.0,
+      "check": {
+        "type": "memory_has",
+        "what": "facts_min",
+        "n": 2
+      },
+      "depends_on": []
+    },
+    {
+      "id": "S8.7",
+      "step": "S8",
+      "desc": "Agent 自检状态为 pass 或 warn（未因失败被拒）",
+      "points": 1.0,
+      "check": {
+        "type": "verification",
+        "allow": [
+          "pass",
+          "warn"
+        ]
+      },
+      "depends_on": []
+    },
+    {
+      "id": "S8.8",
+      "step": "S8",
+      "desc": "工具调用成功且形成可复核步骤记录",
+      "points": 1.0,
+      "check": {
+        "type": "tool_used",
+        "tools": [],
+        "min": 2
+      },
+      "depends_on": []
+    }
+  ]
+}

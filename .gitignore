@@ -1,0 +1,11 @@
+__pycache__/
+*.pyc
+.venv/
+venv/
+config.json
+*.log
+*.err
+runs/
+!runs/example_*/
+.DS_Store
+.ipynb_checkpoints/
