@@ -1,0 +1,111 @@
+{
+  "step": 1,
+  "tool": "inspect_data",
+  "args": {
+    "path": "demo/did_demo.csv"
+  },
+  "result": {
+    "ok": true,
+    "data": {
+      "path": "demo/did_demo.csv",
+      "sheet": null,
+      "shape": [
+        8,
+        4
+      ],
+      "columns": [
+        {
+          "name": "firm",
+          "dtype": "str",
+          "kind": "categorical",
+          "non_null": 8,
+          "missing": 0,
+          "missing_rate": 0.0,
+          "nunique": 4,
+          "sample_values": [
+            "C1",
+            "C2",
+            "T1"
+          ]
+        },
+        {
+          "name": "treated",
+          "dtype": "int64",
+          "kind": "numeric",
+          "non_null": 8,
+          "missing": 0,
+          "missing_rate": 0.0,
+          "nunique": 2,
+          "sample_values": [
+            0,
+            1
+          ]
+        },
+        {
+          "name": "post",
+          "dtype": "int64",
+          "kind": "numeric",
+          "non_null": 8,
+          "missing": 0,
+          "missing_rate": 0.0,
+          "nunique": 2,
+          "sample_values": [
+            0,
+            1
+          ]
+        },
+        {
+          "name": "y",
+          "dtype": "int64",
+          "kind": "numeric",
+          "non_null": 8,
+          "missing": 0,
+          "missing_rate": 0.0,
+          "nunique": 7,
+          "sample_values": [
+            8,
+            9,
+            10
+          ]
+        }
+      ],
+      "duplicate_rows": 0,
+      "head": [
+        {
+          "firm": "C1",
+          "treated": 0,
+          "post": 0,
+          "y": 8
+        },
+        {
+          "firm": "C1",
+          "treated": 0,
+          "post": 1,
+          "y": 9
+        },
+        {
+          "firm": "C2",
+          "treated": 0,
+          "post": 0,
+          "y": 10
+        },
+        {
+          "firm": "C2",
+          "treated": 0,
+          "post": 1,
+          "y": 11
+        },
+        {
+          "firm": "T1",
+          "treated": 1,
+          "post": 0,
+          "y": 10
+        }
+      ]
+    },
+    "summary": "demo/did_demo.csv: 8 行 × 4 列；列类型: firm(categorical), treated(numeric), post(numeric), y(numeric)",
+    "warnings": [],
+    "artifacts": []
+  },
+  "duration_ms": 30
+}

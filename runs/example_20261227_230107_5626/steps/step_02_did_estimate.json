@@ -1,0 +1,83 @@
+{
+  "step": 2,
+  "tool": "did_estimate",
+  "args": {
+    "path": "demo/did_demo.csv",
+    "y": "y",
+    "entity": "firm",
+    "time": "post",
+    "treat": "treated",
+    "post": "post",
+    "cluster": "entity"
+  },
+  "result": {
+    "ok": true,
+    "data": {
+      "path": "demo/did_demo.csv",
+      "mode": "binary",
+      "y": "y",
+      "entity": "firm",
+      "time": "post",
+      "treat": "treated",
+      "post": "post",
+      "cov_type": "clustered:entity",
+      "estimate": 1.9999999999999993,
+      "se": 8.005932084973446e-16,
+      "t": 2498147597022281.0,
+      "p": 1.6023737137301826e-31,
+      "ci_low": 1.9999999999999958,
+      "ci_high": 2.0000000000000027,
+      "stars": "***",
+      "did_cell": 2.0,
+      "cell_means": {
+        "control_pre": 9.0,
+        "control_post": 10.0,
+        "treated_pre": 11.0,
+        "treated_post": 14.0,
+        "n_control_pre": 2,
+        "n_control_post": 2,
+        "n_treated_pre": 2,
+        "n_treated_post": 2
+      },
+      "n": 8,
+      "n_entities": 4,
+      "n_periods": 2,
+      "n_treated_entities": 2,
+      "n_control_entities": 2,
+      "r2_within": 0.7999999999999998,
+      "coef_table": [
+        {
+          "variable": "did",
+          "coef": 1.9999999999999993,
+          "se": 8.005932084973446e-16,
+          "t": 2498147597022281.0,
+          "p": 1.6023737137301826e-31,
+          "ci_low": 1.9999999999999958,
+          "ci_high": 2.0000000000000027,
+          "stars": "***"
+        }
+      ],
+      "full_coef_table": [
+        {
+          "variable": "did",
+          "coef": 1.9999999999999993,
+          "se": 8.005932084973446e-16,
+          "t": 2498147597022281.0,
+          "p": 1.6023737137301826e-31,
+          "ci_low": 1.9999999999999958,
+          "ci_high": 2.0000000000000027,
+          "stars": "***"
+        }
+      ],
+      "identifying_assumption": "平行趋势假设：若无政策，处理组与对照组结果本应具有相同变化趋势；且处理期内没有同时发生的其他冲击。"
+    },
+    "summary": "TWFE-DID（y，treat=treated，post=post，实体+时间固定效应，标准误=clustered:entity）：DID 估计 = 2.0000***，se=0.0000，t=2498147597022281.000，p=0.0000，95%CI=[2.0000, 2.0000]，N=8（处理实体 2，对照实体 2）；四格 DID=2.0000",
+    "warnings": [
+      "DID 的核心识别假设是平行趋势（若无处理，两组结果变化趋势相同）；回归只给出数值，不检验该假设",
+      "只有 2 期数据（1 期事前、1 期事后）：无法检验事前平行趋势，因果解释完全依赖假设",
+      "聚类实体数仅 4 个（<30），聚类标准误可能偏小"
+    ],
+    "artifacts": []
+  },
+  "duration_ms": 122
+}
